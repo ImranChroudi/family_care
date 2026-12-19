@@ -1,0 +1,29 @@
+{
+  "@@locale": "en",
+  "appTitle": "FamilyCare",
+  "@appTitle": {
+    "description": "Application name"
+  },
+  "navHome": "Home",
+  "navMedications": "Medications",
+  "navFamily": "Family",
+  "navAppointments": "Appointments",
+  "navProfile": "Profile",
+  "navHealthRecords": "Health records",
+  "placeholderMessage": "This section is coming soon.",
+  "loading": "Loading",
+  "errorTitle": "Something went wrong",
+  "errorMessage": "Please try again.",
+  "retry": "Retry",
+  "statusTaken": "Taken",
+  "statusDone": "Done",
+  "statusCompleted": "Completed",
+  "statusPending": "Pending",
+  "statusScheduled": "Scheduled",
+  "statusOpen": "Open",
+  "statusNeedsAttention": "Needs attention",
+  "statusNotConfirmed": "Not confirmed",
+  "statusCancelled": "Cancelled",
+  "statusPaused": "Paused",
+  "statusEnded": "Ended"
+}
