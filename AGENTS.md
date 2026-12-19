@@ -9,6 +9,10 @@ Work only on the task I name from docs/TASKS.md. Do not start other tasks.
 Supabase runs locally via `npx supabase`. Never run supabase login, link, or db push.
 If a rule here conflicts with a request, stop and ask me.
 
+# please dont forget to give me the commit message in the end of adding or modfying any thing 
+
+check you are working at directory /app_medicament
+
 Terminology: "care space" in the spec = the family_spaces table. Use the names in docs/DATABASE.md in code and SQL. 
 
 ## 1. Project context
