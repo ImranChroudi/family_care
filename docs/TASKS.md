@@ -3,7 +3,9 @@
 > The build order for v1. One task = one AI session. Read `AGENTS.md` and `docs/SPEC.md` first, then only the docs the task names.
 > Update the **Status** column after each task is merged. Never start a task before the ones it depends on are done.
 
-**Status values:** `todo` | `doing` | `done` | `blocked`
+**Status values:** `todo` | `doing` | `done` | `blocked` | `skipped`
+
+> This is a **greenfield** project: there is no prototype and no existing app code. The repo only has the default Flutter template.
 
 ## How to use this file
 
@@ -38,8 +40,9 @@ If the AI makes the same mistake twice, add a rule to `AGENTS.md` instead of rep
 
 | # | Task | Depends on | Status |
 |---|---|---|---|
-| 1 | Project preparation | none | todo |
-| 2 | App foundation (theme, router, shell, l10n) | 1 | todo |
+| 0 | Project preparation | none | done |
+| 1 | ~~Analyze the existing prototype~~ (not needed: greenfield) | 0 | skipped |
+| 2 | App foundation (theme, router, shell, l10n) | 0 | todo |
 | 3 | Core database: spaces, members, recipients + security | 0 | todo |
 | 4 | Clerk sign in and sign up | 2, 3 | todo |
 | 5 | Create care space and care-recipient setup | 4 | todo |
@@ -81,10 +84,11 @@ Then list anything in the repo that contradicts the docs. Do not change files.
 
 ---
 
-## Task 1: Analyze the existing prototype
+## Task 1: SKIPPED (greenfield project)
 
-**Goal:** understand the current Flutter code before changing it.
-**Depends on:** 0. **Mode:** Plan only, no code.
+**Not needed:** there is no prototype and no existing app code. Go straight to Task 2.
+The prompt below is kept only in case you inherit code later. Do not run it now.
+**Depends on:** 0.
 
 ```
 Analyze the existing Flutter code in lib/. Do NOT change anything.
@@ -104,14 +108,14 @@ Save the plan to docs/MIGRATION_PLAN.md.
 ## Task 2: App foundation
 
 **Goal:** a clean base with no features and no backend.
-**Read:** `AGENTS.md`, `docs/UI_GUIDE.md`, `docs/MIGRATION_PLAN.md`.
+**Read:** `AGENTS.md`, `docs/UI_GUIDE.md`.
 **Touch:** `lib/core/`, `lib/main.dart`, `pubspec.yaml`, `l10n` files, tests.
 
 **Packages to approve (add only these):** `flutter_riverpod`, `go_router`, `freezed_annotation` + `freezed` + `json_serializable` + `build_runner` (dev), `intl`, `flutter_localizations`, `mocktail` (dev), `supabase_flutter`.
 
 ```
 Goal: build the app foundation.
-Context: AGENTS.md, docs/UI_GUIDE.md, docs/MIGRATION_PLAN.md.
+Context: AGENTS.md, docs/UI_GUIDE.md. This is greenfield: lib/ only contains the default Flutter template.
 Do:
 - Theme (light) from the UI guide tokens as ThemeData + ThemeExtension (status colors, spacing).
 - go_router with a shell route and the five destinations as empty placeholder pages.
@@ -119,7 +123,8 @@ Do:
 - Localization (ARB) with English and Arabic, RTL working.
 - Shared widgets: loading skeleton, empty state, error state with retry, status chip.
 - Config class reading SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, CLERK_PUBLISHABLE_KEY from --dart-define.
-- Move the prototype's fictional data into a clearly marked demo folder, not used by the foundation.
+- Replace the default counter app and the default test with the real foundation and real tests.
+- The template uses the material_ui package: import `package:material_ui/material_ui.dart` everywhere and migrate old imports with `dart fix --apply --code=migrate_design_widgets`.
 Constraints: only the packages I approved; touch only lib/core, lib/main.dart, pubspec.yaml, l10n, test.
 Done when: analyze + tests pass, app runs on a simulator, nav works on narrow and wide windows in English and Arabic.
 First give me a plan. Do not code yet.
@@ -419,7 +424,7 @@ Do a review and report (do not fix silently):
 1. Every table and storage bucket has RLS/policies; list any gap.
 2. No secret key or production key in the repo or app; check git history for leaks.
 3. All policy tests pass; add missing tests (outsider, role limits, cross-space, token_hash).
-4. Remove or isolate all fictional prototype data (demo mode only).
+4. Make sure no seed or fictional data can reach a hosted project; seed.sql is for local use only.
 5. Logging: no health data, emails, or tokens in logs or analytics.
 6. Performance review in profile mode with DevTools: rebuilds, list builders, image sizes, disposals.
 7. Accessibility, RTL, and text scale pass on every screen against the UI guide checklist.

@@ -1,6 +1,6 @@
 # FamilyCare - Database Design (Supabase Postgres + Clerk)
 
-> Status: proposed schema for v1. The prototype has no database.
+> Status: proposed schema for v1. The project is greenfield: no database exists yet.
 > Read this file before any database, migration, RLS, or repository work. Do not invent tables or columns that are not listed here. If something is missing, ask first.
 
 ## 1. Core conventions
@@ -473,4 +473,4 @@ create policy tasks_write on public.tasks for all to authenticated
 - Audit logging for sensitive actions.
 - A consent and access model for the care recipient.
 - Security and legal review for the countries where the app will operate.
-- The prototype and fictional data must never be mixed with real medical information.
+- Fictional development data (seed.sql) must never be mixed with real medical information, and seed data is for local use only.

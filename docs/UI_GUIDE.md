@@ -1,7 +1,7 @@
 # FamilyCare - UI Guide
 
 > Read this file before building or changing any screen or widget.
-> Values marked **(to confirm)** are proposed defaults. If the prototype already uses different colors, fonts, or sizes, update this file first, then build. Never hardcode design values in widgets: always use the theme and the tokens below.
+> Values marked **(to confirm)** are proposed defaults. There is no existing design, so these defaults are the starting point. If you choose a different brand color, font, or size, update this file first, then build. Never hardcode design values in widgets: always use the theme and the tokens below.
 
 ## 1. Design principles
 
@@ -223,7 +223,7 @@ The most important screen to keep simple.
 - Don't use `left`/`right` for layout.
 - Don't add animation packages, UI kits, or fonts without approval.
 - Don't change the navigation structure or the design tokens without approval.
-- Don't show real health data in screenshots, tests, or demo mode.
+- Don't show real health data in screenshots or tests.
 
 ## 14. Review checklist (before marking a screen done)
 
