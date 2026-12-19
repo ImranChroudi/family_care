@@ -46,3 +46,9 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Local environment and dependencies
+.env
+node_modules/
+supabase/.temp/
+supabase/.branches/

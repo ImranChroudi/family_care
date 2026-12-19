@@ -9,6 +9,8 @@ Work only on the task I name from docs/TASKS.md. Do not start other tasks.
 Supabase runs locally via `npx supabase`. Never run supabase login, link, or db push.
 If a rule here conflicts with a request, stop and ask me.
 
+Terminology: "care space" in the spec = the family_spaces table. Use the names in docs/DATABASE.md in code and SQL. 
+
 ## 1. Project context
 - FamilyCare is a Flutter app where a family shares care of a loved one: medications, tasks, appointments, and visit documents.
 - The existing code is a frontend-only prototype with fictional data (El Amrani family). v1 replaces it with real accounts and real data.
@@ -32,11 +34,16 @@ If a rule here conflicts with a request, stop and ask me.
 - Access Clerk and Supabase only inside the `data` layer (and the auth setup in `core`).
 - Local settings: shared_preferences. Sensitive values: flutter_secure_storage.
 
+## Material imports
+- This project uses the material_ui package. Import `package:material_ui/material_ui.dart`, never `package:flutter/material.dart`.
+- If a third-party package (for example clerk_flutter) breaks because it uses the old import, wrap with MaterialUiCompatibilityBridge. Ask me first.
+- Use GlobalMaterialLocalizations from material_ui for localization. 
+
 ### 3.1 Clerk + Supabase rules (critical)
 - Clerk is the **only** auth system. Supabase Auth is not used: never call `supabase.auth.*` (sign-in, sign-up, session). Supabase receives Clerk's session token through the `accessToken` callback in `Supabase.initialize`.
 - The `clerk_flutter` package is **beta** and may have breaking changes. Pin the exact version in `pubspec.yaml`, never use `any` or loose ranges, and ask me before upgrading. Wrap Clerk behind our own `AuthRepository` interface in `domain`, so the rest of the app never imports `clerk_flutter`.
 - Clerk user IDs are **text** (for example `user_2abc...`), not UUIDs. In SQL use `text` columns for user IDs and read the user from `auth.jwt()->>'sub'`. Never use `auth.uid()` and never create `uuid` user-id columns.
-- **Row Level Security (RLS) is mandatory** on every table and storage bucket from the first migration. No table may exist without policies. Access is allowed only for members of the same care space, checked through a `care_space_members` table.
+- **Row Level Security (RLS) is mandatory** on every table and storage bucket from the first migration. No table may exist without policies. Access is allowed only for members of the same care space, checked through a `family_memberships` table.
 - Policies must use `(select auth.jwt()->>'sub')` so Postgres can cache the value.
 - Never put the Supabase `service_role` key in the app, in git, or in any client code. Only the publishable (anon) key is allowed in the app.
 - Never trust the client for permissions. Admin-only actions (invite, remove member, delete) must be enforced in RLS or in an Edge Function.
