@@ -12,6 +12,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     this.buttonRadius = 12,
     this.inputRadius = 12,
     this.bottomSheetRadius = 24,
+    this.formMaxWidth = 480,
     this.iconStandard = 24,
     this.iconLarge = 32,
     this.minTapTarget = 48,
@@ -23,6 +24,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
   final double buttonRadius;
   final double inputRadius;
   final double bottomSheetRadius;
+  final double formMaxWidth;
   final double iconStandard;
   final double iconLarge;
   final double minTapTarget;
@@ -44,6 +46,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     double? buttonRadius,
     double? inputRadius,
     double? bottomSheetRadius,
+    double? formMaxWidth,
     double? iconStandard,
     double? iconLarge,
     double? minTapTarget,
@@ -55,6 +58,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       buttonRadius: buttonRadius ?? this.buttonRadius,
       inputRadius: inputRadius ?? this.inputRadius,
       bottomSheetRadius: bottomSheetRadius ?? this.bottomSheetRadius,
+      formMaxWidth: formMaxWidth ?? this.formMaxWidth,
       iconStandard: iconStandard ?? this.iconStandard,
       iconLarge: iconLarge ?? this.iconLarge,
       minTapTarget: minTapTarget ?? this.minTapTarget,
@@ -105,6 +109,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       buttonRadius: _lerp(buttonRadius, other.buttonRadius, t),
       inputRadius: _lerp(inputRadius, other.inputRadius, t),
       bottomSheetRadius: _lerp(bottomSheetRadius, other.bottomSheetRadius, t),
+      formMaxWidth: _lerp(formMaxWidth, other.formMaxWidth, t),
       iconStandard: _lerp(iconStandard, other.iconStandard, t),
       iconLarge: _lerp(iconLarge, other.iconLarge, t),
       minTapTarget: _lerp(minTapTarget, other.minTapTarget, t),

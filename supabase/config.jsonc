@@ -432,9 +432,9 @@
 
       // Use Clerk as a third-party provider alongside Supabase Auth.
       "clerk": {
-        "enabled": false,
+        "enabled": true,
         // Obtain from https://clerk.com/setup/supabase
-        // "domain": "example.clerk.accounts.dev",
+        "domain": "flexible-hawk-5454.clerk.accounts.dev",
       }
     },
 
