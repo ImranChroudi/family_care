@@ -2,7 +2,7 @@
 
 > Status: greenfield. No prototype and no app code exist yet. The pages and flows described in this spec are the design target for v1.
 > v1 is a working app with real accounts, real data, and real reminders.
-> **Current development phase: everything runs against a LOCAL Supabase** (Supabase CLI + Docker on the developer's Mac). No hosted Supabase project exists yet. See "Environments" below.
+> **Current development phase: everything runs on the Firebase Local Emulator Suite** (demo project, no real Firebase project yet). See "Environments" below.
 
 ## Problem
 Families who care for an elderly parent or loved one share the work informally through calls and messages. Medication doses get missed or confirmed twice, appointments are forgotten, tasks are unclear, and documents from doctor visits get lost. Existing health apps are built for the patient alone, are too complex, and give the family no shared view.
@@ -45,47 +45,44 @@ A shared care space where a family tracks medications, tasks, appointments, and 
 
 ## Platforms and tech
 - **Platforms:** Flutter, Android and iOS, responsive layout for larger screens (to confirm)
-- **Auth:** Clerk (email and password in v1, Google sign-in later). Supabase receives Clerk's session token; Supabase Auth is not used.
-- **Backend:** Supabase: Postgres database with Row Level Security, private file storage, Edge Functions (invitation emails, reminders). **For now it runs locally** through the Supabase CLI and Docker (see "Environments").
-- **Push notifications:** to confirm (for example Firebase Cloud Messaging only for delivery, triggered from Supabase)
+- **Backend: Firebase.**
+  - **Auth:** Firebase Authentication (email and password in v1, password reset, email verification; Google sign-in later)
+  - **Database:** Cloud Firestore, protected by security rules (see `docs/DATABASE.md`)
+  - **Files:** Cloud Storage (private; documents and medication photos)
+  - **Server logic:** Cloud Functions in TypeScript (create space, invitations, dose confirmation, scheduled dose jobs, notification triggers)
+  - **Push:** Firebase Cloud Messaging (later, Task 16)
 - **Languages:** to confirm (e.g. Arabic, French, English)
-- **Privacy:** health data is sensitive; encrypt in transit and at rest, restrict access to members of the same care space only
+- **Privacy:** health data is sensitive; encrypt in transit and at rest (Firebase default), restrict access to members of the same care space only, enforced by security rules and functions
 
 ## Environments
 
 | Environment | Status | Backend | Data |
 |---|---|---|---|
-| **Local** | **In use now** | Supabase CLI + Docker on the developer's Mac | Fake data only |
-| Hosted dev/staging | Not created yet | A separate hosted Supabase project (later) | Fake data only |
-| Production | Not created yet | Its own hosted Supabase project (later) | Real data, only after the security review |
+| **Local** | **In use now** | Firebase Local Emulator Suite, demo project `demo-familycare` | Fictional data only |
+| Dev/staging | Not created yet | A real Firebase project (later) | Fictional data only |
+| Production | Not created yet | Its own Firebase project (later) | Real data, only after the security review |
 
 ### Local development setup (current)
-- The Supabase CLI is run with `npx supabase ...` (the global `supabase` command is not installed). The project folder `supabase/` already exists (created with `npx supabase init`) and contains `config.jsonc`.
-- Docker must be running before `npx supabase start`. Stop with `npx supabase stop` (this keeps the local data). Never use `--no-backup` or `db reset` without telling me.
-- Local services (default ports):
-  - API / Project URL: `http://127.0.0.1:54321`
-  - Studio (dashboard): `http://127.0.0.1:54323`
-  - Mailpit (test emails, including invitation emails): `http://127.0.0.1:54324`
-  - Postgres: `postgresql://postgres:postgres@127.0.0.1:54322/postgres`
-- **The Flutter app host depends on where it runs:** iOS simulator, web, and desktop use `127.0.0.1`. The **Android emulator uses `10.0.2.2`**. A real phone uses the Mac's local network IP.
-- Config is passed to the app with `--dart-define` (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and the Clerk publishable key), never hardcoded. Only the **publishable** key is used in the app. The **secret** key is never put in the app or in Git. `.env.example` lists the variable names with fake values.
-- **Schema changes only through migrations** in `supabase/migrations/` (`npx supabase migration new <name>`), including all RLS policies and database functions. Never create or change tables only through Studio. Test data goes in `supabase/seed.sql`. Policy tests go in `supabase/tests/`.
-- Treat the local database as disposable: anything not in a migration or in `seed.sql` can be lost.
-- Edge Functions (invitations, reminders) live in `supabase/functions/` and are tested locally. Invitation emails are caught by Mailpit, nothing is sent to real addresses.
-- Scheduled jobs (dose generation, missed-dose check) must also work locally, or have a documented manual way to run them for testing.
-- Clerk uses a **development** instance only. Connecting Clerk to the local Supabase (third-party auth) is configured in the Supabase CLI config. Check the current CLI configuration docs before changing it, and do not guess the format.
+- Emulators (Auth, Firestore, Functions, Storage, Emulator UI) are started with `npx firebase emulators:start` from the project root. The Firebase CLI is a pinned dev dependency. The emulators need Java installed.
+- Default ports: Auth 9099, Firestore 8080, Functions 5001, Storage 9199, Emulator UI 4000 (verify in `firebase.json`).
+- **The host depends on where the Flutter app runs:** iOS simulator, Chrome, and macOS use `127.0.0.1`. The **Android emulator uses `10.0.2.2`**. A real phone uses the Mac's local network IP.
+- Emulator data is disposable. Fictional seed data comes from a seed script. Real medical information is never entered anywhere until the security review is done.
+- A demo project id (`demo-...`) means no real Firebase resources are used. The AI must never run `firebase login`, `use`, or `deploy`, and never run `flutterfire configure` against a real project, without my explicit approval.
+- Invitation emails are not sent locally: the invitation function prints the link to the Functions emulator log.
+- Scheduled functions (dose generation, missed-dose check) must have a documented way to run manually in the emulator.
+- Push notifications (FCM) are not emulated. Task 16 needs a real Firebase project and device.
 
 ### Rules for this phase
-- Do **not** run `supabase login`, `supabase link`, `supabase db push`, or any command that touches a hosted project without my explicit approval.
-- Do **not** create or use a hosted Supabase project, and do not use production keys, in this phase.
-- Use fictional data only. Real medical information is never entered locally or anywhere else until the security review is done.
-- Code must read the Supabase URL and keys from configuration, so moving to a hosted project later only changes configuration, not code.
+- Do **not** create or use a real Firebase project, and do not use real credentials or production keys.
+- Use fictional data only.
+- Code reads Firebase configuration from a config class, so moving to a real project later changes configuration, not code.
+- A release build must never silently connect to emulators.
 
 ## Rules the app must follow
 - Medication details come from a healthcare professional's prescription; the app records them and never suggests doses.
 - Each scheduled dose time is confirmed independently and the confirmation is stamped with who confirmed it and when.
 - Only members of a care space can see its data.
-- All development and test data is fictional (`supabase/seed.sql`, tests). Real medical information is never used before the security review.
+- All development and test data is fictional (emulator seed script, tests). Real medical information is never used before the security review.
 
 ## Success criteria
 - A new caregiver can sign up, set up the care recipient, and add a first medication in under 3 minutes.
@@ -95,13 +92,11 @@ A shared care space where a family tracks medications, tasks, appointments, and 
 - Data and attached documents are still there after the app is closed and reopened.
 
 ## Open questions
-- When do we create the hosted dev/staging project, and who owns it?
-- How exactly is Clerk configured as third-party auth in the local Supabase CLI config (config.jsonc)? Verify in the docs before implementing.
-- How are push notifications and scheduled jobs tested locally?
 - Which launch languages?
-- How will push notifications be delivered (FCM/APNs) and triggered from Supabase?
-- Clerk's Flutter SDK is in beta: is that acceptable for launch, and what is the fallback if it blocks us?
-- How does an invited person join: by email link, or by signing up with the invited email?
-- Who gets the reminder when several caregivers are assigned to one medication?
+- When do we create the real Firebase project (dev/staging), which region (it cannot be changed later), and who owns the billing account?
+- How are invitation emails sent in production (provider or Firebase extension)?
+- How are push notifications tested, and who gets the reminder when several caregivers are assigned to one medication?
+- Is a verified email required before using the app, or only before accepting an invitation?
+- Can the care recipient read health records? (default: no)
 - How long is medication history kept?
 - What happens to a care space if the admin leaves?

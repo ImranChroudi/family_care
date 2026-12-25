@@ -137,7 +137,7 @@ Also handle **offline**: show a small banner "You are offline. Changes will not 
 
 | Screen | Key UI rules |
 |---|---|
-| **Sign in** | Email, password, one primary button, link to sign up. Show/hide password. Friendly error text. Authentication is provided by Clerk, so keep our own UI consistent with the theme. |
+| **Sign in** | Email, password, one primary button, link to sign up. Show/hide password. Friendly error text. Our own forms built on `AuthRepository` (Firebase Auth). The screen never imports a Firebase package. Include a "Forgot password" action. |
 | **Sign up** | Name, email, password, link back. Then the setup flow (steps 1 of 2, 2 of 2 indicator). |
 | **Care-recipient setup** | Name field and relationship as selectable chips (Dad, Mom, Parent, Partner, Other loved one). "Other" opens a text field. |
 | **Invite family** | Email field + "Add" button, list of added emails with remove buttons, "Skip for now" text button. Make clear invitations are sent after the space is created. |
