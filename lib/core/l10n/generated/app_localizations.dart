@@ -232,6 +232,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ended'**
   String get statusEnded;
+
+  /// No description provided for @startupNotConfiguredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Firebase is not configured'**
+  String get startupNotConfiguredTitle;
+
+  /// No description provided for @startupNotConfiguredMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the local Firebase emulators and run the app with USE_FIREBASE_EMULATORS=true.'**
+  String get startupNotConfiguredMessage;
+
+  /// No description provided for @startupInitFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Firebase failed to initialize'**
+  String get startupInitFailedTitle;
+
+  /// No description provided for @startupInitFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that the Firebase emulators are running, then try again.'**
+  String get startupInitFailedMessage;
+
+  /// No description provided for @emulatorCheckEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Emulator check (debug)'**
+  String get emulatorCheckEntry;
+
+  /// No description provided for @emulatorCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emulator check (temporary)'**
+  String get emulatorCheckTitle;
+
+  /// No description provided for @emulatorCheckWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary debug check. Not available in release builds.'**
+  String get emulatorCheckWarning;
+
+  /// No description provided for @emulatorCheckDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify anonymous sign-in, Firestore, Cloud Functions, and Storage against the local emulators.'**
+  String get emulatorCheckDescription;
+
+  /// No description provided for @emulatorCheckRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run check'**
+  String get emulatorCheckRun;
+
+  /// No description provided for @emulatorCheckAuth.
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous sign-in'**
+  String get emulatorCheckAuth;
+
+  /// No description provided for @emulatorCheckFirestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Firestore write and read'**
+  String get emulatorCheckFirestore;
+
+  /// No description provided for @emulatorCheckFunctions.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud Functions ping'**
+  String get emulatorCheckFunctions;
+
+  /// No description provided for @emulatorCheckStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage upload'**
+  String get emulatorCheckStorage;
+
+  /// No description provided for @emulatorCheckPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Passed'**
+  String get emulatorCheckPassed;
+
+  /// No description provided for @emulatorCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get emulatorCheckFailed;
+
+  /// No description provided for @emulatorCheckRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running...'**
+  String get emulatorCheckRunning;
+
+  /// No description provided for @emulatorCheckNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get emulatorCheckNotStarted;
 }
 
 class _AppLocalizationsDelegate

@@ -25,5 +25,22 @@
   "statusNotConfirmed": "Not confirmed",
   "statusCancelled": "Cancelled",
   "statusPaused": "Paused",
-  "statusEnded": "Ended"
+  "statusEnded": "Ended",
+  "startupNotConfiguredTitle": "Firebase is not configured",
+  "startupNotConfiguredMessage": "Start the local Firebase emulators and run the app with USE_FIREBASE_EMULATORS=true.",
+  "startupInitFailedTitle": "Firebase failed to initialize",
+  "startupInitFailedMessage": "Check that the Firebase emulators are running, then try again.",
+  "emulatorCheckEntry": "Emulator check (debug)",
+  "emulatorCheckTitle": "Emulator check (temporary)",
+  "emulatorCheckWarning": "Temporary debug check. Not available in release builds.",
+  "emulatorCheckDescription": "Verify anonymous sign-in, Firestore, Cloud Functions, and Storage against the local emulators.",
+  "emulatorCheckRun": "Run check",
+  "emulatorCheckAuth": "Anonymous sign-in",
+  "emulatorCheckFirestore": "Firestore write and read",
+  "emulatorCheckFunctions": "Cloud Functions ping",
+  "emulatorCheckStorage": "Storage upload",
+  "emulatorCheckPassed": "Passed",
+  "emulatorCheckFailed": "Failed",
+  "emulatorCheckRunning": "Running...",
+  "emulatorCheckNotStarted": "Not started"
 }

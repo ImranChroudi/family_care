@@ -77,4 +77,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statusEnded => 'Ended';
+
+  @override
+  String get startupNotConfiguredTitle => 'Firebase is not configured';
+
+  @override
+  String get startupNotConfiguredMessage =>
+      'Start the local Firebase emulators and run the app with USE_FIREBASE_EMULATORS=true.';
+
+  @override
+  String get startupInitFailedTitle => 'Firebase failed to initialize';
+
+  @override
+  String get startupInitFailedMessage =>
+      'Check that the Firebase emulators are running, then try again.';
+
+  @override
+  String get emulatorCheckEntry => 'Emulator check (debug)';
+
+  @override
+  String get emulatorCheckTitle => 'Emulator check (temporary)';
+
+  @override
+  String get emulatorCheckWarning =>
+      'Temporary debug check. Not available in release builds.';
+
+  @override
+  String get emulatorCheckDescription =>
+      'Verify anonymous sign-in, Firestore, Cloud Functions, and Storage against the local emulators.';
+
+  @override
+  String get emulatorCheckRun => 'Run check';
+
+  @override
+  String get emulatorCheckAuth => 'Anonymous sign-in';
+
+  @override
+  String get emulatorCheckFirestore => 'Firestore write and read';
+
+  @override
+  String get emulatorCheckFunctions => 'Cloud Functions ping';
+
+  @override
+  String get emulatorCheckStorage => 'Storage upload';
+
+  @override
+  String get emulatorCheckPassed => 'Passed';
+
+  @override
+  String get emulatorCheckFailed => 'Failed';
+
+  @override
+  String get emulatorCheckRunning => 'Running...';
+
+  @override
+  String get emulatorCheckNotStarted => 'Not started';
 }

@@ -22,5 +22,22 @@
   "statusNotConfirmed": "لم يتم التأكيد",
   "statusCancelled": "ملغى",
   "statusPaused": "متوقف مؤقتًا",
-  "statusEnded": "منتهي"
+  "statusEnded": "منتهي",
+  "startupNotConfiguredTitle": "لم يتم إعداد Firebase",
+  "startupNotConfiguredMessage": "شغّل محاكيات Firebase المحلية ثم شغّل التطبيق باستخدام USE_FIREBASE_EMULATORS=true.",
+  "startupInitFailedTitle": "فشل تهيئة Firebase",
+  "startupInitFailedMessage": "تأكد من تشغيل محاكيات Firebase ثم حاول مرة أخرى.",
+  "emulatorCheckEntry": "فحص المحاكيات (تصحيح)",
+  "emulatorCheckTitle": "فحص المحاكيات (مؤقت)",
+  "emulatorCheckWarning": "فحص تصحيح مؤقت. غير متاح في إصدارات الإنتاج.",
+  "emulatorCheckDescription": "تحقق من تسجيل الدخول المجهول وFirestore وCloud Functions والتخزين عبر المحاكيات المحلية.",
+  "emulatorCheckRun": "تشغيل الفحص",
+  "emulatorCheckAuth": "تسجيل الدخول المجهول",
+  "emulatorCheckFirestore": "الكتابة والقراءة في Firestore",
+  "emulatorCheckFunctions": "اختبار Cloud Functions ping",
+  "emulatorCheckStorage": "رفع ملف إلى التخزين",
+  "emulatorCheckPassed": "نجح",
+  "emulatorCheckFailed": "فشل",
+  "emulatorCheckRunning": "جارٍ التشغيل...",
+  "emulatorCheckNotStarted": "لم يبدأ"
 }

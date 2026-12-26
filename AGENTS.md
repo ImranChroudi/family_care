@@ -10,7 +10,7 @@ Which doc to read:
 ## 1. Project context
 - FamilyCare is a Flutter app where a family shares the care of a loved one: medications, tasks, appointments, visit documents, notifications, and a simplified "Dad's view" for the care recipient.
 - This is a **greenfield** project: there is no prototype and no fictional data. The repo started from the default Flutter template.
-- Backend: **Firebase** (Auth, Firestore, Cloud Storage, Cloud Functions, later FCM). We moved here from Supabase and Clerk. Any leftover Supabase or Clerk code, packages, config, or docs must be removed, not extended.
+- Backend: **Firebase** (Auth, Firestore, Cloud Storage, Cloud Functions, later FCM). Any leftover code, packages, config, or docs from the previous local backend must be removed, not extended.
 - `docs/SPEC.md` is the source of truth for scope. If a feature is not in it, do not build it. Never build anything under "Not in v1".
 
 ## 2. How to work (process)

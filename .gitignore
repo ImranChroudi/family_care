@@ -50,5 +50,13 @@ app.*.map.json
 # Local environment and dependencies
 .env
 node_modules/
-supabase/.temp/
-supabase/.branches/
+
+# Firebase Local Emulator Suite
+.firebase/
+emulator-data/
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+functions/node_modules/
+functions/lib/

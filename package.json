@@ -1,0 +1,13 @@
+{
+  "name": "familycare",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "emulators": "firebase emulators:start"
+  },
+  "devDependencies": {
+    "firebase-tools": "16.0.1"
+  }
+}
