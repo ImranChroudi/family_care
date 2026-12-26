@@ -25,6 +25,60 @@ export const PROJECT_ID = "demo-familycare";
 export const SPACE_A = "space-a";
 export const SPACE_B = "space-b";
 export const FIXED_TIME = Timestamp.fromDate(new Date("2026-01-01T10:00:00Z"));
+export const MEDICATION_ID = "med-a";
+export const DOSE_ID = "med-a_sched-morning_202601010700";
+
+export function makeMedication(overrides = {}) {
+  return {
+    recipientId: "rec-a",
+    name: "Fictional Example Tablet",
+    prescribedDosage: "1 tablet (fictional)",
+    instructions:
+      "Fictional instruction: take exactly as written on the prescription.",
+    startDate: FIXED_TIME,
+    endDate: Timestamp.fromDate(new Date("2026-02-01T10:00:00Z")),
+    photoPath: "spaces/space-a/photos/photo-1",
+    status: "active",
+    caregiverUids: ["u-admin", "u-caregiver"],
+    schedules: [
+      {
+        id: "sched-morning",
+        localTime: "08:00",
+        recurrenceType: "daily",
+        startDate: FIXED_TIME,
+        active: true,
+      },
+      {
+        id: "sched-evening",
+        localTime: "20:30",
+        recurrenceType: "weekdays",
+        weekdays: [1, 2, 3, 4, 5],
+        startDate: FIXED_TIME,
+        endDate: Timestamp.fromDate(new Date("2026-02-01T10:00:00Z")),
+        active: true,
+      },
+    ],
+    createdByUid: "u-admin",
+    createdAt: FIXED_TIME,
+    updatedAt: FIXED_TIME,
+    ...overrides,
+  };
+}
+
+export function makeDose(overrides = {}) {
+  return {
+    medicationId: MEDICATION_ID,
+    scheduleId: "sched-morning",
+    recipientId: "rec-a",
+    medicationName: "Fictional Example Tablet",
+    prescribedDosage: "1 tablet (fictional)",
+    caregiverUids: ["u-admin", "u-caregiver"],
+    scheduledAt: FIXED_TIME,
+    localDate: "2026-01-01",
+    status: "pending",
+    ...overrides,
+  };
+}
 
 export const MEMBERS = {
   admin: { uid: "u-admin", role: "admin", status: "active", spaceId: SPACE_A },
@@ -163,6 +217,9 @@ function buildFixture() {
     expiresAt: Timestamp.fromDate(new Date("2027-01-01T10:00:00Z")),
     createdAt: FIXED_TIME,
   });
+
+  add(`spaces/${SPACE_A}/medications/${MEDICATION_ID}`, makeMedication());
+  add(`spaces/${SPACE_A}/doses/${DOSE_ID}`, makeDose());
 
   add(`spaces/${SPACE_A}/audit/audit-1`, {
     action: "space.created",

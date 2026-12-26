@@ -28,6 +28,11 @@ export interface AcceptInvitationInput {
   token: string;
 }
 
+export interface ConfirmDoseInput {
+  spaceId: string;
+  doseId: string;
+}
+
 function readRequiredText(
   data: Record<string, unknown>,
   key: string,
@@ -157,4 +162,15 @@ export function parseAcceptInvitationInput(data: unknown): AcceptInvitationInput
   }
 
   return { invitationId, token };
+}
+
+/**
+ * Validates the confirmDose payload. Only spaceId and doseId are read.
+ */
+export function parseConfirmDoseInput(data: unknown): ConfirmDoseInput {
+  const record = requireObjectPayload(data);
+  return {
+    spaceId: readDocumentId(record, "spaceId"),
+    doseId: readDocumentId(record, "doseId"),
+  };
 }

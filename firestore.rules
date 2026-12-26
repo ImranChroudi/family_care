@@ -1,20 +1,27 @@
 rules_version = '2';
 
-// FamilyCare Firestore security rules - Task 3b.
+// FamilyCare Firestore security rules - Tasks 3b and 7.
 //
-// Access-call budget: every rule evaluation performs at most 3 get()/exists()
-// calls on Firestore documents, on the caller's own membership document:
+// Access-call budget: the Task 3b paths perform at most 3 get()/exists() calls
+// on Firestore documents, on the caller's own membership document:
 // - isActiveMember(): exists(member) + get(member).status  -> 2 calls
 // - isAdmin(): isActiveMember() + get(member).role         -> 3 calls
-// Other rules use at most 2 calls. The platform limit is 10 access calls per
-// single-document request/query and 20 per batch/transaction; clients never
-// use batches/transactions on these paths. The heaviest path is an admin
-// update of a recipient or an admin revoke of an invitation (isAdmin).
+// - canManage(): one get(member)                           -> 1 call
+// Other Task 3b rules use at most 2 calls. Medication writes add 1 exists()
+// for the recipient and at most 5 single-get() caregiver member checks
+// (caregiverUids is capped at 5), so the worst case is 7 access calls on the
+// caller's own membership and medication-related documents. The platform limit
+// is 10 access calls per single-document request/query and 20 per
+// batch/transaction; clients never use batches/transactions on these paths.
+//
+// Medication caps: 1-5 caregiverUids and 1-4 schedules per medication. The
+// Firestore Rules expression limit (1000 expressions per evaluation) cannot
+// strictly validate more embedded schedules/caregiver checks.
 //
 // Default deny: every path not explicitly matched here is denied at the end.
 // Only Cloud Functions (Admin SDK, which bypasses rules) write spaces, members,
-// recipients (create), invitations (create), invitationSecrets, mirrors, users
-// (create), and audit events.
+// recipients (create), invitations (create), invitationSecrets, doses, mirrors,
+// users (create), and audit events. Clients write medications through rules.
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -40,10 +47,7 @@ service cloud.firestore {
     }
 
     function isNonEmptyText(value, maxLength) {
-      return value is string
-        && value.size() >= 1
-        && value.size() <= maxLength
-        && value.matches('.*[^\\s].*');
+      return value.matches('.*[^\\s].*') && value.size() <= maxLength;
     }
 
     function isTimeZone(value) {
@@ -51,6 +55,140 @@ service cloud.firestore {
         && value.size() >= 1
         && value.size() <= 64
         && value.matches('^([A-Za-z][A-Za-z0-9_+-]*(/[A-Za-z0-9_+-]+)+|UTC)$');
+    }
+
+    // One get() instead of isActiveMember()'s exists()+get() plus a second get.
+    function canManage(spaceId) {
+      let member = get(memberPath(spaceId));
+      return signedIn()
+        && member.data.status == 'active'
+        && member.data.role in ['admin', 'caregiver'];
+    }
+
+    function isValidCaregiverUid(spaceId, value) {
+      let member = get(
+        /databases/$(database)/documents/spaces/$(spaceId)/members/$(value)
+      );
+      return value.matches('^[A-Za-z0-9_-]{1,128}$')
+        && member.data.status == 'active'
+        && member.data.role in ['admin', 'caregiver'];
+    }
+
+    function validCaregiverUids(spaceId, values) {
+      let size = values.size();
+      return size >= 1
+        && size <= 5
+        && isValidCaregiverUid(spaceId, values[0])
+        && (size < 2 || isValidCaregiverUid(spaceId, values[1]))
+        && (size < 3 || isValidCaregiverUid(spaceId, values[2]))
+        && (size < 4 || isValidCaregiverUid(spaceId, values[3]))
+        && (size < 5 || isValidCaregiverUid(spaceId, values[4]))
+        && values.toSet().size() == size;
+    }
+
+    function areValidWeekdays(value) {
+      let size = value.size();
+      return size >= 1
+        && size <= 7
+        && value.hasOnly([1, 2, 3, 4, 5, 6, 7])
+        && value.toSet().size() == size;
+    }
+
+    function isValidSchedule(item) {
+      let keys = item.keys();
+      let hasWeekdays = 'weekdays' in keys;
+      let recurrence = item.recurrenceType;
+      // Required keys are read directly below; a missing key makes the
+      // expression error, which denies the write. hasOnly rejects extras.
+      return keys.hasOnly([
+          'id',
+          'localTime',
+          'recurrenceType',
+          'weekdays',
+          'startDate',
+          'endDate',
+          'active',
+        ])
+        && item.id.matches('^.{1,128}$')
+        && item.localTime.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$')
+        && item.startDate is timestamp
+        && item.active is bool
+        && (
+          !('endDate' in keys)
+          || item.endDate >= item.startDate
+        )
+        && (
+          (recurrence == 'weekdays' && hasWeekdays && areValidWeekdays(item.weekdays))
+          || (recurrence == 'daily' && !hasWeekdays)
+        );
+    }
+
+    function validSchedules(items) {
+      let size = items.size();
+      return size >= 1
+        && size <= 4
+        && isValidSchedule(items[0])
+        && (size < 2 || isValidSchedule(items[1]))
+        && (size < 3 || isValidSchedule(items[2]))
+        && (size < 4 || isValidSchedule(items[3]));
+    }
+
+    function isValidMedication(spaceId, data) {
+      let keys = data.keys();
+      let hasStartDate = 'startDate' in keys;
+      let hasEndDate = 'endDate' in keys;
+      // Required keys are read directly below; a missing key makes the
+      // expression error, which denies the write. hasOnly rejects extras.
+      return keys.hasOnly([
+          'recipientId',
+          'name',
+          'prescribedDosage',
+          'instructions',
+          'startDate',
+          'endDate',
+          'photoPath',
+          'status',
+          'caregiverUids',
+          'schedules',
+          'createdByUid',
+          'createdAt',
+          'updatedAt',
+        ])
+        && isNonEmptyText(data.name, 120)
+        && isNonEmptyText(data.prescribedDosage, 120)
+        && (
+          !('instructions' in keys)
+          || isNonEmptyText(data.instructions, 500)
+        )
+        && (
+          !hasStartDate
+          || data.startDate is timestamp
+        )
+        && (
+          !hasEndDate
+          || data.endDate is timestamp
+        )
+        && (
+          !(hasStartDate && hasEndDate)
+          || data.endDate >= data.startDate
+        )
+        && (
+          !('photoPath' in keys)
+          || (
+            data.photoPath.size() <= 512
+            && data.photoPath.matches(
+              '^spaces/' + spaceId + '/photos/[A-Za-z0-9_-]+$'
+            )
+          )
+        )
+        && data.status in ['active', 'paused', 'ended']
+        && validSchedules(data.schedules)
+        && validCaregiverUids(spaceId, data.caregiverUids)
+        && data.recipientId.matches('^[A-Za-z0-9_-]{1,128}$')
+        && exists(
+          /databases/$(database)/documents/spaces/$(spaceId)/recipients/$(data.recipientId)
+        )
+        && data.createdByUid.matches('^[A-Za-z0-9_-]{1,128}$');
     }
 
     // Private profile: owner reads; owner may edit name and updatedAt only.
@@ -113,6 +251,30 @@ service cloud.firestore {
           && resource.data.status == 'pending'
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
           && request.resource.data.status == 'revoked';
+      }
+
+      // Medications: active members read; active admins and caregivers write
+      // with strict field validation. createdByUid/createdAt are immutable
+      // after creation. Never deletable from a client.
+      match /medications/{medicationId} {
+        allow read: if isActiveMember(spaceId);
+        allow create: if canManage(spaceId)
+          && request.resource.data.createdByUid == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time
+          && isValidMedication(spaceId, request.resource.data);
+        allow update: if canManage(spaceId)
+          && request.resource.data.createdByUid == resource.data.createdByUid
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time
+          && isValidMedication(spaceId, request.resource.data);
+        allow delete: if false;
+      }
+
+      // Doses: active members read; written by Cloud Functions only.
+      match /doses/{doseId} {
+        allow read: if isActiveMember(spaceId);
+        allow create, update, delete: if false;
       }
 
       // Audit log: admin reads; written by Cloud Functions only; append-only.

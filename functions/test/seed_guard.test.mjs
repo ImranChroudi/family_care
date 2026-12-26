@@ -47,6 +47,7 @@ test("seed is never imported or exported by functions/src/index.ts", () => {
   const exported = Object.keys(functions).sort();
   assert.deepEqual(exported, [
     "acceptInvitation",
+    "confirmDose",
     "createFamilySpace",
     "createInvitation",
     "ping",

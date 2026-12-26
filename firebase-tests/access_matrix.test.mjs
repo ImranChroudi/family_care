@@ -13,15 +13,19 @@ import {
   updateDoc,
   deleteDoc,
   FIXED_TIME,
+  MEDICATION_ID,
+  DOSE_ID,
+  makeMedication,
+  makeDose,
 } from "./helpers.mjs";
 
 after(async () => {
   await testEnv.cleanup();
 });
 
-// Access matrix from docs/DATABASE.md section 5, for every path in Task 3b:
-// path x role x operation. Written literally so any rule change that is not
-// reflected here makes this test fail.
+// Access matrix from docs/DATABASE.md sections 5 and 6, for every path in
+// Tasks 3b and 7: path x role x operation. Written literally so any rule
+// change that is not reflected here makes this test fail.
 // Roles: admin, caregiver, care_recipient are active members of space-a;
 // suspended and removed are non-active members of space-a; outsider is an
 // active member of space-b; signed_out has no auth.
@@ -78,6 +82,24 @@ const EXPECTED = {
     admin: { read: YES, create: NO, update: YES, delete: NO },
     caregiver: { read: NO, create: NO, update: NO, delete: NO },
     care_recipient: { read: NO, create: NO, update: NO, delete: NO },
+    suspended: { read: NO, create: NO, update: NO, delete: NO },
+    removed: { read: NO, create: NO, update: NO, delete: NO },
+    outsider: { read: NO, create: NO, update: NO, delete: NO },
+    signed_out: { read: NO, create: NO, update: NO, delete: NO },
+  },
+  medication: {
+    admin: { read: YES, create: YES, update: YES, delete: NO },
+    caregiver: { read: YES, create: YES, update: YES, delete: NO },
+    care_recipient: { read: YES, create: NO, update: NO, delete: NO },
+    suspended: { read: NO, create: NO, update: NO, delete: NO },
+    removed: { read: NO, create: NO, update: NO, delete: NO },
+    outsider: { read: NO, create: NO, update: NO, delete: NO },
+    signed_out: { read: NO, create: NO, update: NO, delete: NO },
+  },
+  dose: {
+    admin: { read: YES, create: NO, update: NO, delete: NO },
+    caregiver: { read: YES, create: NO, update: NO, delete: NO },
+    care_recipient: { read: YES, create: NO, update: NO, delete: NO },
     suspended: { read: NO, create: NO, update: NO, delete: NO },
     removed: { read: NO, create: NO, update: NO, delete: NO },
     outsider: { read: NO, create: NO, update: NO, delete: NO },
@@ -147,6 +169,18 @@ function targetsFor(role) {
       update: "spaces/space-a/invitations/inv-pending",
       delete: "spaces/space-a/invitations/inv-pending",
     },
+    medication: {
+      read: `spaces/space-a/medications/${MEDICATION_ID}`,
+      create: `spaces/space-a/medications/new-${role}`,
+      update: `spaces/space-a/medications/${MEDICATION_ID}`,
+      delete: `spaces/space-a/medications/${MEDICATION_ID}`,
+    },
+    dose: {
+      read: `spaces/space-a/doses/${DOSE_ID}`,
+      create: `spaces/space-a/doses/new-${role}`,
+      update: `spaces/space-a/doses/${DOSE_ID}`,
+      delete: `spaces/space-a/doses/${DOSE_ID}`,
+    },
     audit: {
       read: "spaces/space-a/audit/audit-1",
       create: `spaces/space-a/audit/new-${role}`,
@@ -202,6 +236,15 @@ const CREATE_PAYLOADS = {
     expiresAt: FIXED_TIME,
     createdAt: FIXED_TIME,
   }),
+  medication: (role) => {
+    const member = MEMBERS[role];
+    return makeMedication({
+      createdByUid: member ? member.uid : "u-anon",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+  },
+  dose: () => makeDose(),
   audit: () => ({
     action: "fake.event",
     actorUid: "u-admin",
@@ -223,6 +266,11 @@ const UPDATE_PAYLOADS = {
   member: { role: "admin" },
   recipient: { fullName: "Matrix Updated", updatedAt: serverTimestamp() },
   invitation: { status: "revoked" },
+  medication: makeMedication({
+    name: "Matrix Updated",
+    updatedAt: serverTimestamp(),
+  }),
+  dose: { status: "taken" },
   audit: { action: "matrix.updated" },
   invitationSecret: { tokenHash: "matrix-updated" },
 };
