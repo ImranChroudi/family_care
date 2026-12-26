@@ -45,7 +45,12 @@ test("seed is never imported or exported by functions/src/index.ts", () => {
   const require = createRequire(import.meta.url);
   const functions = require(resolve(functionsDir, "lib/index.js"));
   const exported = Object.keys(functions).sort();
-  assert.deepEqual(exported, ["createFamilySpace", "ping"]);
+  assert.deepEqual(exported, [
+    "acceptInvitation",
+    "createFamilySpace",
+    "createInvitation",
+    "ping",
+  ]);
   assert.equal(exported.includes("seed"), false);
 
   const indexSource = readFileSync(resolve(functionsDir, "src/index.ts"), "utf8");

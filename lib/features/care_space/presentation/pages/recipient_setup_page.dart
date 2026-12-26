@@ -21,6 +21,9 @@ class RecipientSetupPage extends ConsumerStatefulWidget {
     'recipient_setup_custom_relationship',
   );
   static const Key submitButtonKey = Key('recipient_setup_submit');
+  static const Key haveInvitationButtonKey = Key(
+    'recipient_setup_have_invitation',
+  );
 
   @override
   ConsumerState<RecipientSetupPage> createState() => _RecipientSetupPageState();
@@ -194,6 +197,14 @@ class _RecipientSetupPageState extends ConsumerState<RecipientSetupPage> {
                             child: state.isLoading
                                 ? _SetupButtonLoading(label: l10n.loading)
                                 : Text(l10n.saveAndContinue),
+                          ),
+                          SizedBox(height: tokens.spacing.md),
+                          OutlinedButton(
+                            key: RecipientSetupPage.haveInvitationButtonKey,
+                            onPressed: state.isLoading
+                                ? null
+                                : () => context.go(AppRoutes.acceptInvitation),
+                            child: Text(l10n.recipientSetupHaveInvitation),
                           ),
                           SizedBox(height: tokens.spacing.xl),
                           const Center(child: SignOutButton()),

@@ -371,10 +371,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inviteFamilyTitle => 'Invite family';
 
   @override
-  String get inviteFamilyPlaceholderMessage =>
-      'Inviting family will be available soon. You can continue to Home now.';
-
-  @override
   String get skipForNow => 'Skip for now';
 
   @override
@@ -407,4 +403,135 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get homeComingSoonMessage =>
       'Dose, task, and appointment summaries will appear here soon.';
+
+  @override
+  String get inviteFamilyHeading => 'Invite your family';
+
+  @override
+  String get inviteFamilyIntro =>
+      'Add family members by email. You can invite several people and remove anyone before sending.';
+
+  @override
+  String get inviteFamilyLocalNote =>
+      'Local development: invitation links are printed in the Functions emulator log instead of being emailed.';
+
+  @override
+  String get inviteEmailLabel => 'Email address';
+
+  @override
+  String get inviteEmailHelper => 'Invitations are sent when you tap Continue.';
+
+  @override
+  String get inviteAddButton => 'Add';
+
+  @override
+  String get inviteEmailRequired => 'Enter an email address.';
+
+  @override
+  String get inviteEmailInvalid => 'Enter a valid email address.';
+
+  @override
+  String get inviteEmailTooLong => 'Email must be 254 characters or fewer.';
+
+  @override
+  String get inviteEmailDuplicate => 'This email is already in the list.';
+
+  @override
+  String get inviteFamilyEmptyList => 'No family members added yet.';
+
+  @override
+  String get inviteRemoveEmailTooltip => 'Remove email';
+
+  @override
+  String get inviteContinueButton => 'Continue';
+
+  @override
+  String get inviteErrorInvalidInput =>
+      'Check the email addresses and try again.';
+
+  @override
+  String get inviteErrorInvalidInvitation =>
+      'This invitation can\'t be used. It may have expired, been revoked, or already belong to another family.';
+
+  @override
+  String get inviteErrorWrongAccount =>
+      'Sign in with the email address you were invited at and verify it first.';
+
+  @override
+  String get inviteErrorPermissionDenied =>
+      'You don\'t have permission to do this.';
+
+  @override
+  String get inviteErrorAlreadyPending =>
+      'An invitation is already pending for this email.';
+
+  @override
+  String get inviteErrorUnauthenticated =>
+      'Your session has expired. Please sign in again.';
+
+  @override
+  String get inviteErrorUnavailable => 'Check your connection and try again.';
+
+  @override
+  String get inviteErrorInvalidData =>
+      'Something went wrong. Please try again.';
+
+  @override
+  String get inviteErrorUnknown => 'Something went wrong. Please try again.';
+
+  @override
+  String get familyPendingInvitationsTitle => 'Pending invitations';
+
+  @override
+  String get familyNoPendingInvitations => 'No pending invitations.';
+
+  @override
+  String get familyInvitationsLoadError =>
+      'Couldn\'t load invitations. Check your connection and try again.';
+
+  @override
+  String get familyRevoke => 'Revoke';
+
+  @override
+  String get familyRevoking => 'Revoking...';
+
+  @override
+  String get familyRevokeConfirmTitle => 'Revoke invitation?';
+
+  @override
+  String familyRevokeConfirmMessage(String email) {
+    return 'Revoke the invitation for $email? They will no longer be able to join.';
+  }
+
+  @override
+  String get familyRevokeConfirmButton => 'Revoke';
+
+  @override
+  String get acceptInvitationTitle => 'Join your family';
+
+  @override
+  String get acceptInvitationIntro =>
+      'Paste the invitation link or code you received to join your family\'s care space.';
+
+  @override
+  String get acceptInvitationCodeLabel => 'Invitation link or code';
+
+  @override
+  String get acceptInvitationCodeRequired =>
+      'Paste the invitation link or code.';
+
+  @override
+  String get acceptInvitationCodeInvalid =>
+      'This link or code doesn\'t look right. Check it and try again.';
+
+  @override
+  String get acceptInvitationButton => 'Accept invitation';
+
+  @override
+  String get acceptInvitationVerificationRequired =>
+      'Verify your email address before accepting this invitation.';
+
+  @override
+  String get recipientSetupHaveInvitation =>
+      'Have an invitation? Join a family';
 }

@@ -369,10 +369,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get inviteFamilyTitle => 'دعوة العائلة';
 
   @override
-  String get inviteFamilyPlaceholderMessage =>
-      'ستتوفر دعوة العائلة قريبًا. يمكنك المتابعة إلى الرئيسية الآن.';
-
-  @override
   String get skipForNow => 'تخطي الآن';
 
   @override
@@ -406,4 +402,133 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get homeComingSoonMessage =>
       'ستظهر ملخصات الأدوية والمهام والمواعيد هنا قريبًا.';
+
+  @override
+  String get inviteFamilyHeading => 'ادعُ عائلتك';
+
+  @override
+  String get inviteFamilyIntro =>
+      'أضف أفراد العائلة عبر البريد الإلكتروني. يمكنك دعوة عدة أشخاص وإزالة أي شخص قبل الإرسال.';
+
+  @override
+  String get inviteFamilyLocalNote =>
+      'التطوير المحلي: تُطبع روابط الدعوة في سجل محاكي Functions بدلًا من إرسالها بالبريد.';
+
+  @override
+  String get inviteEmailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get inviteEmailHelper => 'تُرسل الدعوات عند الضغط على متابعة.';
+
+  @override
+  String get inviteAddButton => 'إضافة';
+
+  @override
+  String get inviteEmailRequired => 'أدخل بريدًا إلكترونيًا.';
+
+  @override
+  String get inviteEmailInvalid => 'أدخل بريدًا إلكترونيًا صالحًا.';
+
+  @override
+  String get inviteEmailTooLong =>
+      'يجب ألا يتجاوز البريد الإلكتروني 254 حرفًا.';
+
+  @override
+  String get inviteEmailDuplicate =>
+      'هذا البريد الإلكتروني موجود في القائمة بالفعل.';
+
+  @override
+  String get inviteFamilyEmptyList => 'لم يُضف أي أفراد للعائلة بعد.';
+
+  @override
+  String get inviteRemoveEmailTooltip => 'إزالة البريد الإلكتروني';
+
+  @override
+  String get inviteContinueButton => 'متابعة';
+
+  @override
+  String get inviteErrorInvalidInput =>
+      'تحقق من عناوين البريد الإلكتروني وحاول مرة أخرى.';
+
+  @override
+  String get inviteErrorInvalidInvitation =>
+      'لا يمكن استخدام هذه الدعوة. ربما انتهت صلاحيتها أو أُلغيت أو أن حسابك ينتمي بالفعل إلى عائلة أخرى.';
+
+  @override
+  String get inviteErrorWrongAccount =>
+      'سجّل الدخول بالبريد الإلكتروني الذي تلقيت عليه الدعوة وتحقق منه أولًا.';
+
+  @override
+  String get inviteErrorPermissionDenied => 'ليس لديك إذن للقيام بذلك.';
+
+  @override
+  String get inviteErrorAlreadyPending =>
+      'توجد دعوة قيد الانتظار لهذا البريد الإلكتروني بالفعل.';
+
+  @override
+  String get inviteErrorUnauthenticated =>
+      'انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.';
+
+  @override
+  String get inviteErrorUnavailable => 'تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get inviteErrorInvalidData => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get inviteErrorUnknown => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get familyPendingInvitationsTitle => 'الدعوات قيد الانتظار';
+
+  @override
+  String get familyNoPendingInvitations => 'لا توجد دعوات قيد الانتظار.';
+
+  @override
+  String get familyInvitationsLoadError =>
+      'تعذر تحميل الدعوات. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get familyRevoke => 'إلغاء';
+
+  @override
+  String get familyRevoking => 'جارٍ الإلغاء...';
+
+  @override
+  String get familyRevokeConfirmTitle => 'إلغاء الدعوة؟';
+
+  @override
+  String familyRevokeConfirmMessage(String email) {
+    return 'إلغاء دعوة $email؟ لن يتمكن من الانضمام بعد الآن.';
+  }
+
+  @override
+  String get familyRevokeConfirmButton => 'إلغاء';
+
+  @override
+  String get acceptInvitationTitle => 'انضم إلى عائلتك';
+
+  @override
+  String get acceptInvitationIntro =>
+      'الصق رابط الدعوة أو الرمز الذي تلقيته للانضمام إلى مساحة الرعاية الخاصة بعائلتك.';
+
+  @override
+  String get acceptInvitationCodeLabel => 'رابط الدعوة أو الرمز';
+
+  @override
+  String get acceptInvitationCodeRequired => 'الصق رابط الدعوة أو الرمز.';
+
+  @override
+  String get acceptInvitationCodeInvalid =>
+      'لا يبدو هذا الرابط أو الرمز صحيحًا. تحقق منه وحاول مرة أخرى.';
+
+  @override
+  String get acceptInvitationButton => 'قبول الدعوة';
+
+  @override
+  String get acceptInvitationVerificationRequired =>
+      'تحقق من بريدك الإلكتروني قبل قبول هذه الدعوة.';
+
+  @override
+  String get recipientSetupHaveInvitation => 'لديك دعوة؟ انضم إلى عائلة';
 }

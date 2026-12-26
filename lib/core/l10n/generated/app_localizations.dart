@@ -773,12 +773,6 @@ abstract class AppLocalizations {
   /// **'Invite family'**
   String get inviteFamilyTitle;
 
-  /// No description provided for @inviteFamilyPlaceholderMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Inviting family will be available soon. You can continue to Home now.'**
-  String get inviteFamilyPlaceholderMessage;
-
   /// No description provided for @skipForNow.
   ///
   /// In en, this message translates to:
@@ -832,6 +826,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dose, task, and appointment summaries will appear here soon.'**
   String get homeComingSoonMessage;
+
+  /// No description provided for @inviteFamilyHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your family'**
+  String get inviteFamilyHeading;
+
+  /// No description provided for @inviteFamilyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Add family members by email. You can invite several people and remove anyone before sending.'**
+  String get inviteFamilyIntro;
+
+  /// No description provided for @inviteFamilyLocalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Local development: invitation links are printed in the Functions emulator log instead of being emailed.'**
+  String get inviteFamilyLocalNote;
+
+  /// No description provided for @inviteEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get inviteEmailLabel;
+
+  /// No description provided for @inviteEmailHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitations are sent when you tap Continue.'**
+  String get inviteEmailHelper;
+
+  /// No description provided for @inviteAddButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get inviteAddButton;
+
+  /// No description provided for @inviteEmailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an email address.'**
+  String get inviteEmailRequired;
+
+  /// No description provided for @inviteEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get inviteEmailInvalid;
+
+  /// No description provided for @inviteEmailTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Email must be 254 characters or fewer.'**
+  String get inviteEmailTooLong;
+
+  /// No description provided for @inviteEmailDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already in the list.'**
+  String get inviteEmailDuplicate;
+
+  /// No description provided for @inviteFamilyEmptyList.
+  ///
+  /// In en, this message translates to:
+  /// **'No family members added yet.'**
+  String get inviteFamilyEmptyList;
+
+  /// No description provided for @inviteRemoveEmailTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove email'**
+  String get inviteRemoveEmailTooltip;
+
+  /// No description provided for @inviteContinueButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get inviteContinueButton;
+
+  /// No description provided for @inviteErrorInvalidInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the email addresses and try again.'**
+  String get inviteErrorInvalidInput;
+
+  /// No description provided for @inviteErrorInvalidInvitation.
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation can\'t be used. It may have expired, been revoked, or already belong to another family.'**
+  String get inviteErrorInvalidInvitation;
+
+  /// No description provided for @inviteErrorWrongAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with the email address you were invited at and verify it first.'**
+  String get inviteErrorWrongAccount;
+
+  /// No description provided for @inviteErrorPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have permission to do this.'**
+  String get inviteErrorPermissionDenied;
+
+  /// No description provided for @inviteErrorAlreadyPending.
+  ///
+  /// In en, this message translates to:
+  /// **'An invitation is already pending for this email.'**
+  String get inviteErrorAlreadyPending;
+
+  /// No description provided for @inviteErrorUnauthenticated.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again.'**
+  String get inviteErrorUnauthenticated;
+
+  /// No description provided for @inviteErrorUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get inviteErrorUnavailable;
+
+  /// No description provided for @inviteErrorInvalidData.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get inviteErrorInvalidData;
+
+  /// No description provided for @inviteErrorUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get inviteErrorUnknown;
+
+  /// No description provided for @familyPendingInvitationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending invitations'**
+  String get familyPendingInvitationsTitle;
+
+  /// No description provided for @familyNoPendingInvitations.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending invitations.'**
+  String get familyNoPendingInvitations;
+
+  /// No description provided for @familyInvitationsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load invitations. Check your connection and try again.'**
+  String get familyInvitationsLoadError;
+
+  /// No description provided for @familyRevoke.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke'**
+  String get familyRevoke;
+
+  /// No description provided for @familyRevoking.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoking...'**
+  String get familyRevoking;
+
+  /// No description provided for @familyRevokeConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke invitation?'**
+  String get familyRevokeConfirmTitle;
+
+  /// No description provided for @familyRevokeConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke the invitation for {email}? They will no longer be able to join.'**
+  String familyRevokeConfirmMessage(String email);
+
+  /// No description provided for @familyRevokeConfirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke'**
+  String get familyRevokeConfirmButton;
+
+  /// No description provided for @acceptInvitationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join your family'**
+  String get acceptInvitationTitle;
+
+  /// No description provided for @acceptInvitationIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the invitation link or code you received to join your family\'s care space.'**
+  String get acceptInvitationIntro;
+
+  /// No description provided for @acceptInvitationCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation link or code'**
+  String get acceptInvitationCodeLabel;
+
+  /// No description provided for @acceptInvitationCodeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the invitation link or code.'**
+  String get acceptInvitationCodeRequired;
+
+  /// No description provided for @acceptInvitationCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This link or code doesn\'t look right. Check it and try again.'**
+  String get acceptInvitationCodeInvalid;
+
+  /// No description provided for @acceptInvitationButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept invitation'**
+  String get acceptInvitationButton;
+
+  /// No description provided for @acceptInvitationVerificationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your email address before accepting this invitation.'**
+  String get acceptInvitationVerificationRequired;
+
+  /// No description provided for @recipientSetupHaveInvitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Have an invitation? Join a family'**
+  String get recipientSetupHaveInvitation;
 }
 
 class _AppLocalizationsDelegate

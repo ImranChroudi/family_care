@@ -1,6 +1,6 @@
 import test, { after, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import { serverTimestamp } from "firebase/firestore";
+import { query, serverTimestamp, where } from "firebase/firestore";
 import {
   testEnv,
   resetFirestore,
@@ -38,6 +38,27 @@ test("invitations read and LIST: admin only", async () => {
     await assertFails(getDocs(collection(dbFor(role), "spaces/space-a/invitations")));
   }
   await assertFails(getDocs(collection(adminDb, "spaces/space-b/invitations")));
+});
+
+test("pending invitations query: admin only", async () => {
+  const adminDb = dbFor("admin");
+  const pendingQuery = collection(adminDb, "spaces/space-a/invitations");
+  const snap = await assertSucceeds(
+    getDocs(query(pendingQuery, where("status", "==", "pending"))),
+  );
+  assert.equal(snap.size, 1);
+  assert.equal(snap.docs[0].get("status"), "pending");
+
+  for (const role of ["caregiver", "care_recipient", "suspended", "removed", "outsider", "signed_out"]) {
+    await assertFails(
+      getDocs(
+        query(
+          collection(dbFor(role), "spaces/space-a/invitations"),
+          where("status", "==", "pending"),
+        ),
+      ),
+    );
+  }
 });
 
 test("admin may revoke a pending invitation by changing status only", async () => {

@@ -1,6 +1,6 @@
 import 'package:app_medicament/features/appointments/presentation/pages/appointments_page.dart';
 import 'package:app_medicament/features/documents/presentation/pages/health_records_page.dart';
-import 'package:app_medicament/features/family_tasks/presentation/pages/family_page.dart';
+import 'package:app_medicament/features/care_space/presentation/pages/family_page.dart';
 import 'package:app_medicament/features/home/presentation/pages/home_page.dart';
 import 'package:app_medicament/features/medications/presentation/pages/medications_page.dart';
 import 'package:app_medicament/features/profile/presentation/pages/profile_page.dart';

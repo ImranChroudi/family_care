@@ -3,8 +3,10 @@ import 'package:app_medicament/core/router/app_routes.dart';
 import 'package:app_medicament/core/widgets/sign_out_button.dart';
 import 'package:app_medicament/features/auth/domain/value_objects/auth_result.dart';
 import 'package:app_medicament/features/auth/presentation/pages/sign_in_page.dart';
+import 'package:app_medicament/features/auth/presentation/pages/sign_up_page.dart';
 import 'package:app_medicament/features/care_space/domain/entities/space_membership.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/space_membership_repository.dart';
+import 'package:app_medicament/features/care_space/presentation/pages/accept_invitation_page.dart';
 import 'package:app_medicament/features/care_space/presentation/pages/invite_family_setup_page.dart';
 import 'package:app_medicament/features/care_space/presentation/pages/recipient_setup_page.dart';
 import 'package:app_medicament/features/dads_view/presentation/pages/dads_view_page.dart';
@@ -88,7 +90,119 @@ void main() {
     GoRouter.of(context).go(AppRoutes.inviteSetup);
     await tester.pumpAndSettle();
     expect(find.byKey(DadsViewPage.pageKey), findsOneWidget);
+
+    GoRouter.of(context).go(AppRoutes.acceptInvitation);
+    await tester.pumpAndSettle();
+    expect(find.byKey(DadsViewPage.pageKey), findsOneWidget);
   });
+
+  testWidgets(
+    'signed out deep link to accept invitation preserves from through auth',
+    (tester) async {
+      await pumpFamilyCareApp(
+        tester,
+        authRepository: FakeAuthRepository(),
+        membershipRepository: FakeSpaceMembershipRepository(),
+      );
+      expect(find.byKey(SignInPage.pageKey), findsOneWidget);
+
+      final deepLink = Uri(
+        path: AppRoutes.acceptInvitation,
+        queryParameters: {'invitationId': 'inv-1', 'token': 'tok_123'},
+      ).toString();
+      GoRouter.of(tester.element(find.byKey(SignInPage.pageKey))).go(deepLink);
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(SignInPage.pageKey), findsOneWidget);
+      var uri = GoRouterState.of(tester.element(find.byKey(SignInPage.pageKey)))
+          .uri;
+      expect(uri.queryParameters['from'], deepLink);
+
+      await tester.tap(find.text('Create an account'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(SignUpPage.pageKey), findsOneWidget);
+      uri = GoRouterState.of(tester.element(find.byKey(SignUpPage.pageKey)))
+          .uri;
+      expect(uri.queryParameters['from'], deepLink);
+
+      await tester.tap(find.text('Back to sign in'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(SignInPage.pageKey), findsOneWidget);
+
+      final fields = find.byType(TextFormField);
+      await tester.enterText(fields.at(0), 'invited@example.test');
+      await tester.enterText(fields.at(1), 'secret1');
+      await tester.tap(find.byKey(SignInPage.submitButtonKey));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(AcceptInvitationPage.pageKey), findsOneWidget);
+      final acceptUri = GoRouterState.of(
+        tester.element(find.byKey(AcceptInvitationPage.pageKey)),
+      ).uri;
+      expect(acceptUri.path, AppRoutes.acceptInvitation);
+      expect(acceptUri.queryParameters['invitationId'], 'inv-1');
+      expect(acceptUri.queryParameters['token'], 'tok_123');
+      final field = tester.widget<TextFormField>(
+        find.descendant(
+          of: find.byKey(AcceptInvitationPage.codeFieldKey),
+          matching: find.byType(TextFormField),
+        ),
+      );
+      expect(field.controller?.text, 'inv-1.tok_123');
+    },
+  );
+
+  testWidgets('signed in users without a space can open accept invitation', (
+    tester,
+  ) async {
+    await pumpFamilyCareApp(
+      tester,
+      authRepository: FakeAuthRepository(currentUser: testAuthUser),
+      membershipRepository: FakeSpaceMembershipRepository(),
+    );
+    expect(find.byKey(RecipientSetupPage.pageKey), findsOneWidget);
+
+    GoRouter.of(tester.element(find.byKey(RecipientSetupPage.pageKey)))
+        .go(AppRoutes.acceptInvitation);
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(AcceptInvitationPage.pageKey), findsOneWidget);
+    expect(find.byKey(RecipientSetupPage.pageKey), findsNothing);
+  });
+
+  testWidgets('external from params are ignored', (tester) async {
+    await pumpFamilyCareApp(
+      tester,
+      authRepository: FakeAuthRepository(currentUser: testAuthUser),
+      membershipRepository: FakeSpaceMembershipRepository(),
+    );
+    expect(find.byKey(RecipientSetupPage.pageKey), findsOneWidget);
+
+    GoRouter.of(tester.element(find.byKey(RecipientSetupPage.pageKey))).go(
+      Uri(
+        path: AppRoutes.signIn,
+        queryParameters: {'from': 'https://evil.test/steal'},
+      ).toString(),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(RecipientSetupPage.pageKey), findsOneWidget);
+  });
+
+  testWidgets(
+    'signed in users with a space are redirected away from accept invitation',
+    (tester) async {
+      await pumpFamilyCareApp(tester);
+      expect(find.byKey(HomePage.pageKey), findsOneWidget);
+
+      GoRouter.of(tester.element(find.byKey(HomePage.pageKey)))
+          .go(AppRoutes.acceptInvitation);
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(HomePage.pageKey), findsOneWidget);
+      expect(find.byKey(AcceptInvitationPage.pageKey), findsNothing);
+    },
+  );
 
   testWidgets('admin with a space can open invite setup', (tester) async {
     await pumpFamilyCareApp(tester);

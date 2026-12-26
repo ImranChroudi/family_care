@@ -10,11 +10,12 @@ import 'package:app_medicament/features/appointments/presentation/pages/appointm
 import 'package:app_medicament/features/auth/presentation/pages/sign_in_page.dart';
 import 'package:app_medicament/features/auth/presentation/pages/sign_up_page.dart';
 import 'package:app_medicament/features/care_space/domain/entities/space_membership.dart';
+import 'package:app_medicament/features/care_space/presentation/pages/accept_invitation_page.dart';
+import 'package:app_medicament/features/care_space/presentation/pages/family_page.dart';
 import 'package:app_medicament/features/care_space/presentation/pages/invite_family_setup_page.dart';
 import 'package:app_medicament/features/care_space/presentation/pages/recipient_setup_page.dart';
 import 'package:app_medicament/features/dads_view/presentation/pages/dads_view_page.dart';
 import 'package:app_medicament/features/documents/presentation/pages/health_records_page.dart';
-import 'package:app_medicament/features/family_tasks/presentation/pages/family_page.dart';
 import 'package:app_medicament/features/home/presentation/pages/home_page.dart';
 import 'package:app_medicament/features/medications/presentation/pages/medications_page.dart';
 import 'package:app_medicament/features/profile/presentation/pages/profile_page.dart';
@@ -31,7 +32,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     initialLocation: AppRoutes.root,
     refreshListenable: refresh,
     redirect: (context, state) {
-      return _redirectForSession(ref.read(sessionProvider), state.uri.path);
+      return _redirectForSession(ref.read(sessionProvider), state.uri);
     },
     routes: [
       GoRoute(
@@ -53,6 +54,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.inviteSetup,
         builder: (context, state) => const InviteFamilySetupPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.acceptInvitation,
+        builder: (context, state) => AcceptInvitationPage(
+          initialInvitationId: state.uri.queryParameters['invitationId'],
+          initialToken: state.uri.queryParameters['token'],
+        ),
       ),
       GoRoute(
         path: AppRoutes.dadsView,
@@ -85,10 +93,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-String? _redirectForSession(SessionState session, String location) {
+String? _redirectForSession(SessionState session, Uri uri) {
+  final location = uri.path;
   switch (session) {
     case SessionLoading(:final hasUser):
       if (location == AppRoutes.root) {
+        return null;
+      }
+      // Keep a deep-linked invitation while auth is being restored.
+      if (location == AppRoutes.acceptInvitation) {
         return null;
       }
       // Keep the setup step visible while the space membership is reloaded
@@ -102,14 +115,29 @@ String? _redirectForSession(SessionState session, String location) {
     case SessionFailure():
       return location == AppRoutes.root ? null : AppRoutes.root;
     case SessionSignedOut():
-      return location == AppRoutes.signIn || location == AppRoutes.signUp
-          ? null
-          : AppRoutes.signIn;
+      if (location == AppRoutes.signIn || location == AppRoutes.signUp) {
+        return null;
+      }
+      if (location == AppRoutes.acceptInvitation) {
+        return Uri(
+          path: AppRoutes.signIn,
+          queryParameters: {'from': uri.toString()},
+        ).toString();
+      }
+      return AppRoutes.signIn;
     case SessionSignedIn(:final membership):
       if (membership == null) {
-        return location == AppRoutes.recipientSetup
-            ? null
-            : AppRoutes.recipientSetup;
+        if (location == AppRoutes.recipientSetup ||
+            location == AppRoutes.acceptInvitation) {
+          return null;
+        }
+        if (location == AppRoutes.signIn || location == AppRoutes.signUp) {
+          final from = _acceptInvitationFrom(uri);
+          if (from != null) {
+            return from;
+          }
+        }
+        return AppRoutes.recipientSetup;
       }
       final destination = switch (membership.role) {
         SpaceRole.careRecipient => AppRoutes.dadsView,
@@ -119,7 +147,8 @@ String? _redirectForSession(SessionState session, String location) {
           location == AppRoutes.root ||
           location == AppRoutes.signIn ||
           location == AppRoutes.signUp ||
-          location == AppRoutes.recipientSetup;
+          location == AppRoutes.recipientSetup ||
+          location == AppRoutes.acceptInvitation;
       if (isEntryOrSetup) {
         return destination;
       }
@@ -132,6 +161,21 @@ String? _redirectForSession(SessionState session, String location) {
       }
       return null;
   }
+}
+
+String? _acceptInvitationFrom(Uri uri) {
+  final from = uri.queryParameters['from'];
+  if (from == null || from.isEmpty) {
+    return null;
+  }
+  final parsed = Uri.tryParse(from);
+  if (parsed == null ||
+      parsed.hasScheme ||
+      parsed.hasAuthority ||
+      parsed.path != AppRoutes.acceptInvitation) {
+    return null;
+  }
+  return from;
 }
 
 class _RouterRefreshNotifier extends ChangeNotifier {

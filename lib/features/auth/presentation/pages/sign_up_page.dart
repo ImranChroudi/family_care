@@ -160,7 +160,14 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                     TextButton(
                       onPressed: state.isLoading
                           ? null
-                          : () => context.go(AppRoutes.signIn),
+                          : () {
+                              final from = GoRouterState.of(context)
+                                  .uri
+                                  .queryParameters['from'];
+                              context.go(
+                                AppRoutes.withFrom(AppRoutes.signIn, from),
+                              );
+                            },
                       child: Text(l10n.signInLink),
                     ),
                   ],

@@ -4,9 +4,11 @@ import 'package:app_medicament/features/auth/domain/entities/auth_user.dart';
 import 'package:app_medicament/features/auth/domain/repositories/auth_repository.dart';
 import 'package:app_medicament/features/auth/domain/value_objects/auth_result.dart';
 import 'package:app_medicament/features/care_space/data/firebase_care_space_repository.dart';
+import 'package:app_medicament/features/care_space/data/firebase_invitation_repository.dart';
 import 'package:app_medicament/features/care_space/data/firestore_space_membership_repository.dart';
 import 'package:app_medicament/features/care_space/domain/entities/space_membership.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/care_space_repository.dart';
+import 'package:app_medicament/features/care_space/domain/repositories/invitation_repository.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/space_membership_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -36,6 +38,14 @@ final careSpaceRepositoryProvider = Provider<CareSpaceRepository>((ref) {
     throw StateError('Firebase services are not initialized.');
   }
   return FirebaseCareSpaceRepository(services.functions, services.firestore);
+});
+
+final invitationRepositoryProvider = Provider<InvitationRepository>((ref) {
+  final services = FirebaseServices.current;
+  if (services == null) {
+    throw StateError('Firebase services are not initialized.');
+  }
+  return FirebaseInvitationRepository(services.functions, services.firestore);
 });
 
 final authUserProvider = StreamProvider<AuthUser?>((ref) {

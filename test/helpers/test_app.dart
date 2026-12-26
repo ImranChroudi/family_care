@@ -7,6 +7,7 @@ import 'package:app_medicament/features/auth/domain/repositories/auth_repository
 import 'package:app_medicament/features/care_space/domain/entities/care_recipient.dart';
 import 'package:app_medicament/features/care_space/domain/entities/space_membership.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/care_space_repository.dart';
+import 'package:app_medicament/features/care_space/domain/repositories/invitation_repository.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/space_membership_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,6 +15,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'fake_auth_repository.dart';
 import 'fake_care_space_repository.dart';
+import 'fake_invitation_repository.dart';
 import 'fake_space_membership_repository.dart';
 
 const Size narrowSize = Size(400, 800);
@@ -45,6 +47,7 @@ Future<void> pumpFamilyCareApp(
   AuthRepository? authRepository,
   SpaceMembershipRepository? membershipRepository,
   CareSpaceRepository? careSpaceRepository,
+  InvitationRepository? invitationRepository,
   bool settle = true,
 }) async {
   tester.view.physicalSize = size;
@@ -59,6 +62,7 @@ Future<void> pumpFamilyCareApp(
   final careSpace =
       careSpaceRepository ??
       FakeCareSpaceRepository(recipient: testCareRecipient);
+  final invitations = invitationRepository ?? FakeInvitationRepository();
 
   await tester.pumpWidget(
     ProviderScope(
@@ -66,6 +70,7 @@ Future<void> pumpFamilyCareApp(
         authRepositoryProvider.overrideWithValue(auth),
         spaceMembershipRepositoryProvider.overrideWithValue(membership),
         careSpaceRepositoryProvider.overrideWithValue(careSpace),
+        invitationRepositoryProvider.overrideWithValue(invitations),
       ],
       child: FamilyCareApp(locale: locale),
     ),
