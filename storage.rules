@@ -2,17 +2,8 @@ rules_version = '2';
 
 service firebase.storage {
   match /b/{bucket}/o {
-    // TEMPORARY (Task 3a emulator check only): proves an authenticated client
-    // can upload to the Storage emulator. Removed in Task 3b when the real
-    // security rules are written.
-    match /emulator-check/{uid}/{fileName} {
-      allow write: if request.auth != null
-        && request.auth.uid == uid
-        && request.resource.size < 1024;
-      allow read: if request.auth != null && request.auth.uid == uid;
-    }
-
-    // Default deny: everything else is closed until Task 3b rules are added.
+    // Closed until Task 12 adds the real storage rules
+    // (spaces/{spaceId}/files and spaces/{spaceId}/photos).
     match /{allPaths=**} {
       allow read, write: if false;
     }

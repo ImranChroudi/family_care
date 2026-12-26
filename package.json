@@ -5,9 +5,14 @@
     "node": ">=22"
   },
   "scripts": {
-    "emulators": "firebase emulators:start"
+    "emulators": "firebase emulators:start",
+    "test:rules": "node firebase-tests/require-node.mjs rules && npx firebase emulators:exec --project demo-familycare --only firestore,storage \"node --test --test-concurrency=1 firebase-tests/*.test.mjs\"",
+    "test:functions": "node firebase-tests/require-node.mjs functions && npm --prefix functions run build && npx firebase emulators:exec --project demo-familycare --only auth,firestore,functions \"node --test --test-concurrency=1 functions/test/*.test.mjs\"",
+    "seed": "node functions/lib/dev/seed.js"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
+    "firebase": "13.5.0",
     "firebase-tools": "16.0.1"
   }
 }

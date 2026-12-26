@@ -1,15 +1,133 @@
 rules_version = '2';
 
+// FamilyCare Firestore security rules - Task 3b.
+//
+// Access-call budget: every rule evaluation performs at most 3 get()/exists()
+// calls on Firestore documents, on the caller's own membership document:
+// - isActiveMember(): exists(member) + get(member).status  -> 2 calls
+// - isAdmin(): isActiveMember() + get(member).role         -> 3 calls
+// Other rules use at most 2 calls. The platform limit is 10 access calls per
+// single-document request/query and 20 per batch/transaction; clients never
+// use batches/transactions on these paths. The heaviest path is an admin
+// update of a recipient or an admin revoke of an invitation (isAdmin).
+//
+// Default deny: every path not explicitly matched here is denied at the end.
+// Only Cloud Functions (Admin SDK, which bypasses rules) write spaces, members,
+// recipients (create), invitations (create), invitationSecrets, mirrors, users
+// (create), and audit events.
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    // TEMPORARY (Task 3a emulator check only): proves an authenticated client
-    // can write and read through the Firestore emulator. Removed in Task 3b
-    // when the real security rules are written.
-    match /emulatorCheck/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+
+    function signedIn() {
+      return request.auth != null;
     }
 
-    // Default deny: everything else is closed until Task 3b rules are added.
+    function memberPath(spaceId) {
+      return /databases/$(database)/documents/spaces/$(spaceId)/members/$(request.auth.uid);
+    }
+
+    // "Member" means an active member of the space.
+    function isActiveMember(spaceId) {
+      return signedIn()
+        && exists(memberPath(spaceId))
+        && get(memberPath(spaceId)).data.status == 'active';
+    }
+
+    function isAdmin(spaceId) {
+      return isActiveMember(spaceId)
+        && get(memberPath(spaceId)).data.role == 'admin';
+    }
+
+    function isNonEmptyText(value, maxLength) {
+      return value is string
+        && value.size() >= 1
+        && value.size() <= maxLength
+        && value.matches('.*[^\\s].*');
+    }
+
+    function isTimeZone(value) {
+      return value is string
+        && value.size() >= 1
+        && value.size() <= 64
+        && value.matches('^([A-Za-z][A-Za-z0-9_+-]*(/[A-Za-z0-9_+-]+)+|UTC)$');
+    }
+
+    // Private profile: owner reads; owner may edit name and updatedAt only.
+    // Created by Cloud Functions. Never deletable from a client.
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create, delete: if false;
+      allow update: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fullName', 'updatedAt'])
+        && isNonEmptyText(request.resource.data.fullName, 100)
+        && request.resource.data.updatedAt == request.time;
+
+      // Space mirror: owner reads; written by Cloud Functions only.
+      match /spaces/{spaceId} {
+        allow read: if signedIn() && request.auth.uid == uid;
+        allow create, update, delete: if false;
+      }
+    }
+
+    match /spaces/{spaceId} {
+      allow read: if isActiveMember(spaceId);
+      allow create, delete: if false;
+      allow update: if isAdmin(spaceId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'updatedAt'])
+        && isNonEmptyText(request.resource.data.name, 100)
+        && request.resource.data.updatedAt == request.time;
+
+      // Membership: active members read; written by Cloud Functions only.
+      match /members/{uid} {
+        allow read: if isActiveMember(spaceId);
+        allow create, update, delete: if false;
+      }
+
+      // Care recipient: active members read; admin may edit only the safe
+      // profile fields. linkedUid, relationships and createdAt are never
+      // client-editable (changed by Cloud Functions only). Create by function.
+      match /recipients/{recipientId} {
+        allow read: if isActiveMember(spaceId);
+        allow create, delete: if false;
+        allow update: if isAdmin(spaceId)
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['fullName', 'dateOfBirth', 'timeZone', 'updatedAt'])
+          && request.resource.data.keys().hasAll(['fullName', 'timeZone', 'updatedAt'])
+          && isNonEmptyText(request.resource.data.fullName, 100)
+          && isTimeZone(request.resource.data.timeZone)
+          && (
+               !request.resource.data.keys().hasAny(['dateOfBirth'])
+               || request.resource.data.dateOfBirth is timestamp
+             )
+          && request.resource.data.updatedAt == request.time;
+      }
+
+      // Invitations: admin reads; admin may only move a pending invitation
+      // to revoked by changing status. Create by Cloud Functions only.
+      match /invitations/{invitationId} {
+        allow read: if isAdmin(spaceId);
+        allow create, delete: if false;
+        allow update: if isAdmin(spaceId)
+          && resource.data.status == 'pending'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+          && request.resource.data.status == 'revoked';
+      }
+
+      // Audit log: admin reads; written by Cloud Functions only; append-only.
+      match /audit/{eventId} {
+        allow read: if isAdmin(spaceId);
+        allow create, update, delete: if false;
+      }
+    }
+
+    // Invitation secrets: no client access at all. Cloud Functions only.
+    match /invitationSecrets/{invitationId} {
+      allow read, write: if false;
+    }
+
+    // Default deny: everything else is closed.
     match /{document=**} {
       allow read, write: if false;
     }

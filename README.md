@@ -11,7 +11,10 @@ Local development uses the Firebase Local Emulator Suite with the demo project
 
 Requirements:
 
-- Node.js 22 or later (`nvm use` reads `.nvmrc`)
+- Node.js 22 for the app, emulators, Cloud Functions, and seed script (`nvm use`
+  reads `.nvmrc`, which pins 22)
+- Node.js 24.12 or later for the security rules tests
+  (`@firebase/rules-unit-testing@6` requires it)
 - Java 25 or later for the Firestore and Storage emulators
 - Flutter stable
 
@@ -44,6 +47,57 @@ npx firebase emulators:start --import=./emulator-data --export-on-exit=./emulato
 ```
 
 `emulator-data/` and the emulator logs are ignored by Git.
+
+## Seed data for local testing
+
+The seed script creates fictional Auth users and one fictional care space in
+the running emulators. It refuses to run unless both emulator host variables
+are set, so it can never reach a real Firebase project.
+
+With the emulators already running in another terminal:
+
+```sh
+npm --prefix functions run build
+FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 \
+FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 \
+npm run seed
+```
+
+The script is idempotent. It creates three fictional accounts, all with the
+password `SeedPassword123!`:
+
+| Account | Role in the fictional space |
+|---|---|
+| `sara.admin@example.test` | `admin` |
+| `omar.caregiver@example.test` | `caregiver` |
+| `youssef.recipient@example.test` | `care_recipient` |
+
+The seeded space is `spaces/seed-space-family` ("Family of Youssef"). You can
+browse it in the Emulator UI at http://127.0.0.1:4000.
+
+## Tests
+
+Rules tests and function tests need different Node versions, so the root
+scripts check the running version and stop with a clear message if it is wrong.
+Each script starts its own emulators with `firebase emulators:exec`; stop any
+already running `firebase emulators:start` first so the ports are free.
+
+Security rules tests (Firestore and Storage emulators), Node.js 24.12+:
+
+```sh
+nvm use 24
+npm run test:rules
+```
+
+Cloud Functions tests (Auth, Firestore, and Functions emulators), Node.js 22:
+
+```sh
+nvm use 22
+npm run test:functions
+```
+
+`npm run test:functions` builds `functions/` first and runs the tests with
+`node --test` against the callable function emulator.
 
 ## Run the app
 
