@@ -1,6 +1,7 @@
 import 'package:app_medicament/core/l10n/generated/app_localizations.dart';
 import 'package:app_medicament/core/router/app_destinations.dart';
 import 'package:app_medicament/core/theme/app_theme_extension.dart';
+import 'package:app_medicament/core/widgets/email_verification_banner.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -24,13 +25,20 @@ class AppShell extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(currentDestination.label(l10n))),
-      body: isWide
-          ? _WideLayout(
-              navigationShell: navigationShell,
-              currentIndex: currentIndex,
-              horizontalPadding: tokens.spacing.xl,
-            )
-          : navigationShell,
+      body: Column(
+        children: [
+          const EmailVerificationBanner(),
+          Expanded(
+            child: isWide
+                ? _WideLayout(
+                    navigationShell: navigationShell,
+                    currentIndex: currentIndex,
+                    horizontalPadding: tokens.spacing.xl,
+                  )
+                : navigationShell,
+          ),
+        ],
+      ),
       bottomNavigationBar: isWide
           ? null
           : NavigationBar(

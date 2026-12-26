@@ -132,4 +132,152 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get emulatorCheckNotStarted => 'لم يبدأ';
+
+  @override
+  String get signInTitle => 'تسجيل الدخول';
+
+  @override
+  String get signInSubtitle => 'مرحبًا بعودتك إلى FamilyCare';
+
+  @override
+  String get signUpTitle => 'إنشاء حساب';
+
+  @override
+  String get signUpSubtitle => 'ابدأ بمشاركة الرعاية مع عائلتك.';
+
+  @override
+  String get nameLabel => 'الاسم الكامل';
+
+  @override
+  String get emailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get passwordLabel => 'كلمة المرور';
+
+  @override
+  String get signInButton => 'تسجيل الدخول';
+
+  @override
+  String get signUpButton => 'إنشاء حساب';
+
+  @override
+  String get signUpLink => 'إنشاء حساب';
+
+  @override
+  String get signInLink => 'العودة إلى تسجيل الدخول';
+
+  @override
+  String get forgotPassword => 'نسيت كلمة المرور؟';
+
+  @override
+  String get passwordHelper => '6 أحرف على الأقل.';
+
+  @override
+  String get verificationEmailNotice =>
+      'سنرسل رسالة تحقق إلى بريدك الإلكتروني بعد إنشاء الحساب.';
+
+  @override
+  String get showPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get hidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get nameRequired => 'أدخل اسمك الكامل.';
+
+  @override
+  String get nameTooLong => 'يجب ألا يتجاوز الاسم 100 حرف.';
+
+  @override
+  String get emailRequired => 'أدخل بريدك الإلكتروني.';
+
+  @override
+  String get emailInvalid => 'أدخل بريدًا إلكترونيًا صالحًا.';
+
+  @override
+  String get passwordRequired => 'أدخل كلمة المرور.';
+
+  @override
+  String get passwordTooShort =>
+      'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.';
+
+  @override
+  String get authErrorInvalidEmail => 'البريد الإلكتروني غير صالح.';
+
+  @override
+  String get authErrorWeakPassword =>
+      'كلمة المرور ضعيفة جدًا. استخدم 6 أحرف على الأقل.';
+
+  @override
+  String get authErrorEmailInUse => 'يوجد حساب مسجل بهذا البريد الإلكتروني.';
+
+  @override
+  String get authErrorWrongPassword =>
+      'كلمة المرور غير صحيحة. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get authErrorUserNotFound =>
+      'لم يتم العثور على حساب لهذا البريد الإلكتروني.';
+
+  @override
+  String get authErrorInvalidCredentials =>
+      'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+
+  @override
+  String get authErrorUserDisabled => 'تم تعطيل هذا الحساب.';
+
+  @override
+  String get authErrorTooManyRequests =>
+      'محاولات كثيرة جدًا. يرجى الانتظار والمحاولة مرة أخرى.';
+
+  @override
+  String get authErrorNetwork => 'تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get authErrorUnknown => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get forgotPasswordTitle => 'إعادة تعيين كلمة المرور';
+
+  @override
+  String get forgotPasswordDescription =>
+      'أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور.';
+
+  @override
+  String get sendResetLink => 'إرسال رابط الإعادة';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String get resetLinkSentTitle => 'تحقق من بريدك الإلكتروني';
+
+  @override
+  String get resetLinkSentMessage =>
+      'إذا كان هناك حساب لهذا البريد، فقد تم إرسال رابط لإعادة تعيين كلمة المرور.';
+
+  @override
+  String get emailVerificationBannerTitle => 'تحقق من بريدك الإلكتروني';
+
+  @override
+  String get emailVerificationBannerMessage =>
+      'أرسلنا رابط تحقق إلى بريدك الإلكتروني. يمكنك متابعة استخدام التطبيق قبل التحقق.';
+
+  @override
+  String get signOut => 'تسجيل الخروج';
+
+  @override
+  String get signOutError => 'تعذر تسجيل الخروج. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get sessionErrorTitle => 'تعذر تحميل حسابك';
+
+  @override
+  String get sessionErrorMessage => 'تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get recipientSetupTitle => 'الشخص محل الرعاية';
 }
