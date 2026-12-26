@@ -9,7 +9,10 @@ import 'package:app_medicament/core/widgets/error_state.dart';
 import 'package:app_medicament/features/appointments/presentation/pages/appointments_page.dart';
 import 'package:app_medicament/features/auth/presentation/pages/sign_in_page.dart';
 import 'package:app_medicament/features/auth/presentation/pages/sign_up_page.dart';
+import 'package:app_medicament/features/care_space/domain/entities/space_membership.dart';
+import 'package:app_medicament/features/care_space/presentation/pages/invite_family_setup_page.dart';
 import 'package:app_medicament/features/care_space/presentation/pages/recipient_setup_page.dart';
+import 'package:app_medicament/features/dads_view/presentation/pages/dads_view_page.dart';
 import 'package:app_medicament/features/documents/presentation/pages/health_records_page.dart';
 import 'package:app_medicament/features/family_tasks/presentation/pages/family_page.dart';
 import 'package:app_medicament/features/home/presentation/pages/home_page.dart';
@@ -47,6 +50,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.recipientSetup,
         builder: (context, state) => const RecipientSetupPage(),
       ),
+      GoRoute(
+        path: AppRoutes.inviteSetup,
+        builder: (context, state) => const InviteFamilySetupPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.dadsView,
+        builder: (context, state) => const DadsViewPage(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return AppShell(navigationShell: navigationShell);
@@ -76,7 +87,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 
 String? _redirectForSession(SessionState session, String location) {
   switch (session) {
-    case SessionLoading():
+    case SessionLoading(:final hasUser):
+      if (location == AppRoutes.root) {
+        return null;
+      }
+      // Keep the setup step visible while the space membership is reloaded
+      // right after createFamilySpace succeeds.
+      if (hasUser &&
+          (location == AppRoutes.recipientSetup ||
+              location == AppRoutes.inviteSetup)) {
+        return null;
+      }
+      return AppRoutes.root;
     case SessionFailure():
       return location == AppRoutes.root ? null : AppRoutes.root;
     case SessionSignedOut():
@@ -89,12 +111,23 @@ String? _redirectForSession(SessionState session, String location) {
             ? null
             : AppRoutes.recipientSetup;
       }
-      // Role-specific redirects (care_recipient -> /dads-view) are stubbed
-      // until Task 5 and Dad's view exist.
-      if (location == AppRoutes.root ||
+      final destination = switch (membership.role) {
+        SpaceRole.careRecipient => AppRoutes.dadsView,
+        _ => AppDestination.home.path,
+      };
+      final isEntryOrSetup =
+          location == AppRoutes.root ||
           location == AppRoutes.signIn ||
           location == AppRoutes.signUp ||
-          location == AppRoutes.recipientSetup) {
+          location == AppRoutes.recipientSetup;
+      if (isEntryOrSetup) {
+        return destination;
+      }
+      if (membership.role == SpaceRole.careRecipient) {
+        return location == AppRoutes.dadsView ? null : AppRoutes.dadsView;
+      }
+      if (location == AppRoutes.inviteSetup &&
+          membership.role != SpaceRole.admin) {
         return AppDestination.home.path;
       }
       return null;

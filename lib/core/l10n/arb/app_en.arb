@@ -88,5 +88,73 @@
   "signOutError": "Couldn't sign out. Please try again.",
   "sessionErrorTitle": "Couldn't load your account",
   "sessionErrorMessage": "Check your connection and try again.",
-  "recipientSetupTitle": "Care recipient"
+  "recipientSetupTitle": "Care recipient",
+  "recipientSetupHeading": "Who are you caring for?",
+  "recipientSetupIntro": "Enter their name and how they are related to you.",
+  "setupStepIndicator": "Step {current} of {total}",
+  "@setupStepIndicator": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recipientNameLabel": "Care recipient's name",
+  "recipientNameRequired": "Enter the care recipient's name.",
+  "recipientNameTooLong": "Name must be 100 characters or fewer.",
+  "relationshipLabel": "Relationship",
+  "relationshipRequired": "Choose a relationship.",
+  "relationshipDad": "Dad",
+  "relationshipMom": "Mom",
+  "relationshipParent": "Parent",
+  "relationshipPartner": "Partner",
+  "relationshipOtherLovedOne": "Other loved one",
+  "relationshipCustomLabel": "Relationship",
+  "relationshipCustomHelper": "For example: Grandmother, Uncle, Friend",
+  "relationshipCustomRequired": "Describe your relationship.",
+  "relationshipTooLong": "Relationship must be 40 characters or fewer.",
+  "familyOfName": "Family of {name}",
+  "@familyOfName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "saveAndContinue": "Save and continue",
+  "careSpaceErrorInvalidInput": "Check the details and try again.",
+  "careSpaceErrorAlreadyHasSpace": "A care space already exists for this account.",
+  "careSpaceErrorUnauthenticated": "Your session has expired. Please sign in again.",
+  "careSpaceErrorPermissionDenied": "You don't have permission to do this.",
+  "careSpaceErrorUnavailable": "Check your connection and try again.",
+  "careSpaceErrorInvalidData": "Something went wrong. Please try again.",
+  "careSpaceErrorUnknown": "Something went wrong. Please try again.",
+  "inviteFamilyTitle": "Invite family",
+  "inviteFamilyPlaceholderMessage": "Inviting family will be available soon. You can continue to Home now.",
+  "skipForNow": "Skip for now",
+  "dadsViewTitle": "Dad's view",
+  "dadsViewPlaceholderMessage": "Dad's view is coming soon.",
+  "homeGreeting": "Hello, {name}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCareProfileTitle": "Care profile",
+  "homeRelationship": "Relationship: {relationship}",
+  "@homeRelationship": {
+    "placeholders": {
+      "relationship": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCareProfileLoadError": "Couldn't load the care profile. Check your connection and try again.",
+  "homeNoCareRecipient": "No care recipient is set up for this family yet.",
+  "homeComingSoonMessage": "Dose, task, and appointment summaries will appear here soon."
 }

@@ -276,4 +276,135 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recipientSetupTitle => 'Care recipient';
+
+  @override
+  String get recipientSetupHeading => 'Who are you caring for?';
+
+  @override
+  String get recipientSetupIntro =>
+      'Enter their name and how they are related to you.';
+
+  @override
+  String setupStepIndicator(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get recipientNameLabel => 'Care recipient\'s name';
+
+  @override
+  String get recipientNameRequired => 'Enter the care recipient\'s name.';
+
+  @override
+  String get recipientNameTooLong => 'Name must be 100 characters or fewer.';
+
+  @override
+  String get relationshipLabel => 'Relationship';
+
+  @override
+  String get relationshipRequired => 'Choose a relationship.';
+
+  @override
+  String get relationshipDad => 'Dad';
+
+  @override
+  String get relationshipMom => 'Mom';
+
+  @override
+  String get relationshipParent => 'Parent';
+
+  @override
+  String get relationshipPartner => 'Partner';
+
+  @override
+  String get relationshipOtherLovedOne => 'Other loved one';
+
+  @override
+  String get relationshipCustomLabel => 'Relationship';
+
+  @override
+  String get relationshipCustomHelper =>
+      'For example: Grandmother, Uncle, Friend';
+
+  @override
+  String get relationshipCustomRequired => 'Describe your relationship.';
+
+  @override
+  String get relationshipTooLong =>
+      'Relationship must be 40 characters or fewer.';
+
+  @override
+  String familyOfName(String name) {
+    return 'Family of $name';
+  }
+
+  @override
+  String get saveAndContinue => 'Save and continue';
+
+  @override
+  String get careSpaceErrorInvalidInput => 'Check the details and try again.';
+
+  @override
+  String get careSpaceErrorAlreadyHasSpace =>
+      'A care space already exists for this account.';
+
+  @override
+  String get careSpaceErrorUnauthenticated =>
+      'Your session has expired. Please sign in again.';
+
+  @override
+  String get careSpaceErrorPermissionDenied =>
+      'You don\'t have permission to do this.';
+
+  @override
+  String get careSpaceErrorUnavailable =>
+      'Check your connection and try again.';
+
+  @override
+  String get careSpaceErrorInvalidData =>
+      'Something went wrong. Please try again.';
+
+  @override
+  String get careSpaceErrorUnknown => 'Something went wrong. Please try again.';
+
+  @override
+  String get inviteFamilyTitle => 'Invite family';
+
+  @override
+  String get inviteFamilyPlaceholderMessage =>
+      'Inviting family will be available soon. You can continue to Home now.';
+
+  @override
+  String get skipForNow => 'Skip for now';
+
+  @override
+  String get dadsViewTitle => 'Dad\'s view';
+
+  @override
+  String get dadsViewPlaceholderMessage => 'Dad\'s view is coming soon.';
+
+  @override
+  String homeGreeting(String name) {
+    return 'Hello, $name';
+  }
+
+  @override
+  String get homeCareProfileTitle => 'Care profile';
+
+  @override
+  String homeRelationship(String relationship) {
+    return 'Relationship: $relationship';
+  }
+
+  @override
+  String get homeCareProfileLoadError =>
+      'Couldn\'t load the care profile. Check your connection and try again.';
+
+  @override
+  String get homeNoCareRecipient =>
+      'No care recipient is set up for this family yet.';
+
+  @override
+  String get homeComingSoonMessage =>
+      'Dose, task, and appointment summaries will appear here soon.';
 }

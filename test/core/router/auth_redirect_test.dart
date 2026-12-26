@@ -5,7 +5,9 @@ import 'package:app_medicament/features/auth/domain/value_objects/auth_result.da
 import 'package:app_medicament/features/auth/presentation/pages/sign_in_page.dart';
 import 'package:app_medicament/features/care_space/domain/entities/space_membership.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/space_membership_repository.dart';
+import 'package:app_medicament/features/care_space/presentation/pages/invite_family_setup_page.dart';
 import 'package:app_medicament/features/care_space/presentation/pages/recipient_setup_page.dart';
+import 'package:app_medicament/features/dads_view/presentation/pages/dads_view_page.dart';
 import 'package:app_medicament/features/home/presentation/pages/home_page.dart';
 import 'package:app_medicament/features/profile/presentation/pages/profile_page.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -45,7 +47,7 @@ void main() {
     expect(find.byKey(HomePage.pageKey), findsOneWidget);
   });
 
-  testWidgets('care recipient with a space uses the Home stub for now', (
+  testWidgets('care recipient with a space redirects to Dad\'s view', (
     tester,
   ) async {
     await pumpFamilyCareApp(
@@ -59,7 +61,78 @@ void main() {
       ),
     );
 
+    expect(find.byKey(DadsViewPage.pageKey), findsOneWidget);
+    expect(find.byKey(HomePage.pageKey), findsNothing);
+    expect(find.byType(NavigationBar), findsNothing);
+  });
+
+  testWidgets('care recipient cannot navigate to Home or invite setup', (
+    tester,
+  ) async {
+    await pumpFamilyCareApp(
+      tester,
+      membershipRepository: FakeSpaceMembershipRepository(
+        membership: const SpaceMembership(
+          spaceId: 'test-space',
+          spaceName: 'Test Family',
+          role: SpaceRole.careRecipient,
+        ),
+      ),
+    );
+
+    final context = tester.element(find.byKey(DadsViewPage.pageKey));
+    GoRouter.of(context).go(AppDestination.home.path);
+    await tester.pumpAndSettle();
+    expect(find.byKey(DadsViewPage.pageKey), findsOneWidget);
+
+    GoRouter.of(context).go(AppRoutes.inviteSetup);
+    await tester.pumpAndSettle();
+    expect(find.byKey(DadsViewPage.pageKey), findsOneWidget);
+  });
+
+  testWidgets('admin with a space can open invite setup', (tester) async {
+    await pumpFamilyCareApp(tester);
+
+    final context = tester.element(find.byKey(HomePage.pageKey));
+    GoRouter.of(context).go(AppRoutes.inviteSetup);
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(InviteFamilySetupPage.pageKey), findsOneWidget);
+    expect(find.byKey(HomePage.pageKey), findsNothing);
+  });
+
+  testWidgets('caregiver with a space is redirected away from invite setup', (
+    tester,
+  ) async {
+    await pumpFamilyCareApp(
+      tester,
+      membershipRepository: FakeSpaceMembershipRepository(
+        membership: const SpaceMembership(
+          spaceId: 'test-space',
+          spaceName: 'Test Family',
+          role: SpaceRole.caregiver,
+        ),
+      ),
+    );
+
+    final context = tester.element(find.byKey(HomePage.pageKey));
+    GoRouter.of(context).go(AppRoutes.inviteSetup);
+    await tester.pumpAndSettle();
+
     expect(find.byKey(HomePage.pageKey), findsOneWidget);
+    expect(find.byKey(InviteFamilySetupPage.pageKey), findsNothing);
+  });
+
+  testWidgets('signed in users with a space are redirected away from recipient '
+      'setup', (tester) async {
+    await pumpFamilyCareApp(tester);
+
+    final context = tester.element(find.byKey(HomePage.pageKey));
+    GoRouter.of(context).go(AppRoutes.recipientSetup);
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(HomePage.pageKey), findsOneWidget);
+    expect(find.byKey(RecipientSetupPage.pageKey), findsNothing);
   });
 
   testWidgets('signed out users cannot navigate to app shell routes', (
@@ -93,6 +166,12 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(RecipientSetupPage.pageKey), findsOneWidget);
+
+    GoRouter.of(context).go(AppRoutes.inviteSetup);
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(RecipientSetupPage.pageKey), findsOneWidget);
+    expect(find.byKey(InviteFamilySetupPage.pageKey), findsNothing);
   });
 
   testWidgets(

@@ -280,4 +280,130 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recipientSetupTitle => 'الشخص محل الرعاية';
+
+  @override
+  String get recipientSetupHeading => 'من الذي تعتني به؟';
+
+  @override
+  String get recipientSetupIntro => 'أدخل اسمه وطريقة قرابتك به.';
+
+  @override
+  String setupStepIndicator(int current, int total) {
+    return 'الخطوة $current من $total';
+  }
+
+  @override
+  String get recipientNameLabel => 'اسم الشخص محل الرعاية';
+
+  @override
+  String get recipientNameRequired => 'أدخل اسم الشخص محل الرعاية.';
+
+  @override
+  String get recipientNameTooLong => 'يجب ألا يتجاوز الاسم 100 حرف.';
+
+  @override
+  String get relationshipLabel => 'صلة القرابة';
+
+  @override
+  String get relationshipRequired => 'اختر صلة القرابة.';
+
+  @override
+  String get relationshipDad => 'الأب';
+
+  @override
+  String get relationshipMom => 'الأم';
+
+  @override
+  String get relationshipParent => 'أحد الوالدين';
+
+  @override
+  String get relationshipPartner => 'الشريك';
+
+  @override
+  String get relationshipOtherLovedOne => 'شخص عزيز آخر';
+
+  @override
+  String get relationshipCustomLabel => 'صلة القرابة';
+
+  @override
+  String get relationshipCustomHelper => 'مثال: الجدة، العم، صديق';
+
+  @override
+  String get relationshipCustomRequired => 'اذكر صلة القرابة.';
+
+  @override
+  String get relationshipTooLong => 'يجب ألا تتجاوز صلة القرابة 40 حرفًا.';
+
+  @override
+  String familyOfName(String name) {
+    return 'عائلة $name';
+  }
+
+  @override
+  String get saveAndContinue => 'حفظ ومتابعة';
+
+  @override
+  String get careSpaceErrorInvalidInput => 'تحقق من البيانات وحاول مرة أخرى.';
+
+  @override
+  String get careSpaceErrorAlreadyHasSpace =>
+      'توجد بالفعل مساحة رعاية لهذا الحساب.';
+
+  @override
+  String get careSpaceErrorUnauthenticated =>
+      'انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.';
+
+  @override
+  String get careSpaceErrorPermissionDenied => 'ليس لديك إذن للقيام بذلك.';
+
+  @override
+  String get careSpaceErrorUnavailable => 'تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get careSpaceErrorInvalidData => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get careSpaceErrorUnknown => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get inviteFamilyTitle => 'دعوة العائلة';
+
+  @override
+  String get inviteFamilyPlaceholderMessage =>
+      'ستتوفر دعوة العائلة قريبًا. يمكنك المتابعة إلى الرئيسية الآن.';
+
+  @override
+  String get skipForNow => 'تخطي الآن';
+
+  @override
+  String get dadsViewTitle => 'واجهة الشخص محل الرعاية';
+
+  @override
+  String get dadsViewPlaceholderMessage =>
+      'ستظهر واجهة الشخص محل الرعاية قريبًا.';
+
+  @override
+  String homeGreeting(String name) {
+    return 'مرحبًا، $name';
+  }
+
+  @override
+  String get homeCareProfileTitle => 'بطاقة الرعاية';
+
+  @override
+  String homeRelationship(String relationship) {
+    return 'صلة القرابة: $relationship';
+  }
+
+  @override
+  String get homeCareProfileLoadError =>
+      'تعذر تحميل بطاقة الرعاية. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get homeNoCareRecipient =>
+      'لم يتم إعداد شخص محل رعاية لهذه العائلة بعد.';
+
+  @override
+  String get homeComingSoonMessage =>
+      'ستظهر ملخصات الأدوية والمهام والمواعيد هنا قريبًا.';
 }

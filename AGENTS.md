@@ -3,6 +3,9 @@
 Read this file and `docs/SPEC.md` before every task. If a rule here conflicts with a request, stop and ask me.
 Work only on the task I name from `docs/TASKS.md`. Do not start other tasks.
 
+
+remember after each modification , task , write an commit message for me 
+
 Which doc to read:
 - Any data, rules, or Cloud Functions work: `docs/DATABASE.md` first.
 - Any screen or widget: `docs/PAGES.md` (the matching page) and `docs/UI_GUIDE.md` first.
@@ -154,6 +157,7 @@ firebase-tests/    # security rules tests (emulator)
 ## 12. Git
 - One branch per feature: `feature/<name>`. Small commits with clear messages. Never commit to `main`, never force-push.
 - Do not commit generated build output, emulator export data, debug logs, or secrets.
+
 
 ## 13. Bug fixing
 - Find and explain the root cause before changing code.

@@ -1,6 +1,12 @@
 import test, { after, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import { Timestamp, serverTimestamp, deleteField } from "firebase/firestore";
+import {
+  Timestamp,
+  serverTimestamp,
+  deleteField,
+  query,
+  limit,
+} from "firebase/firestore";
 import {
   testEnv,
   resetFirestore,
@@ -161,6 +167,29 @@ test("recipients read: active members including care_recipient; others denied", 
   for (const role of ["suspended", "removed", "outsider", "signed_out"]) {
     await assertFails(getDoc(doc(dbFor(role), "spaces/space-a/recipients/rec-a")));
   }
+});
+
+test("recipients query with limit(1): active members only; outsiders denied", async () => {
+  for (const role of ["admin", "caregiver", "care_recipient"]) {
+    const snapshot = await assertSucceeds(
+      getDocs(
+        query(collection(dbFor(role), "spaces/space-a/recipients"), limit(1)),
+      ),
+    );
+    assert.equal(snapshot.size, 1);
+  }
+  for (const role of ["suspended", "removed", "outsider", "signed_out"]) {
+    await assertFails(
+      getDocs(
+        query(collection(dbFor(role), "spaces/space-a/recipients"), limit(1)),
+      ),
+    );
+  }
+  await assertFails(
+    getDocs(
+      query(collection(dbFor("admin"), "spaces/space-b/recipients"), limit(1)),
+    ),
+  );
 });
 
 test("recipient edit: admin may update fullName, dateOfBirth, timeZone, updatedAt", async () => {

@@ -4,13 +4,16 @@ import 'package:app_medicament/core/session/session_providers.dart';
 import 'package:app_medicament/core/theme/app_theme.dart';
 import 'package:app_medicament/features/auth/domain/entities/auth_user.dart';
 import 'package:app_medicament/features/auth/domain/repositories/auth_repository.dart';
+import 'package:app_medicament/features/care_space/domain/entities/care_recipient.dart';
 import 'package:app_medicament/features/care_space/domain/entities/space_membership.dart';
+import 'package:app_medicament/features/care_space/domain/repositories/care_space_repository.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/space_membership_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'fake_auth_repository.dart';
+import 'fake_care_space_repository.dart';
 import 'fake_space_membership_repository.dart';
 
 const Size narrowSize = Size(400, 800);
@@ -29,12 +32,20 @@ const SpaceMembership testSpaceMembership = SpaceMembership(
   role: SpaceRole.admin,
 );
 
+const CareRecipient testCareRecipient = CareRecipient(
+  id: 'test-recipient',
+  fullName: 'Youssef Bennani',
+  relationshipLabel: 'Dad',
+);
+
 Future<void> pumpFamilyCareApp(
   WidgetTester tester, {
   Locale? locale,
   Size size = narrowSize,
   AuthRepository? authRepository,
   SpaceMembershipRepository? membershipRepository,
+  CareSpaceRepository? careSpaceRepository,
+  bool settle = true,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -45,17 +56,25 @@ Future<void> pumpFamilyCareApp(
   final membership =
       membershipRepository ??
       FakeSpaceMembershipRepository(membership: testSpaceMembership);
+  final careSpace =
+      careSpaceRepository ??
+      FakeCareSpaceRepository(recipient: testCareRecipient);
 
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         authRepositoryProvider.overrideWithValue(auth),
         spaceMembershipRepositoryProvider.overrideWithValue(membership),
+        careSpaceRepositoryProvider.overrideWithValue(careSpace),
       ],
       child: FamilyCareApp(locale: locale),
     ),
   );
-  await tester.pumpAndSettle();
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump();
+  }
 }
 
 Future<void> pumpLocalizedWidget(

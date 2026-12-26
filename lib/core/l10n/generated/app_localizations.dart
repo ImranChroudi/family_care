@@ -610,6 +610,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Care recipient'**
   String get recipientSetupTitle;
+
+  /// No description provided for @recipientSetupHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Who are you caring for?'**
+  String get recipientSetupHeading;
+
+  /// No description provided for @recipientSetupIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter their name and how they are related to you.'**
+  String get recipientSetupIntro;
+
+  /// No description provided for @setupStepIndicator.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String setupStepIndicator(int current, int total);
+
+  /// No description provided for @recipientNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Care recipient\'s name'**
+  String get recipientNameLabel;
+
+  /// No description provided for @recipientNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the care recipient\'s name.'**
+  String get recipientNameRequired;
+
+  /// No description provided for @recipientNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must be 100 characters or fewer.'**
+  String get recipientNameTooLong;
+
+  /// No description provided for @relationshipLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship'**
+  String get relationshipLabel;
+
+  /// No description provided for @relationshipRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a relationship.'**
+  String get relationshipRequired;
+
+  /// No description provided for @relationshipDad.
+  ///
+  /// In en, this message translates to:
+  /// **'Dad'**
+  String get relationshipDad;
+
+  /// No description provided for @relationshipMom.
+  ///
+  /// In en, this message translates to:
+  /// **'Mom'**
+  String get relationshipMom;
+
+  /// No description provided for @relationshipParent.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent'**
+  String get relationshipParent;
+
+  /// No description provided for @relationshipPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner'**
+  String get relationshipPartner;
+
+  /// No description provided for @relationshipOtherLovedOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Other loved one'**
+  String get relationshipOtherLovedOne;
+
+  /// No description provided for @relationshipCustomLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship'**
+  String get relationshipCustomLabel;
+
+  /// No description provided for @relationshipCustomHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Grandmother, Uncle, Friend'**
+  String get relationshipCustomHelper;
+
+  /// No description provided for @relationshipCustomRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe your relationship.'**
+  String get relationshipCustomRequired;
+
+  /// No description provided for @relationshipTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship must be 40 characters or fewer.'**
+  String get relationshipTooLong;
+
+  /// No description provided for @familyOfName.
+  ///
+  /// In en, this message translates to:
+  /// **'Family of {name}'**
+  String familyOfName(String name);
+
+  /// No description provided for @saveAndContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and continue'**
+  String get saveAndContinue;
+
+  /// No description provided for @careSpaceErrorInvalidInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the details and try again.'**
+  String get careSpaceErrorInvalidInput;
+
+  /// No description provided for @careSpaceErrorAlreadyHasSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'A care space already exists for this account.'**
+  String get careSpaceErrorAlreadyHasSpace;
+
+  /// No description provided for @careSpaceErrorUnauthenticated.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again.'**
+  String get careSpaceErrorUnauthenticated;
+
+  /// No description provided for @careSpaceErrorPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have permission to do this.'**
+  String get careSpaceErrorPermissionDenied;
+
+  /// No description provided for @careSpaceErrorUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get careSpaceErrorUnavailable;
+
+  /// No description provided for @careSpaceErrorInvalidData.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get careSpaceErrorInvalidData;
+
+  /// No description provided for @careSpaceErrorUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get careSpaceErrorUnknown;
+
+  /// No description provided for @inviteFamilyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite family'**
+  String get inviteFamilyTitle;
+
+  /// No description provided for @inviteFamilyPlaceholderMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Inviting family will be available soon. You can continue to Home now.'**
+  String get inviteFamilyPlaceholderMessage;
+
+  /// No description provided for @skipForNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get skipForNow;
+
+  /// No description provided for @dadsViewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dad\'s view'**
+  String get dadsViewTitle;
+
+  /// No description provided for @dadsViewPlaceholderMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Dad\'s view is coming soon.'**
+  String get dadsViewPlaceholderMessage;
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, {name}'**
+  String homeGreeting(String name);
+
+  /// No description provided for @homeCareProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Care profile'**
+  String get homeCareProfileTitle;
+
+  /// No description provided for @homeRelationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship: {relationship}'**
+  String homeRelationship(String relationship);
+
+  /// No description provided for @homeCareProfileLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the care profile. Check your connection and try again.'**
+  String get homeCareProfileLoadError;
+
+  /// No description provided for @homeNoCareRecipient.
+  ///
+  /// In en, this message translates to:
+  /// **'No care recipient is set up for this family yet.'**
+  String get homeNoCareRecipient;
+
+  /// No description provided for @homeComingSoonMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose, task, and appointment summaries will appear here soon.'**
+  String get homeComingSoonMessage;
 }
 
 class _AppLocalizationsDelegate

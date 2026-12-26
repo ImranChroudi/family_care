@@ -3,8 +3,10 @@ import 'package:app_medicament/features/auth/data/firebase_auth_repository.dart'
 import 'package:app_medicament/features/auth/domain/entities/auth_user.dart';
 import 'package:app_medicament/features/auth/domain/repositories/auth_repository.dart';
 import 'package:app_medicament/features/auth/domain/value_objects/auth_result.dart';
+import 'package:app_medicament/features/care_space/data/firebase_care_space_repository.dart';
 import 'package:app_medicament/features/care_space/data/firestore_space_membership_repository.dart';
 import 'package:app_medicament/features/care_space/domain/entities/space_membership.dart';
+import 'package:app_medicament/features/care_space/domain/repositories/care_space_repository.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/space_membership_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -28,6 +30,14 @@ final spaceMembershipRepositoryProvider = Provider<SpaceMembershipRepository>((
   return FirestoreSpaceMembershipRepository(services.firestore);
 });
 
+final careSpaceRepositoryProvider = Provider<CareSpaceRepository>((ref) {
+  final services = FirebaseServices.current;
+  if (services == null) {
+    throw StateError('Firebase services are not initialized.');
+  }
+  return FirebaseCareSpaceRepository(services.functions, services.firestore);
+});
+
 final authUserProvider = StreamProvider<AuthUser?>((ref) {
   return ref.watch(authRepositoryProvider).authStateChanges();
 });
@@ -37,13 +47,25 @@ final spaceMembershipProvider = FutureProvider.autoDispose
       return ref.watch(spaceMembershipRepositoryProvider).fetchMySpace(uid);
     });
 
+typedef CareRecipientQuery = ({String spaceId, String uid});
+
+final careRecipientProvider = FutureProvider.autoDispose
+    .family<RecipientResult, CareRecipientQuery>((ref, query) {
+      return ref
+          .watch(careSpaceRepositoryProvider)
+          .fetchPrimaryRecipient(spaceId: query.spaceId, uid: query.uid);
+    });
+
 /// High-level session used by the router and shared status widgets.
 sealed class SessionState {
   const SessionState();
 }
 
 final class SessionLoading extends SessionState {
-  const SessionLoading();
+  const SessionLoading({this.hasUser = false});
+
+  /// True while the signed-in user's space membership is being (re)loaded.
+  final bool hasUser;
 }
 
 final class SessionFailure extends SessionState {
@@ -79,7 +101,7 @@ final sessionProvider = Provider<SessionState>((ref) {
 
   final membershipAsync = ref.watch(spaceMembershipProvider(user.uid));
   if (membershipAsync.isLoading) {
-    return const SessionLoading();
+    return const SessionLoading(hasUser: true);
   }
   if (membershipAsync.hasError) {
     return const SessionFailure();
