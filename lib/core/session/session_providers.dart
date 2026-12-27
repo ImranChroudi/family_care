@@ -1,14 +1,18 @@
 import 'package:app_medicament/core/firebase/firebase_services.dart';
+import 'package:app_medicament/features/appointments/data/firebase_appointment_repository.dart';
+import 'package:app_medicament/features/appointments/domain/repositories/appointment_repository.dart';
 import 'package:app_medicament/features/auth/data/firebase_auth_repository.dart';
 import 'package:app_medicament/features/auth/domain/entities/auth_user.dart';
 import 'package:app_medicament/features/auth/domain/repositories/auth_repository.dart';
 import 'package:app_medicament/features/auth/domain/value_objects/auth_result.dart';
 import 'package:app_medicament/features/care_space/data/firebase_care_space_repository.dart';
+import 'package:app_medicament/features/care_space/data/firebase_family_task_repository.dart';
 import 'package:app_medicament/features/care_space/data/firebase_invitation_repository.dart';
 import 'package:app_medicament/features/care_space/data/firestore_member_repository.dart';
 import 'package:app_medicament/features/care_space/data/firestore_space_membership_repository.dart';
 import 'package:app_medicament/features/care_space/domain/entities/space_membership.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/care_space_repository.dart';
+import 'package:app_medicament/features/care_space/domain/repositories/family_task_repository.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/invitation_repository.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/member_repository.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/space_membership_repository.dart';
@@ -58,6 +62,22 @@ final memberRepositoryProvider = Provider<MemberRepository>((ref) {
     throw StateError('Firebase services are not initialized.');
   }
   return FirestoreMemberRepository(services.firestore);
+});
+
+final familyTaskRepositoryProvider = Provider<FamilyTaskRepository>((ref) {
+  final services = FirebaseServices.current;
+  if (services == null) {
+    throw StateError('Firebase services are not initialized.');
+  }
+  return FirebaseFamilyTaskRepository(services.firestore);
+});
+
+final appointmentRepositoryProvider = Provider<AppointmentRepository>((ref) {
+  final services = FirebaseServices.current;
+  if (services == null) {
+    throw StateError('Firebase services are not initialized.');
+  }
+  return FirebaseAppointmentRepository(services.firestore);
 });
 
 final medicationRepositoryProvider = Provider<MedicationRepository>((ref) {

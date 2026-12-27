@@ -148,7 +148,7 @@ String _formatTime(WidgetTester tester, int hour, int minute) {
   final context = tester.element(find.byType(Scaffold).last);
   return MaterialLocalizations.of(context).formatTimeOfDay(
     TimeOfDay(hour: hour, minute: minute),
-    alwaysUse24HourFormat: false,
+    alwaysUse24HourFormat: true,
   );
 }
 

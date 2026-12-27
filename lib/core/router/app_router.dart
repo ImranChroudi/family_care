@@ -6,6 +6,8 @@ import 'package:app_medicament/core/session/session_providers.dart';
 import 'package:app_medicament/core/theme/app_theme_extension.dart';
 import 'package:app_medicament/core/widgets/app_shell.dart';
 import 'package:app_medicament/core/widgets/error_state.dart';
+import 'package:app_medicament/features/appointments/presentation/pages/appointment_details_page.dart';
+import 'package:app_medicament/features/appointments/presentation/pages/appointment_form_page.dart';
 import 'package:app_medicament/features/appointments/presentation/pages/appointments_page.dart';
 import 'package:app_medicament/features/auth/presentation/pages/sign_in_page.dart';
 import 'package:app_medicament/features/auth/presentation/pages/sign_up_page.dart';
@@ -94,6 +96,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.medicationDetailsPattern,
         builder: (context, state) => MedicationDetailsPage(
           medicationId: state.pathParameters['id'] ?? '',
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.appointmentNew,
+        builder: (context, state) => const AppointmentFormPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.appointmentDetailsPattern,
+        builder: (context, state) => AppointmentDetailsPage(
+          appointmentId: state.pathParameters['id'] ?? '',
         ),
       ),
       if (kDebugMode)

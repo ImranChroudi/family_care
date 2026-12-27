@@ -33,6 +33,22 @@ final class DosesFailed extends DosesResult {
   final MedicationFailureCode code;
 }
 
+sealed class MedicationsResult {
+  const MedicationsResult();
+}
+
+final class MedicationsLoaded extends MedicationsResult {
+  const MedicationsLoaded(this.medications);
+
+  final List<Medication> medications;
+}
+
+final class MedicationsFailed extends MedicationsResult {
+  const MedicationsFailed(this.code);
+
+  final MedicationFailureCode code;
+}
+
 sealed class DosePageResult {
   const DosePageResult();
 }
@@ -105,6 +121,10 @@ final class ConfirmDoseFailed extends ConfirmDoseResult {
 }
 
 abstract interface class MedicationRepository {
+  /// Live medication documents for the space, so added medications appear
+  /// immediately even before any dose exists.
+  Stream<MedicationsResult> watchMedications({required String spaceId});
+
   /// Live today doses for the recipient's local date, bounded by a limit.
   Stream<DosesResult> watchTodayDoses({
     required String spaceId,

@@ -27,6 +27,8 @@ export const SPACE_B = "space-b";
 export const FIXED_TIME = Timestamp.fromDate(new Date("2026-01-01T10:00:00Z"));
 export const MEDICATION_ID = "med-a";
 export const DOSE_ID = "med-a_sched-morning_202601010700";
+export const TASK_ID = "task-a";
+export const APPOINTMENT_ID = "appt-a";
 
 export function makeMedication(overrides = {}) {
   return {
@@ -76,6 +78,37 @@ export function makeDose(overrides = {}) {
     scheduledAt: FIXED_TIME,
     localDate: "2026-01-01",
     status: "pending",
+    ...overrides,
+  };
+}
+
+export function makeTask(overrides = {}) {
+  return {
+    title: "Fictional family task",
+    assignedToUid: "u-caregiver",
+    dueAt: Timestamp.fromDate(new Date("2026-01-02T23:59:00Z")),
+    status: "open",
+    createdByUid: "u-admin",
+    createdAt: FIXED_TIME,
+    updatedAt: FIXED_TIME,
+    ...overrides,
+  };
+}
+
+export function makeAppointment(overrides = {}) {
+  return {
+    recipientId: "rec-a",
+    title: "Fictional appointment",
+    clinicianName: "Dr. Fictional",
+    location: "Fictional Clinic",
+    notes: "Fictional note for the visit.",
+    startsAt: Timestamp.fromDate(new Date("2026-01-03T09:30:00Z")),
+    timeZone: "Africa/Casablanca",
+    caregiverUids: ["u-admin", "u-caregiver"],
+    status: "scheduled",
+    createdByUid: "u-admin",
+    createdAt: FIXED_TIME,
+    updatedAt: FIXED_TIME,
     ...overrides,
   };
 }
@@ -220,6 +253,11 @@ function buildFixture() {
 
   add(`spaces/${SPACE_A}/medications/${MEDICATION_ID}`, makeMedication());
   add(`spaces/${SPACE_A}/doses/${DOSE_ID}`, makeDose());
+  add(`spaces/${SPACE_A}/tasks/${TASK_ID}`, makeTask());
+  add(
+    `spaces/${SPACE_A}/appointments/${APPOINTMENT_ID}`,
+    makeAppointment(),
+  );
 
   add(`spaces/${SPACE_A}/audit/audit-1`, {
     action: "space.created",

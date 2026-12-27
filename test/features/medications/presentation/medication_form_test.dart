@@ -138,7 +138,7 @@ String _formatTime(WidgetTester tester, int hour, int minute) {
   final context = tester.element(find.byType(Scaffold).last);
   return MaterialLocalizations.of(context).formatTimeOfDay(
     TimeOfDay(hour: hour, minute: minute),
-    alwaysUse24HourFormat: false,
+    alwaysUse24HourFormat: true,
   );
 }
 
@@ -558,5 +558,26 @@ void main() {
       find.byKey(MedicationForm.caregiverTileKey('caregiver-1')),
       findsOneWidget,
     );
+  });
+
+  testWidgets('medication time picker uses 24-hour 00-23 format', (
+    tester,
+  ) async {
+    await pumpFamilyCareApp(
+      tester,
+      size: const Size(400, 2400),
+      careSpaceRepository: _careRepo(),
+      medicationRepository: FakeMedicationRepository(),
+      memberRepository: _memberRepo(),
+      now: () => _now,
+    );
+    await _pushRoute(tester, AppRoutes.medicationNew);
+    await tester.tap(find.byKey(MedicationForm.timePickerKey(0)));
+    await tester.pumpAndSettle();
+
+    final dialogContext = tester.element(find.byType(Dialog).last);
+    expect(MediaQuery.alwaysUse24HourFormatOf(dialogContext), isTrue);
+    expect(find.text('AM'), findsNothing);
+    expect(find.text('PM'), findsNothing);
   });
 }

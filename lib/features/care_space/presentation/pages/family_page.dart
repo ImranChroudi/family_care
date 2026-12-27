@@ -2,13 +2,14 @@ import 'package:app_medicament/core/l10n/generated/app_localizations.dart';
 import 'package:app_medicament/core/session/session_providers.dart';
 import 'package:app_medicament/core/theme/app_theme_extension.dart';
 import 'package:app_medicament/core/widgets/loading_skeleton.dart';
-import 'package:app_medicament/core/widgets/placeholder_page.dart';
 import 'package:app_medicament/features/care_space/domain/entities/family_invitation.dart';
 import 'package:app_medicament/features/care_space/domain/entities/space_membership.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/invitation_repository.dart';
 import 'package:app_medicament/features/care_space/presentation/providers/invitation_composer_controller.dart';
 import 'package:app_medicament/features/care_space/presentation/providers/invitation_providers.dart';
 import 'package:app_medicament/features/care_space/presentation/widgets/care_space_error_banner.dart';
+import 'package:app_medicament/features/care_space/presentation/widgets/family_members_section.dart';
+import 'package:app_medicament/features/care_space/presentation/widgets/family_tasks_section.dart';
 import 'package:app_medicament/features/care_space/presentation/widgets/invite_family_sheet.dart';
 import 'package:app_medicament/features/care_space/presentation/widgets/pending_invitation_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -34,14 +35,12 @@ class FamilyPage extends ConsumerWidget {
       return const SizedBox.shrink();
     }
 
-    if (membership.role != SpaceRole.admin) {
-      return PlaceholderPage(
-        key: pageKey,
-        title: l10n.navFamily,
-        message: l10n.placeholderMessage,
-      );
+    if (membership.role != SpaceRole.admin &&
+        membership.role != SpaceRole.caregiver) {
+      return const SizedBox.shrink();
     }
 
+    final isAdmin = membership.role == SpaceRole.admin;
     final isWide = MediaQuery.sizeOf(context).width >= 900;
 
     return SingleChildScrollView(
@@ -53,29 +52,34 @@ class FamilyPage extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: FilledButton.icon(
-              key: inviteFamilyButtonKey,
-              onPressed: () =>
-                  showInviteFamilySheet(context, spaceId: membership.spaceId),
-              icon: const Icon(Icons.person_add_alt_1_outlined),
-              label: Text(l10n.inviteFamilyTitle),
+          if (isAdmin) ...[
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FilledButton.icon(
+                key: inviteFamilyButtonKey,
+                onPressed: () =>
+                    showInviteFamilySheet(context, spaceId: membership.spaceId),
+                icon: const Icon(Icons.person_add_alt_1_outlined),
+                label: Text(l10n.inviteFamilyTitle),
+              ),
             ),
-          ),
+            SizedBox(height: tokens.spacing.xl),
+          ],
+          FamilyMembersSection(spaceId: membership.spaceId),
           SizedBox(height: tokens.spacing.xl),
-          Text(
-            l10n.familyPendingInvitationsTitle,
-            style: theme.textTheme.titleMedium,
+          FamilyTasksSection(
+            spaceId: membership.spaceId,
+            currentUid: session.user.uid,
           ),
-          SizedBox(height: tokens.spacing.sm),
-          _PendingInvitationsSection(spaceId: membership.spaceId),
-          SizedBox(height: tokens.spacing.xl),
-          Text(
-            l10n.placeholderMessage,
-            style: theme.textTheme.bodyMedium,
-            textAlign: TextAlign.center,
-          ),
+          if (isAdmin) ...[
+            SizedBox(height: tokens.spacing.xl),
+            Text(
+              l10n.familyPendingInvitationsTitle,
+              style: theme.textTheme.titleMedium,
+            ),
+            SizedBox(height: tokens.spacing.sm),
+            _PendingInvitationsSection(spaceId: membership.spaceId),
+          ],
         ],
       ),
     );

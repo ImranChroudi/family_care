@@ -183,7 +183,7 @@ class _DoseTimeLine extends StatelessWidget {
     final local = recipientLocalTime(dose.scheduledAt, timeZone);
     final timeLabel = materialL10n.formatTimeOfDay(
       TimeOfDay(hour: local.hour, minute: local.minute),
-      alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+      alwaysUse24HourFormat: true,
     );
     final date = _parseLocalDate(dose.localDate);
     final dateLabel = date == null ? null : materialL10n.formatMediumDate(date);
@@ -294,7 +294,7 @@ class _ConfirmedByLine extends StatelessWidget {
     final local = recipientLocalTime(instant, timeZone);
     return MaterialLocalizations.of(context).formatTimeOfDay(
       TimeOfDay(hour: local.hour, minute: local.minute),
-      alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+      alwaysUse24HourFormat: true,
     );
   }
 }

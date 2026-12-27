@@ -19,6 +19,7 @@ class _TestToken implements DosePageToken {
 }
 
 FirebaseMedicationRepository _repository({
+  WatchMedicationsHandler? watchMedications,
   WatchTodayDosesHandler? watchTodayDoses,
   ReadHistoryHandler? readHistory,
   ReadMedicationHandler? readMedication,
@@ -28,6 +29,9 @@ FirebaseMedicationRepository _repository({
   ConfirmDoseHandler? confirmDose,
 }) {
   return FirebaseMedicationRepository.withHandlers(
+    watchMedications:
+        watchMedications ??
+        (spaceId) => const Stream<List<MedicationDocument>>.empty(),
     watchTodayDoses:
         watchTodayDoses ??
         (spaceId, localDate) => const Stream<List<MedicationDocument>>.empty(),
@@ -156,6 +160,86 @@ MedicationDraft _draft({
 }
 
 void main() {
+  group('medications list', () {
+    test('maps every medication document through the stream', () async {
+      String? requestedSpace;
+      final repository = _repository(
+        watchMedications: (spaceId) {
+          requestedSpace = spaceId;
+          return Stream.value([
+            _medicationDocument(),
+            _medicationDocument(
+              id: 'med-2',
+              overrides: {
+                'name': 'Vitamin D',
+                'status': 'paused',
+                'instructions': null,
+              },
+            ),
+          ]);
+        },
+      );
+
+      final results = await repository
+          .watchMedications(spaceId: 'space-1')
+          .toList();
+
+      expect(requestedSpace, 'space-1');
+      final loaded = results.single as MedicationsLoaded;
+      expect(loaded.medications, hasLength(2));
+      expect(loaded.medications.first.id, 'med-1');
+      expect(loaded.medications.first.name, 'Paracetamol');
+      expect(loaded.medications.last.id, 'med-2');
+      expect(loaded.medications.last.name, 'Vitamin D');
+      expect(loaded.medications.last.status, MedicationStatus.paused);
+    });
+
+    test('invalid data and stream errors become typed failures', () async {
+      final invalid = _repository(
+        watchMedications: (spaceId) => Stream.value([
+          _medicationDocument(),
+          _medicationDocument(id: 'broken', overrides: {'name': null}),
+        ]),
+      );
+      final denied = _repository(
+        watchMedications: (spaceId) => Stream.error(
+          FirebaseException(
+            plugin: 'cloud_firestore',
+            code: 'permission-denied',
+          ),
+        ),
+      );
+      final unexpected = _repository(
+        watchMedications: (spaceId) => Stream.error(StateError('boom')),
+      );
+
+      expect(
+        (await invalid.watchMedications(spaceId: 's').toList()).single,
+        isA<MedicationsFailed>().having(
+          (f) => f.code,
+          'code',
+          MedicationFailureCode.invalidData,
+        ),
+      );
+      expect(
+        (await denied.watchMedications(spaceId: 's').toList()).single,
+        isA<MedicationsFailed>().having(
+          (f) => f.code,
+          'code',
+          MedicationFailureCode.permissionDenied,
+        ),
+      );
+      expect(
+        (await unexpected.watchMedications(spaceId: 's').toList()).single,
+        isA<MedicationsFailed>().having(
+          (f) => f.code,
+          'code',
+          MedicationFailureCode.unknown,
+        ),
+      );
+    });
+  });
+
   group('today doses', () {
     test('maps today dose documents through the stream', () async {
       String? requestedSpace;

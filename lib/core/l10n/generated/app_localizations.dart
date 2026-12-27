@@ -1067,6 +1067,12 @@ abstract class AppLocalizations {
   /// **'You are offline. Changes will not be saved.'**
   String get offlineBannerMessage;
 
+  /// No description provided for @medicationsTabAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All medications'**
+  String get medicationsTabAll;
+
   /// No description provided for @medicationsTabToday.
   ///
   /// In en, this message translates to:
@@ -1084,6 +1090,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add medication'**
   String get medicationsAddMedication;
+
+  /// No description provided for @medicationsListEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No medications yet'**
+  String get medicationsListEmptyTitle;
+
+  /// No description provided for @medicationsListEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a medication to see it here.'**
+  String get medicationsListEmptyMessage;
+
+  /// No description provided for @medicationsListLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load medications. Check your connection and try again.'**
+  String get medicationsListLoadError;
+
+  /// No description provided for @medicationNoActiveSchedules.
+  ///
+  /// In en, this message translates to:
+  /// **'No active schedule times'**
+  String get medicationNoActiveSchedules;
 
   /// No description provided for @medicationsTodayEmptyTitle.
   ///
@@ -1606,6 +1636,612 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sun'**
   String get weekdaySun;
+
+  /// No description provided for @familyMembersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family members'**
+  String get familyMembersTitle;
+
+  /// No description provided for @familyMembersLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load family members. Check your connection and try again.'**
+  String get familyMembersLoadError;
+
+  /// No description provided for @familyNoMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'No family members to show.'**
+  String get familyNoMembers;
+
+  /// No description provided for @familyRoleAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Administrator'**
+  String get familyRoleAdmin;
+
+  /// No description provided for @familyRoleCaregiver.
+  ///
+  /// In en, this message translates to:
+  /// **'Caregiver'**
+  String get familyRoleCaregiver;
+
+  /// No description provided for @familyRoleCareRecipient.
+  ///
+  /// In en, this message translates to:
+  /// **'Care recipient'**
+  String get familyRoleCareRecipient;
+
+  /// No description provided for @familyRoleUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Family member'**
+  String get familyRoleUnknown;
+
+  /// No description provided for @familyTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family tasks'**
+  String get familyTasksTitle;
+
+  /// No description provided for @familyTasksLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load tasks. Check your connection and try again.'**
+  String get familyTasksLoadError;
+
+  /// No description provided for @familyNoTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks yet'**
+  String get familyNoTasksTitle;
+
+  /// No description provided for @familyNoTasksMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task to share responsibilities with your family.'**
+  String get familyNoTasksMessage;
+
+  /// No description provided for @familyAddTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Add task'**
+  String get familyAddTask;
+
+  /// No description provided for @familyTaskAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Task added.'**
+  String get familyTaskAdded;
+
+  /// No description provided for @taskTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get taskTitleLabel;
+
+  /// No description provided for @taskTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a task title.'**
+  String get taskTitleRequired;
+
+  /// No description provided for @taskTitleTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Title must be 120 characters or fewer.'**
+  String get taskTitleTooLong;
+
+  /// No description provided for @taskAssigneeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign to'**
+  String get taskAssigneeLabel;
+
+  /// No description provided for @taskAssigneeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a family member.'**
+  String get taskAssigneeRequired;
+
+  /// No description provided for @taskDueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get taskDueLabel;
+
+  /// No description provided for @taskDueNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No due date'**
+  String get taskDueNone;
+
+  /// No description provided for @taskDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get taskDueToday;
+
+  /// No description provided for @taskDueTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get taskDueTomorrow;
+
+  /// No description provided for @taskDueThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get taskDueThisWeek;
+
+  /// No description provided for @taskDuePickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get taskDuePickDate;
+
+  /// No description provided for @taskDueTodayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get taskDueTodayLabel;
+
+  /// No description provided for @taskDueTomorrowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Due tomorrow'**
+  String get taskDueTomorrowLabel;
+
+  /// No description provided for @taskDueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String taskDueOn(String date);
+
+  /// No description provided for @taskUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Unassigned'**
+  String get taskUnassigned;
+
+  /// No description provided for @taskAssignButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign'**
+  String get taskAssignButton;
+
+  /// No description provided for @taskAssigning.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigning...'**
+  String get taskAssigning;
+
+  /// No description provided for @taskMarkDoneSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {title} as done'**
+  String taskMarkDoneSemantics(String title);
+
+  /// No description provided for @taskReopenSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen {title}'**
+  String taskReopenSemantics(String title);
+
+  /// No description provided for @taskErrorInvalidInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the details and try again.'**
+  String get taskErrorInvalidInput;
+
+  /// No description provided for @taskErrorInvalidData.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get taskErrorInvalidData;
+
+  /// No description provided for @taskErrorPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have permission to do this.'**
+  String get taskErrorPermissionDenied;
+
+  /// No description provided for @taskErrorUnauthenticated.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again.'**
+  String get taskErrorUnauthenticated;
+
+  /// No description provided for @taskErrorUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get taskErrorUnavailable;
+
+  /// No description provided for @taskErrorUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get taskErrorUnknown;
+
+  /// No description provided for @appointmentErrorInvalidInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the details and try again.'**
+  String get appointmentErrorInvalidInput;
+
+  /// No description provided for @appointmentErrorInvalidData.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get appointmentErrorInvalidData;
+
+  /// No description provided for @appointmentErrorPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have permission to do this.'**
+  String get appointmentErrorPermissionDenied;
+
+  /// No description provided for @appointmentErrorUnauthenticated.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again.'**
+  String get appointmentErrorUnauthenticated;
+
+  /// No description provided for @appointmentErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This appointment is no longer available.'**
+  String get appointmentErrorNotFound;
+
+  /// No description provided for @appointmentErrorUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get appointmentErrorUnavailable;
+
+  /// No description provided for @appointmentErrorUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get appointmentErrorUnknown;
+
+  /// No description provided for @appointmentsTimeZoneNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Times shown in {timeZone}'**
+  String appointmentsTimeZoneNote(String timeZone);
+
+  /// No description provided for @appointmentsAddAppointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add appointment'**
+  String get appointmentsAddAppointment;
+
+  /// No description provided for @appointmentsTabUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get appointmentsTabUpcoming;
+
+  /// No description provided for @appointmentsTabPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Past visits'**
+  String get appointmentsTabPast;
+
+  /// No description provided for @appointmentsListLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load appointments. Check your connection and try again.'**
+  String get appointmentsListLoadError;
+
+  /// No description provided for @appointmentsUpcomingEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming appointments'**
+  String get appointmentsUpcomingEmptyTitle;
+
+  /// No description provided for @appointmentsUpcomingEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an appointment so your family can plan together.'**
+  String get appointmentsUpcomingEmptyMessage;
+
+  /// No description provided for @appointmentsPastEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No past visits yet'**
+  String get appointmentsPastEmptyTitle;
+
+  /// No description provided for @appointmentsPastEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed visits and appointments that have passed will appear here.'**
+  String get appointmentsPastEmptyMessage;
+
+  /// No description provided for @appointmentDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment details'**
+  String get appointmentDetailsTitle;
+
+  /// No description provided for @appointmentLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this appointment. Try again.'**
+  String get appointmentLoadError;
+
+  /// No description provided for @appointmentNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This appointment is no longer available.'**
+  String get appointmentNotFound;
+
+  /// No description provided for @appointmentAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add appointment'**
+  String get appointmentAddTitle;
+
+  /// No description provided for @appointmentFormNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment name'**
+  String get appointmentFormNameLabel;
+
+  /// No description provided for @appointmentFormDoctorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor (optional)'**
+  String get appointmentFormDoctorLabel;
+
+  /// No description provided for @appointmentFormLocationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Location (optional)'**
+  String get appointmentFormLocationLabel;
+
+  /// No description provided for @appointmentFormDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get appointmentFormDateLabel;
+
+  /// No description provided for @appointmentFormTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get appointmentFormTimeLabel;
+
+  /// No description provided for @appointmentFormCaregiversLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Accompanying caregivers'**
+  String get appointmentFormCaregiversLabel;
+
+  /// No description provided for @appointmentFormCaregiversHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who will accompany the care recipient.'**
+  String get appointmentFormCaregiversHelper;
+
+  /// No description provided for @appointmentFormNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get appointmentFormNotesLabel;
+
+  /// No description provided for @appointmentFormPickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose date'**
+  String get appointmentFormPickDate;
+
+  /// No description provided for @appointmentFormPickTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose time'**
+  String get appointmentFormPickTime;
+
+  /// No description provided for @appointmentFormSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save appointment'**
+  String get appointmentFormSave;
+
+  /// No description provided for @appointmentFormSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving...'**
+  String get appointmentFormSaving;
+
+  /// No description provided for @appointmentNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an appointment name.'**
+  String get appointmentNameRequired;
+
+  /// No description provided for @appointmentNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment name must be 120 characters or fewer.'**
+  String get appointmentNameTooLong;
+
+  /// No description provided for @appointmentDoctorTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor\'s name must be 120 characters or fewer.'**
+  String get appointmentDoctorTooLong;
+
+  /// No description provided for @appointmentLocationTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Location must be 200 characters or fewer.'**
+  String get appointmentLocationTooLong;
+
+  /// No description provided for @appointmentNotesTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes must be 1000 characters or fewer.'**
+  String get appointmentNotesTooLong;
+
+  /// No description provided for @appointmentDateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date.'**
+  String get appointmentDateRequired;
+
+  /// No description provided for @appointmentTimeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time.'**
+  String get appointmentTimeRequired;
+
+  /// No description provided for @appointmentCaregiversRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one accompanying caregiver.'**
+  String get appointmentCaregiversRequired;
+
+  /// No description provided for @appointmentCaregiversLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can choose up to 5 caregivers.'**
+  String get appointmentCaregiversLimit;
+
+  /// No description provided for @appointmentCaregiversLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load family members. Try again.'**
+  String get appointmentCaregiversLoadError;
+
+  /// No description provided for @appointmentAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment added.'**
+  String get appointmentAdded;
+
+  /// No description provided for @appointmentDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get appointmentDiscardTitle;
+
+  /// No description provided for @appointmentDiscardMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes haven\'t been saved.'**
+  String get appointmentDiscardMessage;
+
+  /// No description provided for @appointmentDiscardConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get appointmentDiscardConfirm;
+
+  /// No description provided for @appointmentKeepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get appointmentKeepEditing;
+
+  /// No description provided for @appointmentMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark appointment done'**
+  String get appointmentMarkDone;
+
+  /// No description provided for @appointmentMarkingDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Marking done...'**
+  String get appointmentMarkingDone;
+
+  /// No description provided for @appointmentDoneSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment marked done.'**
+  String get appointmentDoneSnackbar;
+
+  /// No description provided for @appointmentCompletedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked done by {name} on {dateTime}'**
+  String appointmentCompletedBy(String name, String dateTime);
+
+  /// No description provided for @appointmentUnknownMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Family member'**
+  String get appointmentUnknownMember;
+
+  /// No description provided for @appointmentNamesSeparator.
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get appointmentNamesSeparator;
+
+  /// No description provided for @appointmentDoctorLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor: {name}'**
+  String appointmentDoctorLine(String name);
+
+  /// No description provided for @appointmentLocationLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Location: {location}'**
+  String appointmentLocationLine(String location);
+
+  /// No description provided for @appointmentAccompanyingLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Accompanying: {names}'**
+  String appointmentAccompanyingLine(String names);
+
+  /// No description provided for @appointmentDateTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} at {time}'**
+  String appointmentDateTime(String date, String time);
+
+  /// No description provided for @appointmentDateTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date and time'**
+  String get appointmentDateTimeLabel;
+
+  /// No description provided for @appointmentTimeZoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time zone'**
+  String get appointmentTimeZoneLabel;
+
+  /// No description provided for @appointmentDoctorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor'**
+  String get appointmentDoctorLabel;
+
+  /// No description provided for @appointmentLocationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get appointmentLocationLabel;
+
+  /// No description provided for @appointmentNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get appointmentNotesLabel;
+
+  /// No description provided for @appointmentAccompanyingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Accompanying caregivers'**
+  String get appointmentAccompanyingLabel;
 }
 
 class _AppLocalizationsDelegate

@@ -19,6 +19,12 @@ abstract final class AppRoutes {
   static String medicationEditPath(String medicationId) =>
       '/medications/${Uri.encodeComponent(medicationId)}/edit';
 
+  static const String appointmentNew = '/appointments/new';
+  static const String appointmentDetailsPattern = '/appointments/:id';
+
+  static String appointmentDetailsPath(String appointmentId) =>
+      '/appointments/${Uri.encodeComponent(appointmentId)}';
+
   /// Builds [route] with an optional internal continuation path.
   static String withFrom(String route, String? from) {
     final value = from?.trim();

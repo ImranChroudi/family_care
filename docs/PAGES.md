@@ -117,8 +117,9 @@ Order of components (most urgent first):
 
 ### 6. Medications
 **Route:** `/medications` | **Tasks:** 7, 8, 9 | **Data:** medications (schedules embedded), doses; callable `confirmDose`
-- Tabs: **Today's schedule** and **History**.
-- Each item: name, prescribed dosage, instructions, time, status chip (Taken / Pending / Not confirmed), assigned caregivers.
+- Tabs: **All medications**, **Today's schedule** and **History**.
+- **All medications** tab: lists every medication document in the space (Active / Paused / Ended), even before any dose is generated. Each item: name, prescribed dosage, instructions, active schedule times, status chip, assigned caregivers. Tapping opens 6b. Includes loading, empty, error, and offline states.
+- **Today's schedule** and **History** tabs list doses. Each dose item: name, prescribed dosage, instructions, time, status chip (Taken / Pending / Not confirmed), assigned caregivers.
 - **Confirm** on a pending dose: each scheduled time is confirmed independently, shows who and when, no double confirm.
 - **Add medication** button -> 6a.
 - **6a Add medication:** prescription details (name, dosage, instructions as written on the prescription) -> one or more scheduled times -> responsible caregivers -> optional photo -> Save. Show the note "Enter details exactly as written on the prescription."

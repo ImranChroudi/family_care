@@ -1,27 +1,30 @@
 rules_version = '2';
 
-// FamilyCare Firestore security rules - Tasks 3b and 7.
+// FamilyCare Firestore security rules - Tasks 3b, 7, 10 and 11.
 //
 // Access-call budget: the Task 3b paths perform at most 3 get()/exists() calls
 // on Firestore documents, on the caller's own membership document:
 // - isActiveMember(): exists(member) + get(member).status  -> 2 calls
 // - isAdmin(): isActiveMember() + get(member).role         -> 3 calls
 // - canManage(): one get(member)                           -> 1 call
-// Other Task 3b rules use at most 2 calls. Medication writes add 1 exists()
-// for the recipient and at most 5 single-get() caregiver member checks
-// (caregiverUids is capped at 5), so the worst case is 7 access calls on the
-// caller's own membership and medication-related documents. The platform limit
-// is 10 access calls per single-document request/query and 20 per
-// batch/transaction; clients never use batches/transactions on these paths.
+// Other Task 3b rules use at most 2 calls. Medication and appointment writes
+// add 1 exists() for the recipient and at most 5 single-get() caregiver member
+// checks (caregiverUids is capped at 5), so the worst case is 7 access calls
+// on the caller's own membership and the written document's related documents.
+// The platform limit is 10 access calls per single-document request/query and
+// 20 per batch/transaction; clients never use batches/transactions on these
+// paths.
 //
-// Medication caps: 1-5 caregiverUids and 1-4 schedules per medication. The
-// Firestore Rules expression limit (1000 expressions per evaluation) cannot
-// strictly validate more embedded schedules/caregiver checks.
+// Medication caps: 1-5 caregiverUids and 1-4 schedules per medication.
+// Appointment caps: 1-5 caregiverUids. The Firestore Rules expression limit
+// (1000 expressions per evaluation) cannot strictly validate more embedded
+// schedules/caregiver checks.
 //
 // Default deny: every path not explicitly matched here is denied at the end.
 // Only Cloud Functions (Admin SDK, which bypasses rules) write spaces, members,
 // recipients (create), invitations (create), invitationSecrets, doses, mirrors,
-// users (create), and audit events. Clients write medications through rules.
+// users (create), and audit events. Clients write medications, tasks, and
+// appointments through rules.
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -47,7 +50,13 @@ service cloud.firestore {
     }
 
     function isNonEmptyText(value, maxLength) {
-      return value.matches('.*[^\\s].*') && value.size() <= maxLength;
+      return value is string
+        && value.matches('.*[^\\s].*')
+        && value.size() <= maxLength;
+    }
+
+    function isValidId(value) {
+      return value is string && value.matches('^[A-Za-z0-9_-]{1,128}$');
     }
 
     function isTimeZone(value) {
@@ -191,6 +200,158 @@ service cloud.firestore {
         && data.createdByUid.matches('^[A-Za-z0-9_-]{1,128}$');
     }
 
+    function isValidTask(spaceId, data) {
+      let keys = data.keys();
+      // Required keys are read directly below; a missing key makes the
+      // expression error, which denies the write. hasOnly rejects extras.
+      return keys.hasOnly([
+          'title',
+          'description',
+          'recipientId',
+          'assignedToUid',
+          'appointmentId',
+          'dueAt',
+          'status',
+          'completedByUid',
+          'completedAt',
+          'createdByUid',
+          'createdAt',
+          'updatedAt',
+        ])
+        && keys.hasAll([
+          'title',
+          'status',
+          'createdByUid',
+          'createdAt',
+          'updatedAt',
+        ])
+        && isNonEmptyText(data.title, 120)
+        && (
+          !('description' in keys)
+          || isNonEmptyText(data.description, 500)
+        )
+        && data.status in ['open', 'done', 'cancelled']
+        && isValidId(data.createdByUid)
+        && (
+          !('recipientId' in keys)
+          || (
+            isValidId(data.recipientId)
+            && exists(
+              /databases/$(database)/documents/spaces/$(spaceId)/recipients/$(data.recipientId)
+            )
+          )
+        )
+        && (
+          !('assignedToUid' in keys)
+          || (
+            isValidId(data.assignedToUid)
+            && exists(
+              /databases/$(database)/documents/spaces/$(spaceId)/members/$(data.assignedToUid)
+            )
+            && get(
+              /databases/$(database)/documents/spaces/$(spaceId)/members/$(data.assignedToUid)
+            ).data.status == 'active'
+          )
+        )
+        && (
+          !('appointmentId' in keys)
+          || (
+            isValidId(data.appointmentId)
+            && exists(
+              /databases/$(database)/documents/spaces/$(spaceId)/appointments/$(data.appointmentId)
+            )
+          )
+        )
+        && (!('dueAt' in keys) || data.dueAt is timestamp)
+        && (
+          (
+            data.status == 'done'
+            && 'completedByUid' in keys
+            && 'completedAt' in keys
+            && data.completedByUid == request.auth.uid
+            && data.completedAt == request.time
+          )
+          || (
+            data.status in ['open', 'cancelled']
+            && !('completedByUid' in keys)
+            && !('completedAt' in keys)
+          )
+        );
+    }
+
+    function isValidAppointment(spaceId, data) {
+      let keys = data.keys();
+      // Required keys are read directly below; a missing key makes the
+      // expression error, which denies the write. hasOnly rejects extras.
+      return keys.hasOnly([
+          'recipientId',
+          'title',
+          'clinicianName',
+          'location',
+          'notes',
+          'startsAt',
+          'timeZone',
+          'caregiverUids',
+          'status',
+          'completedByUid',
+          'completedAt',
+          'createdByUid',
+          'createdAt',
+          'updatedAt',
+        ])
+        && keys.hasAll([
+          'recipientId',
+          'title',
+          'startsAt',
+          'timeZone',
+          'caregiverUids',
+          'status',
+          'createdByUid',
+          'createdAt',
+          'updatedAt',
+        ])
+        && isNonEmptyText(data.title, 120)
+        && (
+          !('clinicianName' in keys)
+          || isNonEmptyText(data.clinicianName, 120)
+        )
+        && (
+          !('location' in keys)
+          || isNonEmptyText(data.location, 200)
+        )
+        && (
+          !('notes' in keys)
+          || isNonEmptyText(data.notes, 1000)
+        )
+        && isValidId(data.recipientId)
+        && exists(
+          /databases/$(database)/documents/spaces/$(spaceId)/recipients/$(data.recipientId)
+        )
+        && data.startsAt is timestamp
+        && isTimeZone(data.timeZone)
+        && validCaregiverUids(spaceId, data.caregiverUids)
+        && data.status in ['scheduled', 'completed', 'cancelled']
+        && isValidId(data.createdByUid)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (
+          (
+            data.status == 'completed'
+            && 'completedByUid' in keys
+            && 'completedAt' in keys
+            && isValidId(data.completedByUid)
+            && data.completedByUid == request.auth.uid
+            && data.completedAt is timestamp
+            && data.completedAt == request.time
+          )
+          || (
+            data.status in ['scheduled', 'cancelled']
+            && !('completedByUid' in keys)
+            && !('completedAt' in keys)
+          )
+        );
+    }
+
     // Private profile: owner reads; owner may edit name and updatedAt only.
     // Created by Cloud Functions. Never deletable from a client.
     match /users/{uid} {
@@ -275,6 +436,49 @@ service cloud.firestore {
       match /doses/{doseId} {
         allow read: if isActiveMember(spaceId);
         allow create, update, delete: if false;
+      }
+
+      // Tasks: active admins and caregivers read and write with strict field
+      // validation. Creation fields are immutable after creation; completing
+      // requires the caller and server time, reopening clears both. Never
+      // deletable from a client.
+      match /tasks/{taskId} {
+        allow read: if canManage(spaceId);
+        allow create: if canManage(spaceId)
+          && request.resource.data.createdByUid == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time
+          && isValidTask(spaceId, request.resource.data);
+        allow update: if canManage(spaceId)
+          && request.resource.data.createdByUid == resource.data.createdByUid
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time
+          && isValidTask(spaceId, request.resource.data);
+        allow delete: if false;
+      }
+
+      // Appointments: all active members read; active admins and caregivers
+      // write with strict field validation. Creation is always scheduled, and
+      // completion is an explicit update with the caller and server time (a
+      // past startsAt alone never makes an appointment completed).
+      // createdByUid/createdAt are immutable after creation. Never deletable
+      // from a client.
+      match /appointments/{appointmentId} {
+        allow read: if isActiveMember(spaceId);
+        allow create: if canManage(spaceId)
+          && request.resource.data.createdByUid == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.status == 'scheduled'
+          && !('completedByUid' in request.resource.data.keys())
+          && !('completedAt' in request.resource.data.keys())
+          && isValidAppointment(spaceId, request.resource.data);
+        allow update: if canManage(spaceId)
+          && request.resource.data.createdByUid == resource.data.createdByUid
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time
+          && isValidAppointment(spaceId, request.resource.data);
+        allow delete: if false;
       }
 
       // Audit log: admin reads; written by Cloud Functions only; append-only.

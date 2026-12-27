@@ -10,6 +10,7 @@ import 'package:app_medicament/features/care_space/domain/entities/space_members
 import 'package:app_medicament/features/care_space/domain/repositories/care_space_repository.dart';
 import 'package:app_medicament/features/medications/presentation/widgets/dose_list_states.dart';
 import 'package:app_medicament/features/medications/presentation/widgets/history_doses_tab.dart';
+import 'package:app_medicament/features/medications/presentation/widgets/medications_list_tab.dart';
 import 'package:app_medicament/features/medications/presentation/widgets/today_doses_tab.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -20,6 +21,7 @@ class MedicationsPage extends ConsumerWidget {
 
   static const Key pageKey = Key('medications_page');
   static const Key addMedicationButtonKey = Key('medications_add_button');
+  static const Key allTabKey = Key('medications_tab_all');
   static const Key todayTabKey = Key('medications_tab_today');
   static const Key historyTabKey = Key('medications_tab_history');
 
@@ -85,7 +87,7 @@ class _MedicationsContent extends StatelessWidget {
     final theme = Theme.of(context);
 
     return DefaultTabController(
-      length: 2,
+      length: 3,
       child: Column(
         children: [
           Padding(
@@ -119,6 +121,7 @@ class _MedicationsContent extends StatelessWidget {
             isScrollable: true,
             tabAlignment: TabAlignment.start,
             tabs: [
+              Tab(key: MedicationsPage.allTabKey, text: l10n.medicationsTabAll),
               Tab(
                 key: MedicationsPage.todayTabKey,
                 text: l10n.medicationsTabToday,
@@ -132,6 +135,7 @@ class _MedicationsContent extends StatelessWidget {
           Expanded(
             child: TabBarView(
               children: [
+                MedicationsListTab(spaceId: spaceId),
                 TodayDosesTab(spaceId: spaceId, recipient: recipient),
                 HistoryDosesTab(spaceId: spaceId, recipient: recipient),
               ],

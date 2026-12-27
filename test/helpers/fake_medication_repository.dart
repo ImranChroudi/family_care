@@ -12,8 +12,15 @@ class FakeDosePageToken implements DosePageToken {
 }
 
 class FakeMedicationRepository implements MedicationRepository {
+  final StreamController<MedicationsResult> _medicationsController =
+      StreamController<MedicationsResult>.broadcast();
   final StreamController<DosesResult> _todayController =
       StreamController<DosesResult>.broadcast();
+
+  MedicationsResult? medicationsResult;
+  Completer<void>? medicationsStreamGate;
+  int medicationsWatchCalls = 0;
+  String? lastMedicationsSpaceId;
 
   DosesResult todayResult = const DosesLoaded(<Dose>[]);
   Completer<void>? todayStreamGate;
@@ -72,12 +79,36 @@ class FakeMedicationRepository implements MedicationRepository {
   DateTime confirmedAt = DateTime.utc(2026, 1, 1, 8, 5);
   bool emitTodayOnConfirm = true;
 
+  void emitMedications(MedicationsResult result) {
+    medicationsResult = result;
+    _medicationsController.add(result);
+  }
+
   void emitToday(DosesResult result) {
     todayResult = result;
     _todayController.add(result);
   }
 
-  Future<void> dispose() => _todayController.close();
+  Future<void> dispose() async {
+    await _medicationsController.close();
+    await _todayController.close();
+  }
+
+  @override
+  Stream<MedicationsResult> watchMedications({required String spaceId}) {
+    medicationsWatchCalls++;
+    lastMedicationsSpaceId = spaceId;
+    return _medicationsStream();
+  }
+
+  Stream<MedicationsResult> _medicationsStream() async* {
+    final gate = medicationsStreamGate;
+    if (gate != null) {
+      await gate.future;
+    }
+    yield medicationsResult ?? MedicationsLoaded(medications.values.toList());
+    yield* _medicationsController.stream;
+  }
 
   @override
   Stream<DosesResult> watchTodayDoses({
@@ -192,6 +223,7 @@ class FakeMedicationRepository implements MedicationRepository {
       createdAt: DateTime.utc(2026, 1, 1),
       updatedAt: DateTime.utc(2026, 1, 1),
     );
+    emitMedications(MedicationsLoaded(medications.values.toList()));
     return MedicationSaved(medicationId: id);
   }
 
@@ -229,6 +261,7 @@ class FakeMedicationRepository implements MedicationRepository {
       createdAt: existing.createdAt,
       updatedAt: DateTime.utc(2026, 1, 2),
     );
+    emitMedications(MedicationsLoaded(medications.values.toList()));
     return MedicationSaved(medicationId: existing.id);
   }
 

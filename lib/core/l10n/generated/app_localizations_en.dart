@@ -543,6 +543,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'You are offline. Changes will not be saved.';
 
   @override
+  String get medicationsTabAll => 'All medications';
+
+  @override
   String get medicationsTabToday => 'Today\'s schedule';
 
   @override
@@ -550,6 +553,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get medicationsAddMedication => 'Add medication';
+
+  @override
+  String get medicationsListEmptyTitle => 'No medications yet';
+
+  @override
+  String get medicationsListEmptyMessage => 'Add a medication to see it here.';
+
+  @override
+  String get medicationsListLoadError =>
+      'Couldn\'t load medications. Check your connection and try again.';
+
+  @override
+  String get medicationNoActiveSchedules => 'No active schedule times';
 
   @override
   String get medicationsTodayEmptyTitle => 'No doses today';
@@ -844,4 +860,347 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weekdaySun => 'Sun';
+
+  @override
+  String get familyMembersTitle => 'Family members';
+
+  @override
+  String get familyMembersLoadError =>
+      'Couldn\'t load family members. Check your connection and try again.';
+
+  @override
+  String get familyNoMembers => 'No family members to show.';
+
+  @override
+  String get familyRoleAdmin => 'Administrator';
+
+  @override
+  String get familyRoleCaregiver => 'Caregiver';
+
+  @override
+  String get familyRoleCareRecipient => 'Care recipient';
+
+  @override
+  String get familyRoleUnknown => 'Family member';
+
+  @override
+  String get familyTasksTitle => 'Family tasks';
+
+  @override
+  String get familyTasksLoadError =>
+      'Couldn\'t load tasks. Check your connection and try again.';
+
+  @override
+  String get familyNoTasksTitle => 'No tasks yet';
+
+  @override
+  String get familyNoTasksMessage =>
+      'Add a task to share responsibilities with your family.';
+
+  @override
+  String get familyAddTask => 'Add task';
+
+  @override
+  String get familyTaskAdded => 'Task added.';
+
+  @override
+  String get taskTitleLabel => 'Title';
+
+  @override
+  String get taskTitleRequired => 'Enter a task title.';
+
+  @override
+  String get taskTitleTooLong => 'Title must be 120 characters or fewer.';
+
+  @override
+  String get taskAssigneeLabel => 'Assign to';
+
+  @override
+  String get taskAssigneeRequired => 'Choose a family member.';
+
+  @override
+  String get taskDueLabel => 'Due';
+
+  @override
+  String get taskDueNone => 'No due date';
+
+  @override
+  String get taskDueToday => 'Today';
+
+  @override
+  String get taskDueTomorrow => 'Tomorrow';
+
+  @override
+  String get taskDueThisWeek => 'This week';
+
+  @override
+  String get taskDuePickDate => 'Pick a date';
+
+  @override
+  String get taskDueTodayLabel => 'Due today';
+
+  @override
+  String get taskDueTomorrowLabel => 'Due tomorrow';
+
+  @override
+  String taskDueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get taskUnassigned => 'Unassigned';
+
+  @override
+  String get taskAssignButton => 'Assign';
+
+  @override
+  String get taskAssigning => 'Assigning...';
+
+  @override
+  String taskMarkDoneSemantics(String title) {
+    return 'Mark $title as done';
+  }
+
+  @override
+  String taskReopenSemantics(String title) {
+    return 'Reopen $title';
+  }
+
+  @override
+  String get taskErrorInvalidInput => 'Check the details and try again.';
+
+  @override
+  String get taskErrorInvalidData => 'Something went wrong. Please try again.';
+
+  @override
+  String get taskErrorPermissionDenied =>
+      'You don\'t have permission to do this.';
+
+  @override
+  String get taskErrorUnauthenticated =>
+      'Your session has expired. Please sign in again.';
+
+  @override
+  String get taskErrorUnavailable => 'Check your connection and try again.';
+
+  @override
+  String get taskErrorUnknown => 'Something went wrong. Please try again.';
+
+  @override
+  String get appointmentErrorInvalidInput => 'Check the details and try again.';
+
+  @override
+  String get appointmentErrorInvalidData =>
+      'Something went wrong. Please try again.';
+
+  @override
+  String get appointmentErrorPermissionDenied =>
+      'You don\'t have permission to do this.';
+
+  @override
+  String get appointmentErrorUnauthenticated =>
+      'Your session has expired. Please sign in again.';
+
+  @override
+  String get appointmentErrorNotFound =>
+      'This appointment is no longer available.';
+
+  @override
+  String get appointmentErrorUnavailable =>
+      'Check your connection and try again.';
+
+  @override
+  String get appointmentErrorUnknown =>
+      'Something went wrong. Please try again.';
+
+  @override
+  String appointmentsTimeZoneNote(String timeZone) {
+    return 'Times shown in $timeZone';
+  }
+
+  @override
+  String get appointmentsAddAppointment => 'Add appointment';
+
+  @override
+  String get appointmentsTabUpcoming => 'Upcoming';
+
+  @override
+  String get appointmentsTabPast => 'Past visits';
+
+  @override
+  String get appointmentsListLoadError =>
+      'Couldn\'t load appointments. Check your connection and try again.';
+
+  @override
+  String get appointmentsUpcomingEmptyTitle => 'No upcoming appointments';
+
+  @override
+  String get appointmentsUpcomingEmptyMessage =>
+      'Add an appointment so your family can plan together.';
+
+  @override
+  String get appointmentsPastEmptyTitle => 'No past visits yet';
+
+  @override
+  String get appointmentsPastEmptyMessage =>
+      'Completed visits and appointments that have passed will appear here.';
+
+  @override
+  String get appointmentDetailsTitle => 'Appointment details';
+
+  @override
+  String get appointmentLoadError =>
+      'Couldn\'t load this appointment. Try again.';
+
+  @override
+  String get appointmentNotFound => 'This appointment is no longer available.';
+
+  @override
+  String get appointmentAddTitle => 'Add appointment';
+
+  @override
+  String get appointmentFormNameLabel => 'Appointment name';
+
+  @override
+  String get appointmentFormDoctorLabel => 'Doctor (optional)';
+
+  @override
+  String get appointmentFormLocationLabel => 'Location (optional)';
+
+  @override
+  String get appointmentFormDateLabel => 'Date';
+
+  @override
+  String get appointmentFormTimeLabel => 'Time';
+
+  @override
+  String get appointmentFormCaregiversLabel => 'Accompanying caregivers';
+
+  @override
+  String get appointmentFormCaregiversHelper =>
+      'Choose who will accompany the care recipient.';
+
+  @override
+  String get appointmentFormNotesLabel => 'Notes (optional)';
+
+  @override
+  String get appointmentFormPickDate => 'Choose date';
+
+  @override
+  String get appointmentFormPickTime => 'Choose time';
+
+  @override
+  String get appointmentFormSave => 'Save appointment';
+
+  @override
+  String get appointmentFormSaving => 'Saving...';
+
+  @override
+  String get appointmentNameRequired => 'Enter an appointment name.';
+
+  @override
+  String get appointmentNameTooLong =>
+      'Appointment name must be 120 characters or fewer.';
+
+  @override
+  String get appointmentDoctorTooLong =>
+      'Doctor\'s name must be 120 characters or fewer.';
+
+  @override
+  String get appointmentLocationTooLong =>
+      'Location must be 200 characters or fewer.';
+
+  @override
+  String get appointmentNotesTooLong =>
+      'Notes must be 1000 characters or fewer.';
+
+  @override
+  String get appointmentDateRequired => 'Choose a date.';
+
+  @override
+  String get appointmentTimeRequired => 'Choose a time.';
+
+  @override
+  String get appointmentCaregiversRequired =>
+      'Choose at least one accompanying caregiver.';
+
+  @override
+  String get appointmentCaregiversLimit => 'You can choose up to 5 caregivers.';
+
+  @override
+  String get appointmentCaregiversLoadError =>
+      'Couldn\'t load family members. Try again.';
+
+  @override
+  String get appointmentAdded => 'Appointment added.';
+
+  @override
+  String get appointmentDiscardTitle => 'Discard changes?';
+
+  @override
+  String get appointmentDiscardMessage => 'Your changes haven\'t been saved.';
+
+  @override
+  String get appointmentDiscardConfirm => 'Discard';
+
+  @override
+  String get appointmentKeepEditing => 'Keep editing';
+
+  @override
+  String get appointmentMarkDone => 'Mark appointment done';
+
+  @override
+  String get appointmentMarkingDone => 'Marking done...';
+
+  @override
+  String get appointmentDoneSnackbar => 'Appointment marked done.';
+
+  @override
+  String appointmentCompletedBy(String name, String dateTime) {
+    return 'Marked done by $name on $dateTime';
+  }
+
+  @override
+  String get appointmentUnknownMember => 'Family member';
+
+  @override
+  String get appointmentNamesSeparator => ', ';
+
+  @override
+  String appointmentDoctorLine(String name) {
+    return 'Doctor: $name';
+  }
+
+  @override
+  String appointmentLocationLine(String location) {
+    return 'Location: $location';
+  }
+
+  @override
+  String appointmentAccompanyingLine(String names) {
+    return 'Accompanying: $names';
+  }
+
+  @override
+  String appointmentDateTime(String date, String time) {
+    return '$date at $time';
+  }
+
+  @override
+  String get appointmentDateTimeLabel => 'Date and time';
+
+  @override
+  String get appointmentTimeZoneLabel => 'Time zone';
+
+  @override
+  String get appointmentDoctorLabel => 'Doctor';
+
+  @override
+  String get appointmentLocationLabel => 'Location';
+
+  @override
+  String get appointmentNotesLabel => 'Notes';
+
+  @override
+  String get appointmentAccompanyingLabel => 'Accompanying caregivers';
 }

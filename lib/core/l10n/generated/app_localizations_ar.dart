@@ -540,6 +540,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'أنت غير متصل بالإنترنت. لن تُحفظ التغييرات.';
 
   @override
+  String get medicationsTabAll => 'كل الأدوية';
+
+  @override
   String get medicationsTabToday => 'جدول اليوم';
 
   @override
@@ -547,6 +550,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get medicationsAddMedication => 'إضافة دواء';
+
+  @override
+  String get medicationsListEmptyTitle => 'لا توجد أدوية بعد';
+
+  @override
+  String get medicationsListEmptyMessage => 'أضف دواءً ليظهر هنا.';
+
+  @override
+  String get medicationsListLoadError =>
+      'تعذر تحميل الأدوية. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get medicationNoActiveSchedules => 'لا توجد أوقات نشطة';
 
   @override
   String get medicationsTodayEmptyTitle => 'لا توجد جرعات اليوم';
@@ -838,4 +854,334 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get weekdaySun => 'أحد';
+
+  @override
+  String get familyMembersTitle => 'أفراد العائلة';
+
+  @override
+  String get familyMembersLoadError =>
+      'تعذر تحميل أفراد العائلة. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get familyNoMembers => 'لا يوجد أفراد عائلة لعرضهم.';
+
+  @override
+  String get familyRoleAdmin => 'المسؤول';
+
+  @override
+  String get familyRoleCaregiver => 'مقدم الرعاية';
+
+  @override
+  String get familyRoleCareRecipient => 'متلقي الرعاية';
+
+  @override
+  String get familyRoleUnknown => 'فرد من العائلة';
+
+  @override
+  String get familyTasksTitle => 'مهام العائلة';
+
+  @override
+  String get familyTasksLoadError =>
+      'تعذر تحميل المهام. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get familyNoTasksTitle => 'لا توجد مهام بعد';
+
+  @override
+  String get familyNoTasksMessage => 'أضف مهمة لمشاركة المسؤوليات مع عائلتك.';
+
+  @override
+  String get familyAddTask => 'إضافة مهمة';
+
+  @override
+  String get familyTaskAdded => 'تمت إضافة المهمة.';
+
+  @override
+  String get taskTitleLabel => 'العنوان';
+
+  @override
+  String get taskTitleRequired => 'أدخل عنوان المهمة.';
+
+  @override
+  String get taskTitleTooLong => 'يجب ألا يتجاوز العنوان 120 حرفًا.';
+
+  @override
+  String get taskAssigneeLabel => 'إسناد إلى';
+
+  @override
+  String get taskAssigneeRequired => 'اختر فردًا من العائلة.';
+
+  @override
+  String get taskDueLabel => 'الاستحقاق';
+
+  @override
+  String get taskDueNone => 'بدون تاريخ استحقاق';
+
+  @override
+  String get taskDueToday => 'اليوم';
+
+  @override
+  String get taskDueTomorrow => 'غدًا';
+
+  @override
+  String get taskDueThisWeek => 'هذا الأسبوع';
+
+  @override
+  String get taskDuePickDate => 'اختر تاريخًا';
+
+  @override
+  String get taskDueTodayLabel => 'مستحقة اليوم';
+
+  @override
+  String get taskDueTomorrowLabel => 'مستحقة غدًا';
+
+  @override
+  String taskDueOn(String date) {
+    return 'مستحقة في $date';
+  }
+
+  @override
+  String get taskUnassigned => 'غير مسندة';
+
+  @override
+  String get taskAssignButton => 'إسناد';
+
+  @override
+  String get taskAssigning => 'جارٍ الإسناد...';
+
+  @override
+  String taskMarkDoneSemantics(String title) {
+    return 'تحديد $title كمكتملة';
+  }
+
+  @override
+  String taskReopenSemantics(String title) {
+    return 'إعادة فتح $title';
+  }
+
+  @override
+  String get taskErrorInvalidInput => 'تحقق من التفاصيل وحاول مرة أخرى.';
+
+  @override
+  String get taskErrorInvalidData => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get taskErrorPermissionDenied => 'ليس لديك إذن للقيام بذلك.';
+
+  @override
+  String get taskErrorUnauthenticated =>
+      'انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.';
+
+  @override
+  String get taskErrorUnavailable => 'تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get taskErrorUnknown => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get appointmentErrorInvalidInput => 'تحقق من التفاصيل وحاول مرة أخرى.';
+
+  @override
+  String get appointmentErrorInvalidData =>
+      'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get appointmentErrorPermissionDenied => 'ليس لديك إذن للقيام بذلك.';
+
+  @override
+  String get appointmentErrorUnauthenticated =>
+      'انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.';
+
+  @override
+  String get appointmentErrorNotFound => 'هذا الموعد لم يعد متاحًا.';
+
+  @override
+  String get appointmentErrorUnavailable => 'تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get appointmentErrorUnknown => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String appointmentsTimeZoneNote(String timeZone) {
+    return 'تُعرض الأوقات بتوقيت $timeZone';
+  }
+
+  @override
+  String get appointmentsAddAppointment => 'إضافة موعد';
+
+  @override
+  String get appointmentsTabUpcoming => 'القادمة';
+
+  @override
+  String get appointmentsTabPast => 'الزيارات السابقة';
+
+  @override
+  String get appointmentsListLoadError =>
+      'تعذر تحميل المواعيد. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get appointmentsUpcomingEmptyTitle => 'لا توجد مواعيد قادمة';
+
+  @override
+  String get appointmentsUpcomingEmptyMessage =>
+      'أضف موعدًا لتتمكن عائلتك من التخطيط معًا.';
+
+  @override
+  String get appointmentsPastEmptyTitle => 'لا توجد زيارات سابقة بعد';
+
+  @override
+  String get appointmentsPastEmptyMessage =>
+      'ستظهر هنا الزيارات المكتملة والمواعيد التي مضى وقتها.';
+
+  @override
+  String get appointmentDetailsTitle => 'تفاصيل الموعد';
+
+  @override
+  String get appointmentLoadError => 'تعذر تحميل هذا الموعد. حاول مرة أخرى.';
+
+  @override
+  String get appointmentNotFound => 'هذا الموعد لم يعد متاحًا.';
+
+  @override
+  String get appointmentAddTitle => 'إضافة موعد';
+
+  @override
+  String get appointmentFormNameLabel => 'اسم الموعد';
+
+  @override
+  String get appointmentFormDoctorLabel => 'الطبيب (اختياري)';
+
+  @override
+  String get appointmentFormLocationLabel => 'المكان (اختياري)';
+
+  @override
+  String get appointmentFormDateLabel => 'التاريخ';
+
+  @override
+  String get appointmentFormTimeLabel => 'الوقت';
+
+  @override
+  String get appointmentFormCaregiversLabel => 'مرافقو الرعاية';
+
+  @override
+  String get appointmentFormCaregiversHelper => 'اختر من سيرافق متلقي الرعاية.';
+
+  @override
+  String get appointmentFormNotesLabel => 'ملاحظات (اختياري)';
+
+  @override
+  String get appointmentFormPickDate => 'اختر التاريخ';
+
+  @override
+  String get appointmentFormPickTime => 'اختر الوقت';
+
+  @override
+  String get appointmentFormSave => 'حفظ الموعد';
+
+  @override
+  String get appointmentFormSaving => 'جارٍ الحفظ...';
+
+  @override
+  String get appointmentNameRequired => 'أدخل اسم الموعد.';
+
+  @override
+  String get appointmentNameTooLong => 'يجب ألا يتجاوز اسم الموعد 120 حرفًا.';
+
+  @override
+  String get appointmentDoctorTooLong => 'يجب ألا يتجاوز اسم الطبيب 120 حرفًا.';
+
+  @override
+  String get appointmentLocationTooLong => 'يجب ألا يتجاوز المكان 200 حرف.';
+
+  @override
+  String get appointmentNotesTooLong => 'يجب ألا تتجاوز الملاحظات 1000 حرف.';
+
+  @override
+  String get appointmentDateRequired => 'اختر تاريخًا.';
+
+  @override
+  String get appointmentTimeRequired => 'اختر وقتًا.';
+
+  @override
+  String get appointmentCaregiversRequired => 'اختر مرافقًا واحدًا على الأقل.';
+
+  @override
+  String get appointmentCaregiversLimit => 'يمكنك اختيار 5 مرافقين كحد أقصى.';
+
+  @override
+  String get appointmentCaregiversLoadError =>
+      'تعذر تحميل أفراد العائلة. حاول مرة أخرى.';
+
+  @override
+  String get appointmentAdded => 'تمت إضافة الموعد.';
+
+  @override
+  String get appointmentDiscardTitle => 'تجاهل التغييرات؟';
+
+  @override
+  String get appointmentDiscardMessage => 'لم تُحفظ تغييراتك.';
+
+  @override
+  String get appointmentDiscardConfirm => 'تجاهل';
+
+  @override
+  String get appointmentKeepEditing => 'متابعة التعديل';
+
+  @override
+  String get appointmentMarkDone => 'تحديد الموعد كمكتمل';
+
+  @override
+  String get appointmentMarkingDone => 'جارٍ التحديد...';
+
+  @override
+  String get appointmentDoneSnackbar => 'تم تحديد الموعد كمكتمل.';
+
+  @override
+  String appointmentCompletedBy(String name, String dateTime) {
+    return 'تم التحديد بواسطة $name في $dateTime';
+  }
+
+  @override
+  String get appointmentUnknownMember => 'فرد من العائلة';
+
+  @override
+  String get appointmentNamesSeparator => '، ';
+
+  @override
+  String appointmentDoctorLine(String name) {
+    return 'الطبيب: $name';
+  }
+
+  @override
+  String appointmentLocationLine(String location) {
+    return 'المكان: $location';
+  }
+
+  @override
+  String appointmentAccompanyingLine(String names) {
+    return 'المرافقون: $names';
+  }
+
+  @override
+  String appointmentDateTime(String date, String time) {
+    return '$date في $time';
+  }
+
+  @override
+  String get appointmentDateTimeLabel => 'التاريخ والوقت';
+
+  @override
+  String get appointmentTimeZoneLabel => 'المنطقة الزمنية';
+
+  @override
+  String get appointmentDoctorLabel => 'الطبيب';
+
+  @override
+  String get appointmentLocationLabel => 'المكان';
+
+  @override
+  String get appointmentNotesLabel => 'ملاحظات';
+
+  @override
+  String get appointmentAccompanyingLabel => 'مرافقو الرعاية';
 }

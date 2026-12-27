@@ -692,10 +692,8 @@ class _ScheduleRow extends StatelessWidget {
     final time = schedule.time;
     final timeLabel = time == null
         ? l10n.medicationChooseTime
-        : MaterialLocalizations.of(context).formatTimeOfDay(
-            time,
-            alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
-          );
+        : MaterialLocalizations.of(context)
+              .formatTimeOfDay(time, alwaysUse24HourFormat: true);
     final isWeekdays = schedule.recurrenceType == ScheduleRecurrence.weekdays;
 
     return Card(

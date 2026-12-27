@@ -13,6 +13,7 @@ const RECIPIENT_UID = "seed-youssef-recipient";
 const SPACE_ID = "seed-space-family";
 const RECIPIENT_ID = "seed-recipient-youssef";
 const AUDIT_ID = "seed-audit-space-created";
+const TASK_ID = "seed-task-pickup";
 const MEDICATION_ID = "seed-med-example";
 const MORNING_SCHEDULE_ID = "seed-sched-morning";
 const EVENING_SCHEDULE_ID = "seed-sched-evening";
@@ -175,6 +176,17 @@ export async function seed(): Promise<void> {
     createdAt: SEED_TIME,
   });
 
+  // Fictional shared family task for the Family page.
+  batch.set(db.doc(`spaces/${SPACE_ID}/tasks/${TASK_ID}`), {
+    title: "Pick up the fictional prescription",
+    assignedToUid: CAREGIVER_UID,
+    dueAt: Timestamp.fromDate(new Date("2026-01-02T23:59:00Z")),
+    status: "open",
+    createdByUid: ADMIN_UID,
+    createdAt: SEED_TIME,
+    updatedAt: SEED_TIME,
+  });
+
   // Fictional medication with its embedded schedules (one daily, one weekday).
   batch.set(db.doc(`spaces/${SPACE_ID}/medications/${MEDICATION_ID}`), {
     recipientId: RECIPIENT_ID,
@@ -249,7 +261,7 @@ export async function seed(): Promise<void> {
   // for the seed accounts.
   console.log(
     "Seeded fictional emulator data: 3 Auth users, 1 care space, " +
-      "1 medication, 3 doses.",
+      "1 task, 1 medication, 3 doses.",
   );
   console.log(`Space: spaces/${SPACE_ID}`);
 }

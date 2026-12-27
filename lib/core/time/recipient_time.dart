@@ -50,6 +50,40 @@ String recipientLocalDate(DateTime instant, String? timeZone) {
   return '$year-$month-$day';
 }
 
+/// Converts a local calendar date to the end of that day in the recipient's
+/// time zone, stored as UTC. Used for optional task due dates.
+DateTime recipientEndOfDayUtc(DateTime localDate, String? timeZone) {
+  final location = recipientLocation(timeZone);
+  return tz.TZDateTime(
+    location,
+    localDate.year,
+    localDate.month,
+    localDate.day,
+    23,
+    59,
+    59,
+  ).toUtc();
+}
+
+/// Converts a local calendar date and clock time in the recipient's time zone
+/// to a UTC instant. Used for appointment start times.
+DateTime recipientLocalDateTimeToUtc({
+  required DateTime localDate,
+  required int hour,
+  required int minute,
+  required String? timeZone,
+}) {
+  final location = recipientLocation(timeZone);
+  return tz.TZDateTime(
+    location,
+    localDate.year,
+    localDate.month,
+    localDate.day,
+    hour,
+    minute,
+  ).toUtc();
+}
+
 /// Formats an instant as a local `HH:mm` in the recipient's time zone.
 String recipientLocalTimeLabel(DateTime instant, String? timeZone) {
   final local = recipientLocalTime(instant, timeZone);

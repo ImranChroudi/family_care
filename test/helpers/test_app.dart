@@ -3,22 +3,28 @@ import 'package:app_medicament/core/l10n/generated/app_localizations.dart';
 import 'package:app_medicament/core/session/session_providers.dart';
 import 'package:app_medicament/core/theme/app_theme.dart';
 import 'package:app_medicament/core/time/clock_providers.dart';
+import 'package:app_medicament/features/appointments/domain/repositories/appointment_repository.dart';
+import 'package:app_medicament/features/appointments/presentation/providers/appointment_providers.dart';
 import 'package:app_medicament/features/auth/domain/entities/auth_user.dart';
 import 'package:app_medicament/features/auth/domain/repositories/auth_repository.dart';
 import 'package:app_medicament/features/care_space/domain/entities/care_recipient.dart';
 import 'package:app_medicament/features/care_space/domain/entities/space_membership.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/care_space_repository.dart';
+import 'package:app_medicament/features/care_space/domain/repositories/family_task_repository.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/invitation_repository.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/member_repository.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/space_membership_repository.dart';
+import 'package:app_medicament/features/care_space/presentation/providers/family_task_providers.dart';
 import 'package:app_medicament/features/medications/domain/repositories/medication_repository.dart';
 import 'package:app_medicament/features/medications/presentation/providers/medication_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'fake_appointment_repository.dart';
 import 'fake_auth_repository.dart';
 import 'fake_care_space_repository.dart';
+import 'fake_family_task_repository.dart';
 import 'fake_invitation_repository.dart';
 import 'fake_medication_repository.dart';
 import 'fake_member_repository.dart';
@@ -55,9 +61,14 @@ Future<void> pumpFamilyCareApp(
   CareSpaceRepository? careSpaceRepository,
   InvitationRepository? invitationRepository,
   MemberRepository? memberRepository,
+  FamilyTaskRepository? familyTaskRepository,
   MedicationRepository? medicationRepository,
+  AppointmentRepository? appointmentRepository,
   DateTime Function()? now,
   MedicationTimePicker? timePicker,
+  TaskDatePicker? taskDatePicker,
+  AppointmentDatePicker? appointmentDatePicker,
+  AppointmentTimePicker? appointmentTimePicker,
   bool settle = true,
 }) async {
   tester.view.physicalSize = size;
@@ -74,7 +85,9 @@ Future<void> pumpFamilyCareApp(
       FakeCareSpaceRepository(recipient: testCareRecipient);
   final invitations = invitationRepository ?? FakeInvitationRepository();
   final members = memberRepository ?? FakeMemberRepository();
+  final tasks = familyTaskRepository ?? FakeFamilyTaskRepository();
   final medications = medicationRepository ?? FakeMedicationRepository();
+  final appointments = appointmentRepository ?? FakeAppointmentRepository();
 
   await tester.pumpWidget(
     ProviderScope(
@@ -84,10 +97,22 @@ Future<void> pumpFamilyCareApp(
         careSpaceRepositoryProvider.overrideWithValue(careSpace),
         invitationRepositoryProvider.overrideWithValue(invitations),
         memberRepositoryProvider.overrideWithValue(members),
+        familyTaskRepositoryProvider.overrideWithValue(tasks),
         medicationRepositoryProvider.overrideWithValue(medications),
+        appointmentRepositoryProvider.overrideWithValue(appointments),
         currentInstantProvider.overrideWithValue(now ?? DateTime.now),
         if (timePicker != null)
           medicationTimePickerProvider.overrideWithValue(timePicker),
+        if (taskDatePicker != null)
+          taskDatePickerProvider.overrideWithValue(taskDatePicker),
+        if (appointmentDatePicker != null)
+          appointmentDatePickerProvider.overrideWithValue(
+            appointmentDatePicker,
+          ),
+        if (appointmentTimePicker != null)
+          appointmentTimePickerProvider.overrideWithValue(
+            appointmentTimePicker,
+          ),
       ],
       child: FamilyCareApp(locale: locale),
     ),

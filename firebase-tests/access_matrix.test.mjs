@@ -15,8 +15,12 @@ import {
   FIXED_TIME,
   MEDICATION_ID,
   DOSE_ID,
+  TASK_ID,
+  APPOINTMENT_ID,
   makeMedication,
   makeDose,
+  makeTask,
+  makeAppointment,
 } from "./helpers.mjs";
 
 after(async () => {
@@ -105,6 +109,24 @@ const EXPECTED = {
     outsider: { read: NO, create: NO, update: NO, delete: NO },
     signed_out: { read: NO, create: NO, update: NO, delete: NO },
   },
+  task: {
+    admin: { read: YES, create: YES, update: YES, delete: NO },
+    caregiver: { read: YES, create: YES, update: YES, delete: NO },
+    care_recipient: { read: NO, create: NO, update: NO, delete: NO },
+    suspended: { read: NO, create: NO, update: NO, delete: NO },
+    removed: { read: NO, create: NO, update: NO, delete: NO },
+    outsider: { read: NO, create: NO, update: NO, delete: NO },
+    signed_out: { read: NO, create: NO, update: NO, delete: NO },
+  },
+  appointment: {
+    admin: { read: YES, create: YES, update: YES, delete: NO },
+    caregiver: { read: YES, create: YES, update: YES, delete: NO },
+    care_recipient: { read: YES, create: NO, update: NO, delete: NO },
+    suspended: { read: NO, create: NO, update: NO, delete: NO },
+    removed: { read: NO, create: NO, update: NO, delete: NO },
+    outsider: { read: NO, create: NO, update: NO, delete: NO },
+    signed_out: { read: NO, create: NO, update: NO, delete: NO },
+  },
   audit: {
     admin: { read: YES, create: NO, update: NO, delete: NO },
     caregiver: { read: NO, create: NO, update: NO, delete: NO },
@@ -181,6 +203,18 @@ function targetsFor(role) {
       update: `spaces/space-a/doses/${DOSE_ID}`,
       delete: `spaces/space-a/doses/${DOSE_ID}`,
     },
+    task: {
+      read: `spaces/space-a/tasks/${TASK_ID}`,
+      create: `spaces/space-a/tasks/new-${role}`,
+      update: `spaces/space-a/tasks/${TASK_ID}`,
+      delete: `spaces/space-a/tasks/${TASK_ID}`,
+    },
+    appointment: {
+      read: `spaces/space-a/appointments/${APPOINTMENT_ID}`,
+      create: `spaces/space-a/appointments/new-${role}`,
+      update: `spaces/space-a/appointments/${APPOINTMENT_ID}`,
+      delete: `spaces/space-a/appointments/${APPOINTMENT_ID}`,
+    },
     audit: {
       read: "spaces/space-a/audit/audit-1",
       create: `spaces/space-a/audit/new-${role}`,
@@ -245,6 +279,22 @@ const CREATE_PAYLOADS = {
     });
   },
   dose: () => makeDose(),
+  task: (role) => {
+    const member = MEMBERS[role];
+    return makeTask({
+      createdByUid: member ? member.uid : "u-anon",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+  },
+  appointment: (role) => {
+    const member = MEMBERS[role];
+    return makeAppointment({
+      createdByUid: member ? member.uid : "u-anon",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+  },
   audit: () => ({
     action: "fake.event",
     actorUid: "u-admin",
@@ -271,6 +321,8 @@ const UPDATE_PAYLOADS = {
     updatedAt: serverTimestamp(),
   }),
   dose: { status: "taken" },
+  task: { title: "Matrix updated task", updatedAt: serverTimestamp() },
+  appointment: { title: "Matrix updated appointment", updatedAt: serverTimestamp() },
   audit: { action: "matrix.updated" },
   invitationSecret: { tokenHash: "matrix-updated" },
 };

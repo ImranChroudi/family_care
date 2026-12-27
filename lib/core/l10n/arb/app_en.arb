@@ -203,9 +203,14 @@
   "recipientSetupHaveInvitation": "Have an invitation? Join a family",
   "statusActive": "Active",
   "offlineBannerMessage": "You are offline. Changes will not be saved.",
+  "medicationsTabAll": "All medications",
   "medicationsTabToday": "Today's schedule",
   "medicationsTabHistory": "History",
   "medicationsAddMedication": "Add medication",
+  "medicationsListEmptyTitle": "No medications yet",
+  "medicationsListEmptyMessage": "Add a medication to see it here.",
+  "medicationsListLoadError": "Couldn't load medications. Check your connection and try again.",
+  "medicationNoActiveSchedules": "No active schedule times",
   "medicationsTodayEmptyTitle": "No doses today",
   "medicationsTodayEmptyMessage": "No doses are scheduled for today. You can add a medication to get started.",
   "medicationsHistoryEmptyTitle": "No past doses",
@@ -344,5 +349,175 @@
   "weekdayThu": "Thu",
   "weekdayFri": "Fri",
   "weekdaySat": "Sat",
-  "weekdaySun": "Sun"
+  "weekdaySun": "Sun",
+  "familyMembersTitle": "Family members",
+  "familyMembersLoadError": "Couldn't load family members. Check your connection and try again.",
+  "familyNoMembers": "No family members to show.",
+  "familyRoleAdmin": "Administrator",
+  "familyRoleCaregiver": "Caregiver",
+  "familyRoleCareRecipient": "Care recipient",
+  "familyRoleUnknown": "Family member",
+  "familyTasksTitle": "Family tasks",
+  "familyTasksLoadError": "Couldn't load tasks. Check your connection and try again.",
+  "familyNoTasksTitle": "No tasks yet",
+  "familyNoTasksMessage": "Add a task to share responsibilities with your family.",
+  "familyAddTask": "Add task",
+  "familyTaskAdded": "Task added.",
+  "taskTitleLabel": "Title",
+  "taskTitleRequired": "Enter a task title.",
+  "taskTitleTooLong": "Title must be 120 characters or fewer.",
+  "taskAssigneeLabel": "Assign to",
+  "taskAssigneeRequired": "Choose a family member.",
+  "taskDueLabel": "Due",
+  "taskDueNone": "No due date",
+  "taskDueToday": "Today",
+  "taskDueTomorrow": "Tomorrow",
+  "taskDueThisWeek": "This week",
+  "taskDuePickDate": "Pick a date",
+  "taskDueTodayLabel": "Due today",
+  "taskDueTomorrowLabel": "Due tomorrow",
+  "taskDueOn": "Due {date}",
+  "@taskDueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "taskUnassigned": "Unassigned",
+  "taskAssignButton": "Assign",
+  "taskAssigning": "Assigning...",
+  "taskMarkDoneSemantics": "Mark {title} as done",
+  "@taskMarkDoneSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "taskReopenSemantics": "Reopen {title}",
+  "@taskReopenSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "taskErrorInvalidInput": "Check the details and try again.",
+  "taskErrorInvalidData": "Something went wrong. Please try again.",
+  "taskErrorPermissionDenied": "You don't have permission to do this.",
+  "taskErrorUnauthenticated": "Your session has expired. Please sign in again.",
+  "taskErrorUnavailable": "Check your connection and try again.",
+  "taskErrorUnknown": "Something went wrong. Please try again.",
+  "appointmentErrorInvalidInput": "Check the details and try again.",
+  "appointmentErrorInvalidData": "Something went wrong. Please try again.",
+  "appointmentErrorPermissionDenied": "You don't have permission to do this.",
+  "appointmentErrorUnauthenticated": "Your session has expired. Please sign in again.",
+  "appointmentErrorNotFound": "This appointment is no longer available.",
+  "appointmentErrorUnavailable": "Check your connection and try again.",
+  "appointmentErrorUnknown": "Something went wrong. Please try again.",
+  "appointmentsTimeZoneNote": "Times shown in {timeZone}",
+  "@appointmentsTimeZoneNote": {
+    "placeholders": {
+      "timeZone": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentsAddAppointment": "Add appointment",
+  "appointmentsTabUpcoming": "Upcoming",
+  "appointmentsTabPast": "Past visits",
+  "appointmentsListLoadError": "Couldn't load appointments. Check your connection and try again.",
+  "appointmentsUpcomingEmptyTitle": "No upcoming appointments",
+  "appointmentsUpcomingEmptyMessage": "Add an appointment so your family can plan together.",
+  "appointmentsPastEmptyTitle": "No past visits yet",
+  "appointmentsPastEmptyMessage": "Completed visits and appointments that have passed will appear here.",
+  "appointmentDetailsTitle": "Appointment details",
+  "appointmentLoadError": "Couldn't load this appointment. Try again.",
+  "appointmentNotFound": "This appointment is no longer available.",
+  "appointmentAddTitle": "Add appointment",
+  "appointmentFormNameLabel": "Appointment name",
+  "appointmentFormDoctorLabel": "Doctor (optional)",
+  "appointmentFormLocationLabel": "Location (optional)",
+  "appointmentFormDateLabel": "Date",
+  "appointmentFormTimeLabel": "Time",
+  "appointmentFormCaregiversLabel": "Accompanying caregivers",
+  "appointmentFormCaregiversHelper": "Choose who will accompany the care recipient.",
+  "appointmentFormNotesLabel": "Notes (optional)",
+  "appointmentFormPickDate": "Choose date",
+  "appointmentFormPickTime": "Choose time",
+  "appointmentFormSave": "Save appointment",
+  "appointmentFormSaving": "Saving...",
+  "appointmentNameRequired": "Enter an appointment name.",
+  "appointmentNameTooLong": "Appointment name must be 120 characters or fewer.",
+  "appointmentDoctorTooLong": "Doctor's name must be 120 characters or fewer.",
+  "appointmentLocationTooLong": "Location must be 200 characters or fewer.",
+  "appointmentNotesTooLong": "Notes must be 1000 characters or fewer.",
+  "appointmentDateRequired": "Choose a date.",
+  "appointmentTimeRequired": "Choose a time.",
+  "appointmentCaregiversRequired": "Choose at least one accompanying caregiver.",
+  "appointmentCaregiversLimit": "You can choose up to 5 caregivers.",
+  "appointmentCaregiversLoadError": "Couldn't load family members. Try again.",
+  "appointmentAdded": "Appointment added.",
+  "appointmentDiscardTitle": "Discard changes?",
+  "appointmentDiscardMessage": "Your changes haven't been saved.",
+  "appointmentDiscardConfirm": "Discard",
+  "appointmentKeepEditing": "Keep editing",
+  "appointmentMarkDone": "Mark appointment done",
+  "appointmentMarkingDone": "Marking done...",
+  "appointmentDoneSnackbar": "Appointment marked done.",
+  "appointmentCompletedBy": "Marked done by {name} on {dateTime}",
+  "@appointmentCompletedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "dateTime": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentUnknownMember": "Family member",
+  "appointmentNamesSeparator": ", ",
+  "appointmentDoctorLine": "Doctor: {name}",
+  "@appointmentDoctorLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentLocationLine": "Location: {location}",
+  "@appointmentLocationLine": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentAccompanyingLine": "Accompanying: {names}",
+  "@appointmentAccompanyingLine": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentDateTime": "{date} at {time}",
+  "@appointmentDateTime": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentDateTimeLabel": "Date and time",
+  "appointmentTimeZoneLabel": "Time zone",
+  "appointmentDoctorLabel": "Doctor",
+  "appointmentLocationLabel": "Location",
+  "appointmentNotesLabel": "Notes",
+  "appointmentAccompanyingLabel": "Accompanying caregivers"
 }

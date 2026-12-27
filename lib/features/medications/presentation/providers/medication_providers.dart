@@ -18,6 +18,13 @@ typedef MedicationTimePicker = Future<TimeOfDay?> Function(
 
 const int historyPageSize = 20;
 
+final medicationsListProvider = StreamProvider.autoDispose
+    .family<MedicationsResult, String>((ref, spaceId) {
+      return ref
+          .watch(medicationRepositoryProvider)
+          .watchMedications(spaceId: spaceId);
+    });
+
 final medicationDetailsProvider = FutureProvider.autoDispose
     .family<MedicationResult, MedicationQuery>((ref, query) {
       return ref
@@ -58,8 +65,14 @@ final todayDosesProvider = StreamProvider.autoDispose
     });
 
 final medicationTimePickerProvider = Provider<MedicationTimePicker>((ref) {
-  return (context, initialTime) =>
-      showTimePicker(context: context, initialTime: initialTime);
+  return (context, initialTime) => showTimePicker(
+    context: context,
+    initialTime: initialTime,
+    builder: (context, child) => MediaQuery(
+      data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
+      child: child ?? const SizedBox.shrink(),
+    ),
+  );
 });
 
 /// Bumped after a successful dose confirmation so paginated History reloads

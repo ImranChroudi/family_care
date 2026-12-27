@@ -425,7 +425,7 @@ class _ScheduleCard extends StatelessWidget {
     }
     return MaterialLocalizations.of(context).formatTimeOfDay(
       TimeOfDay(hour: hour, minute: minute),
-      alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+      alwaysUse24HourFormat: true,
     );
   }
 }

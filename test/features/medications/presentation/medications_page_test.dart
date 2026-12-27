@@ -13,10 +13,12 @@ import 'package:app_medicament/features/care_space/domain/repositories/member_re
 import 'package:app_medicament/features/medications/domain/entities/dose.dart';
 import 'package:app_medicament/features/medications/domain/entities/medication.dart';
 import 'package:app_medicament/features/medications/domain/repositories/medication_repository.dart';
+import 'package:app_medicament/features/medications/presentation/pages/medication_details_page.dart';
 import 'package:app_medicament/features/medications/presentation/pages/medication_form_page.dart';
 import 'package:app_medicament/features/medications/presentation/pages/medications_page.dart';
 import 'package:app_medicament/features/medications/presentation/widgets/dose_card.dart';
 import 'package:app_medicament/features/medications/presentation/widgets/history_doses_tab.dart';
+import 'package:app_medicament/features/medications/presentation/widgets/medications_list_tab.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -120,7 +122,220 @@ Future<void> _openMedications(WidgetTester tester) async {
   expect(find.byKey(MedicationsPage.pageKey), findsOneWidget);
 }
 
+Future<void> _tapTab(WidgetTester tester, Key key) async {
+  final tab = find.byKey(key);
+  await tester.ensureVisible(tab);
+  await tester.pumpAndSettle();
+  await tester.tap(tab);
+  await tester.pumpAndSettle();
+}
+
+Future<void> _openTodayTab(WidgetTester tester) async {
+  await _tapTab(tester, MedicationsPage.todayTabKey);
+}
+
+String _formatTime(WidgetTester tester, int hour, int minute) {
+  final context = tester.element(find.byType(Scaffold).last);
+  return MaterialLocalizations.of(context).formatTimeOfDay(
+    TimeOfDay(hour: hour, minute: minute),
+    alwaysUse24HourFormat: true,
+  );
+}
+
 void main() {
+  testWidgets(
+    'All medications lists every medication even without generated doses',
+    (tester) async {
+      final active = _medication();
+      final paused =
+          _medication(
+            id: 'med-2',
+            name: 'Vitamin D',
+            dosage: '1 drop',
+            instructions: null,
+          ).copyWith(
+            status: MedicationStatus.paused,
+            caregiverUids: const ['caregiver-1'],
+            schedules: [
+              MedicationSchedule(
+                id: 'sched-paused-1',
+                localTime: '20:00',
+                recurrenceType: ScheduleRecurrence.daily,
+                startDate: DateTime.utc(2025, 12, 1),
+                active: true,
+              ),
+              MedicationSchedule(
+                id: 'sched-paused-old',
+                localTime: '12:00',
+                recurrenceType: ScheduleRecurrence.daily,
+                startDate: DateTime.utc(2025, 11, 1),
+                active: false,
+              ),
+            ],
+          );
+      final medications = FakeMedicationRepository()
+        ..medicationsResult = MedicationsLoaded([active, paused])
+        ..medications['med-1'] = active
+        ..medications['med-2'] = paused;
+
+      await pumpFamilyCareApp(
+        tester,
+        size: const Size(400, 1400),
+        careSpaceRepository: _careRepo(),
+        medicationRepository: medications,
+        memberRepository: _memberRepo(),
+        now: () => _now,
+      );
+      await _openMedications(tester);
+
+      expect(medications.medicationsWatchCalls, 1);
+      expect(medications.lastMedicationsSpaceId, 'test-space');
+      expect(find.text('Paracetamol'), findsOneWidget);
+      expect(find.text('500 mg'), findsOneWidget);
+      expect(find.text('Take exactly with food.'), findsOneWidget);
+      expect(find.text('Vitamin D'), findsOneWidget);
+      expect(find.text('1 drop'), findsOneWidget);
+      expect(find.text(_formatTime(tester, 8, 0)), findsOneWidget);
+      expect(find.text(_formatTime(tester, 20, 0)), findsOneWidget);
+      expect(find.text(_formatTime(tester, 12, 0)), findsNothing);
+      expect(find.byTooltip('Sara'), findsOneWidget);
+      expect(find.byTooltip('Omar'), findsOneWidget);
+
+      final activeCard = find.byKey(
+        MedicationsListTab.medicationCardKey('med-1'),
+      );
+      final pausedCard = find.byKey(
+        MedicationsListTab.medicationCardKey('med-2'),
+      );
+      expect(
+        tester
+            .widget<StatusChip>(
+              find.descendant(
+                of: activeCard,
+                matching: find.byType(StatusChip),
+              ),
+            )
+            .status,
+        AppStatus.active,
+      );
+      expect(
+        tester
+            .widget<StatusChip>(
+              find.descendant(
+                of: pausedCard,
+                matching: find.byType(StatusChip),
+              ),
+            )
+            .status,
+        AppStatus.paused,
+      );
+
+      await tester.tap(activeCard);
+      await tester.pumpAndSettle();
+      expect(find.byKey(MedicationDetailsPage.pageKey), findsOneWidget);
+    },
+  );
+
+  testWidgets('All medications shows loading then the empty state', (
+    tester,
+  ) async {
+    final gate = Completer<void>();
+    final medications = FakeMedicationRepository()
+      ..medicationsStreamGate = gate;
+
+    await pumpFamilyCareApp(
+      tester,
+      careSpaceRepository: _careRepo(),
+      medicationRepository: medications,
+      memberRepository: _memberRepo(),
+      now: () => _now,
+    );
+    await tester.tap(find.byIcon(Icons.medication_outlined));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.byKey(MedicationsPage.pageKey), findsOneWidget);
+    expect(find.byType(LoadingSkeleton), findsWidgets);
+    expect(find.text('No medications yet'), findsNothing);
+
+    gate.complete();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(LoadingSkeleton), findsNothing);
+    expect(find.text('No medications yet'), findsOneWidget);
+    expect(find.text('Add a medication to see it here.'), findsOneWidget);
+    expect(find.byKey(MedicationsPage.addMedicationButtonKey), findsOneWidget);
+  });
+
+  testWidgets('All medications shows offline error and retries', (
+    tester,
+  ) async {
+    final medications = FakeMedicationRepository()
+      ..medicationsResult = const MedicationsFailed(
+        MedicationFailureCode.unavailable,
+      );
+
+    await pumpFamilyCareApp(
+      tester,
+      careSpaceRepository: _careRepo(),
+      medicationRepository: medications,
+      memberRepository: _memberRepo(),
+      now: () => _now,
+    );
+    await _openMedications(tester);
+
+    expect(find.byKey(OfflineBanner.bannerKey), findsOneWidget);
+    expect(
+      find.text(
+        "Couldn't load medications. Check your connection and try again.",
+      ),
+      findsOneWidget,
+    );
+
+    medications.medicationsResult = MedicationsLoaded([_medication()]);
+    await tester.tap(find.text('Retry'));
+    await tester.pumpAndSettle();
+
+    expect(medications.medicationsWatchCalls, 2);
+    expect(
+      find.byKey(MedicationsListTab.medicationCardKey('med-1')),
+      findsOneWidget,
+    );
+    expect(find.byKey(OfflineBanner.bannerKey), findsNothing);
+  });
+
+  testWidgets('All medications updates live when a medication is added', (
+    tester,
+  ) async {
+    final medications = FakeMedicationRepository();
+
+    await pumpFamilyCareApp(
+      tester,
+      careSpaceRepository: _careRepo(),
+      medicationRepository: medications,
+      memberRepository: _memberRepo(),
+      now: () => _now,
+    );
+    await _openMedications(tester);
+    expect(find.text('No medications yet'), findsOneWidget);
+
+    medications.emitMedications(
+      MedicationsLoaded([
+        _medication(
+          id: 'new-med',
+          name: 'Ibuprofen',
+          dosage: '200 mg',
+          instructions: null,
+        ),
+      ]),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('No medications yet'), findsNothing);
+    expect(find.text('Ibuprofen'), findsOneWidget);
+    expect(find.text('200 mg'), findsOneWidget);
+  });
+
   testWidgets(
     'Today tab groups doses by time with pending first and exact details',
     (tester) async {
@@ -167,6 +382,7 @@ void main() {
         now: () => _now,
       );
       await _openMedications(tester);
+      await _openTodayTab(tester);
 
       expect(medications.todayWatchCalls, 1);
       expect(medications.lastWatchSpaceId, 'test-space');
@@ -210,7 +426,7 @@ void main() {
       expect(
         find.descendant(
           of: confirmedCard,
-          matching: find.textContaining('7:05'),
+          matching: find.textContaining('07:05'),
         ),
         findsOneWidget,
       );
@@ -292,6 +508,7 @@ void main() {
         now: () => _now,
       );
       await _openMedications(tester);
+      await _openTodayTab(tester);
 
       final confirmButton = find.byKey(DoseCard.confirmButtonKey('pending-1'));
       await tester.tap(confirmButton);
@@ -343,7 +560,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.textContaining('8:05'), findsOneWidget);
+      expect(find.textContaining('08:05'), findsOneWidget);
       expect(confirmButton, findsNothing);
     },
   );
@@ -365,6 +582,7 @@ void main() {
       now: () => _now,
     );
     await _openMedications(tester);
+    await _openTodayTab(tester);
 
     await tester.tap(find.byKey(DoseCard.confirmButtonKey('pending-1')));
     await tester.pumpAndSettle();
@@ -412,10 +630,12 @@ void main() {
       now: () => _now,
     );
     await tester.tap(find.byIcon(Icons.medication_outlined));
-    await tester.pump();
-    await tester.pump();
-
+    await tester.pumpAndSettle();
     expect(find.byKey(MedicationsPage.pageKey), findsOneWidget);
+    expect(find.byKey(MedicationsPage.todayTabKey), findsOneWidget);
+
+    await _tapTab(tester, MedicationsPage.todayTabKey);
+
     expect(find.byType(LoadingSkeleton), findsWidgets);
     expect(find.text('No doses today'), findsNothing);
 
@@ -455,6 +675,7 @@ void main() {
       now: () => _now,
     );
     await _openMedications(tester);
+    await _openTodayTab(tester);
 
     expect(find.byKey(OfflineBanner.bannerKey), findsOneWidget);
     expect(
@@ -534,8 +755,7 @@ void main() {
       await _openMedications(tester);
       expect(medications.historyCalls, 0);
 
-      await tester.tap(find.byKey(MedicationsPage.historyTabKey));
-      await tester.pumpAndSettle();
+      await _tapTab(tester, MedicationsPage.historyTabKey);
 
       expect(medications.historyCalls, 1);
       expect(medications.lastHistoryPageSize, 20);
@@ -607,15 +827,20 @@ void main() {
         memberRepository: _memberRepo(),
         now: () => _now,
       );
-      await tester.tap(find.byIcon(Icons.medication_outlined));
-      await tester.pump();
-      gate.complete();
-      await tester.pumpAndSettle();
-      expect(medications.todayWatchCalls, 1);
+      await _openMedications(tester);
+      expect(medications.medicationsWatchCalls, 1);
+      expect(medications.todayWatchCalls, 0);
       expect(medications.historyCalls, 0);
 
-      await tester.tap(find.byKey(MedicationsPage.historyTabKey));
+      await _tapTab(tester, MedicationsPage.todayTabKey);
+      expect(find.byType(LoadingSkeleton), findsWidgets);
+      expect(medications.todayWatchCalls, 1);
+
+      gate.complete();
       await tester.pumpAndSettle();
+      expect(find.text('No doses today'), findsOneWidget);
+
+      await _tapTab(tester, MedicationsPage.historyTabKey);
 
       expect(find.byType(LoadingSkeleton), findsWidgets);
       expect(medications.historyCalls, 1);
@@ -629,11 +854,11 @@ void main() {
         findsOneWidget,
       );
 
-      await tester.tap(find.byKey(MedicationsPage.todayTabKey));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(MedicationsPage.historyTabKey));
-      await tester.pumpAndSettle();
+      await _tapTab(tester, MedicationsPage.allTabKey);
+      await _tapTab(tester, MedicationsPage.todayTabKey);
+      await _tapTab(tester, MedicationsPage.historyTabKey);
 
+      expect(medications.medicationsWatchCalls, 1);
       expect(medications.todayWatchCalls, 1);
       expect(medications.historyCalls, 1);
     },
@@ -650,8 +875,7 @@ void main() {
       now: () => _now,
     );
     await _openMedications(tester);
-    await tester.tap(find.byKey(MedicationsPage.historyTabKey));
-    await tester.pumpAndSettle();
+    await _tapTab(tester, MedicationsPage.historyTabKey);
 
     expect(failing.historyCalls, 1);
     expect(find.byKey(OfflineBanner.bannerKey), findsOneWidget);
@@ -731,9 +955,12 @@ void main() {
       Directionality.of(tester.element(find.byKey(MedicationsPage.pageKey))),
       TextDirection.rtl,
     );
+    expect(find.text('كل الأدوية'), findsOneWidget);
     expect(find.text('جدول اليوم'), findsOneWidget);
     expect(find.text('السجل'), findsOneWidget);
-    expect(find.text('إضافة دواء'), findsOneWidget);
+    expect(find.text('إضافة دواء'), findsWidgets);
+    expect(find.text('لا توجد أدوية بعد'), findsOneWidget);
+    await _tapTab(tester, MedicationsPage.todayTabKey);
     expect(find.text('قيد الانتظار'), findsWidgets);
     expect(find.text('تأكيد'), findsOneWidget);
     expect(find.text('Times shown in UTC'), findsNothing);

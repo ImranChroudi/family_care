@@ -7,6 +7,9 @@ import 'package:cloud_functions/cloud_functions.dart';
 
 typedef MedicationDocument = ({String id, Map<String, Object?> data});
 
+typedef WatchMedicationsHandler = Stream<List<MedicationDocument>> Function(
+  String spaceId,
+);
 typedef WatchTodayDosesHandler = Stream<List<MedicationDocument>> Function(
   String spaceId,
   String localDate,
@@ -64,7 +67,22 @@ class FirebaseMedicationRepository implements MedicationRepository {
   FirebaseMedicationRepository(
     FirebaseFirestore firestore,
     FirebaseFunctions functions,
-  ) : _watchTodayDoses = ((spaceId, localDate) {
+  ) : _watchMedications = ((spaceId) {
+        return firestore
+            .collection('spaces')
+            .doc(spaceId)
+            .collection('medications')
+            .orderBy('name')
+            .limit(100)
+            .snapshots()
+            .map(
+              (snapshot) => [
+                for (final document in snapshot.docs)
+                  (id: document.id, data: document.data()),
+              ],
+            );
+      }),
+      _watchTodayDoses = ((spaceId, localDate) {
         return firestore
             .collection('spaces')
             .doc(spaceId)
@@ -159,6 +177,7 @@ class FirebaseMedicationRepository implements MedicationRepository {
       });
 
   FirebaseMedicationRepository.withHandlers({
+    required WatchMedicationsHandler watchMedications,
     required WatchTodayDosesHandler watchTodayDoses,
     required ReadHistoryHandler readHistory,
     required ReadMedicationHandler readMedication,
@@ -167,6 +186,7 @@ class FirebaseMedicationRepository implements MedicationRepository {
     required UpdateMedicationHandler updateMedication,
     required ConfirmDoseHandler confirmDose,
   }) : this._(
+         watchMedications,
          watchTodayDoses,
          readHistory,
          readMedication,
@@ -177,6 +197,7 @@ class FirebaseMedicationRepository implements MedicationRepository {
        );
 
   FirebaseMedicationRepository._(
+    this._watchMedications,
     this._watchTodayDoses,
     this._readHistory,
     this._readMedication,
@@ -186,6 +207,7 @@ class FirebaseMedicationRepository implements MedicationRepository {
     this._confirmDose,
   );
 
+  final WatchMedicationsHandler _watchMedications;
   final WatchTodayDosesHandler _watchTodayDoses;
   final ReadHistoryHandler _readHistory;
   final ReadMedicationHandler _readMedication;
@@ -193,6 +215,22 @@ class FirebaseMedicationRepository implements MedicationRepository {
   final CreateMedicationHandler _createMedication;
   final UpdateMedicationHandler _updateMedication;
   final ConfirmDoseHandler _confirmDose;
+
+  @override
+  Stream<MedicationsResult> watchMedications({required String spaceId}) async* {
+    try {
+      await for (final documents in _watchMedications(spaceId)) {
+        final medications = _medicationsFrom(documents);
+        yield medications == null
+            ? const MedicationsFailed(MedicationFailureCode.invalidData)
+            : MedicationsLoaded(medications);
+      }
+    } on FirebaseException catch (error) {
+      yield MedicationsFailed(_firestoreFailureCode(error.code));
+    } on Object {
+      yield const MedicationsFailed(MedicationFailureCode.unknown);
+    }
+  }
 
   @override
   Stream<DosesResult> watchTodayDoses({
@@ -383,6 +421,18 @@ class FirebaseMedicationRepository implements MedicationRepository {
         'endDate': Timestamp.fromDate(schedule.endDate!.toUtc()),
       'active': schedule.active,
     };
+  }
+
+  List<Medication>? _medicationsFrom(List<MedicationDocument> documents) {
+    final medications = <Medication>[];
+    for (final document in documents) {
+      final medication = _medicationFrom(document);
+      if (medication == null) {
+        return null;
+      }
+      medications.add(medication);
+    }
+    return medications;
   }
 
   List<Dose>? _dosesFrom(List<MedicationDocument> documents) {
