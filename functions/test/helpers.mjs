@@ -101,6 +101,29 @@ export async function callFunction(name, data, token) {
   return { httpStatus: res.status, body };
 }
 
+export async function callScheduledFunction(name, { scheduleTime } = {}) {
+  const headers = { "Content-Type": "application/json" };
+  if (scheduleTime) {
+    headers["X-CloudScheduler-ScheduleTime"] = scheduleTime;
+  }
+  const res = await fetch(
+    `${FUNCTIONS_EMULATOR}/${PROJECT_ID}/${REGION}/${name}-0`,
+    {
+      method: "POST",
+      headers,
+      body: "{}",
+    },
+  );
+  const text = await res.text();
+  let body;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    body = { raw: text };
+  }
+  return { httpStatus: res.status, body };
+}
+
 export function resultOf(response) {
   if (response.body && typeof response.body === "object" && "result" in response.body) {
     return response.body.result;

@@ -75,6 +75,56 @@ password `SeedPassword123!`:
 The seeded space is `spaces/seed-space-family` ("Family of Youssef"). You can
 browse it in the Emulator UI at http://127.0.0.1:4000.
 
+## Scheduled dose jobs
+
+Two scheduled Cloud Functions maintain dose documents:
+
+- `generateDoses` runs hourly in production (`0 * * * *`, UTC). For every
+  active medication and active schedule, it creates pending doses for today and
+  the next 6 local dates in the recipient's `timeZone` (`Africa/Casablanca` when
+  missing or invalid). Dose ids are
+  `{medicationId}_{scheduleId}_{yyyyMMddHHmm}` in UTC, so reruns never create
+  duplicates or overwrite existing doses.
+- `markMissedDoses` runs every 15 minutes in production (`*/15 * * * *`, UTC).
+  Pending doses scheduled more than the approved 2-hour grace period ago become
+  `unconfirmed`. Taken doses are never changed, and a dose without a
+  confirmation is never treated as taken.
+
+The Functions emulator does not run scheduled functions on a timer. It may log
+that they are ignored because the Pub/Sub emulator is not running; manual HTTP
+triggers still work. With the emulators running and the functions built
+(`npm --prefix functions run build`), trigger each function manually:
+
+```sh
+curl -X POST \
+  "http://127.0.0.1:5001/demo-familycare/us-central1/generateDoses-0" \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+```sh
+curl -X POST \
+  "http://127.0.0.1:5001/demo-familycare/us-central1/markMissedDoses-0" \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+By default the jobs use the current time. To simulate a specific Cloud
+Scheduler invocation, add the scheduler header (ISO 8601 UTC):
+
+```sh
+curl -X POST \
+  "http://127.0.0.1:5001/demo-familycare/us-central1/generateDoses-0" \
+  -H "Content-Type: application/json" \
+  -H "X-CloudScheduler-ScheduleTime: 2026-01-05T10:00:00Z" \
+  -d '{}'
+```
+
+In a real Firebase project, deploying the functions creates the Cloud
+Scheduler jobs (requires the Blaze billing plan and the Cloud Scheduler API);
+do not edit or delete those scheduler jobs manually in the Google Cloud
+console.
+
 ## Tests
 
 Rules tests and function tests need different Node versions, so the root

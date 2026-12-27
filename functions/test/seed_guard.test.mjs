@@ -50,6 +50,8 @@ test("seed is never imported or exported by functions/src/index.ts", () => {
     "confirmDose",
     "createFamilySpace",
     "createInvitation",
+    "generateDoses",
+    "markMissedDoses",
     "ping",
   ]);
   assert.equal(exported.includes("seed"), false);
