@@ -9,6 +9,16 @@ abstract final class AppRoutes {
   static const String acceptInvitation = '/accept-invitation';
   static const String dadsView = '/dads-view';
 
+  static const String medicationNew = '/medications/new';
+  static const String medicationDetailsPattern = '/medications/:id';
+  static const String medicationEditPattern = '/medications/:id/edit';
+
+  static String medicationDetailsPath(String medicationId) =>
+      '/medications/${Uri.encodeComponent(medicationId)}';
+
+  static String medicationEditPath(String medicationId) =>
+      '/medications/${Uri.encodeComponent(medicationId)}/edit';
+
   /// Builds [route] with an optional internal continuation path.
   static String withFrom(String route, String? from) {
     final value = from?.trim();

@@ -534,4 +534,314 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get recipientSetupHaveInvitation =>
       'Have an invitation? Join a family';
+
+  @override
+  String get statusActive => 'Active';
+
+  @override
+  String get offlineBannerMessage =>
+      'You are offline. Changes will not be saved.';
+
+  @override
+  String get medicationsTabToday => 'Today\'s schedule';
+
+  @override
+  String get medicationsTabHistory => 'History';
+
+  @override
+  String get medicationsAddMedication => 'Add medication';
+
+  @override
+  String get medicationsTodayEmptyTitle => 'No doses today';
+
+  @override
+  String get medicationsTodayEmptyMessage =>
+      'No doses are scheduled for today. You can add a medication to get started.';
+
+  @override
+  String get medicationsHistoryEmptyTitle => 'No past doses';
+
+  @override
+  String get medicationsHistoryEmptyMessage =>
+      'Doses from earlier days will appear here.';
+
+  @override
+  String get medicationsDosesLoadError =>
+      'Couldn\'t load doses. Check your connection and try again.';
+
+  @override
+  String get medicationsCareProfileLoadError =>
+      'Couldn\'t load the care profile. Check your connection and try again.';
+
+  @override
+  String get medicationsLoadMore => 'Load more';
+
+  @override
+  String get medicationsLoadingMore => 'Loading more...';
+
+  @override
+  String get medicationsGroupMorning => 'Morning';
+
+  @override
+  String get medicationsGroupAfternoon => 'Afternoon';
+
+  @override
+  String get medicationsGroupEvening => 'Evening';
+
+  @override
+  String get medicationsGroupNight => 'Night';
+
+  @override
+  String get medicationsConfirm => 'Confirm';
+
+  @override
+  String get medicationsConfirming => 'Confirming...';
+
+  @override
+  String medicationsConfirmedBy(String name, String time) {
+    return 'Confirmed by $name, $time';
+  }
+
+  @override
+  String medicationsConfirmedByUnknown(String time) {
+    return 'Confirmed by a family member, $time';
+  }
+
+  @override
+  String medicationsConfirmedByNoTime(String name) {
+    return 'Confirmed by $name';
+  }
+
+  @override
+  String get medicationsConfirmedByUnknownNoTime =>
+      'Confirmed by a family member';
+
+  @override
+  String medicationsAssignedCaregivers(String names) {
+    return 'Assigned caregivers: $names';
+  }
+
+  @override
+  String medicationsTimeZoneNote(String timeZone) {
+    return 'Times shown in $timeZone';
+  }
+
+  @override
+  String get medicationsUnknownMember => 'Family member';
+
+  @override
+  String get medicationsViewDetails => 'View details';
+
+  @override
+  String get medicationsDoseConfirmed => 'Dose confirmed.';
+
+  @override
+  String get medicationDetailsTitle => 'Medication details';
+
+  @override
+  String get medicationEditTitle => 'Edit medication';
+
+  @override
+  String get medicationAddTitle => 'Add medication';
+
+  @override
+  String get medicationLoadError =>
+      'Couldn\'t load this medication. Check your connection and try again.';
+
+  @override
+  String get medicationNotFound => 'This medication is no longer available.';
+
+  @override
+  String get medicationEdit => 'Edit';
+
+  @override
+  String get medicationExactNote =>
+      'Enter details exactly as written on the prescription.';
+
+  @override
+  String get medicationSectionPrescription => 'Prescription details';
+
+  @override
+  String get medicationSectionSchedules => 'Schedules';
+
+  @override
+  String get medicationSectionTimes => 'Schedule times';
+
+  @override
+  String get medicationSectionCaregivers => 'Responsible caregivers';
+
+  @override
+  String get medicationSectionRecentDoses => 'Recent doses';
+
+  @override
+  String get medicationNoRecentDoses => 'No doses recorded yet.';
+
+  @override
+  String get medicationRecentDosesLoadError => 'Couldn\'t load recent doses.';
+
+  @override
+  String get medicationNameLabel => 'Medication name';
+
+  @override
+  String get medicationDosageLabel => 'Prescribed dosage';
+
+  @override
+  String get medicationInstructionsLabel => 'Instructions (optional)';
+
+  @override
+  String get medicationStatusLabel => 'Status';
+
+  @override
+  String medicationStartsOn(String date) {
+    return 'Starts $date';
+  }
+
+  @override
+  String medicationEndsOn(String date) {
+    return 'Ends $date';
+  }
+
+  @override
+  String get medicationScheduleActive => 'Active';
+
+  @override
+  String get medicationScheduleInactive => 'No longer active';
+
+  @override
+  String get medicationSave => 'Save medication';
+
+  @override
+  String get medicationSaving => 'Saving...';
+
+  @override
+  String get medicationNameRequired => 'Enter the medication name.';
+
+  @override
+  String get medicationNameTooLong =>
+      'Medication name must be 120 characters or fewer.';
+
+  @override
+  String get medicationDosageRequired => 'Enter the prescribed dosage.';
+
+  @override
+  String get medicationDosageTooLong =>
+      'Prescribed dosage must be 120 characters or fewer.';
+
+  @override
+  String get medicationInstructionsTooLong =>
+      'Instructions must be 500 characters or fewer.';
+
+  @override
+  String get medicationTimeLabel => 'Time';
+
+  @override
+  String get medicationChooseTime => 'Choose time';
+
+  @override
+  String get medicationAddTime => 'Add another time';
+
+  @override
+  String get medicationRemoveTime => 'Remove time';
+
+  @override
+  String get medicationTimeRequired => 'Choose a time.';
+
+  @override
+  String get medicationRecurrenceLabel => 'Repeat';
+
+  @override
+  String get medicationRecurrenceDaily => 'Every day';
+
+  @override
+  String get medicationRecurrenceWeekdays => 'Selected days';
+
+  @override
+  String get medicationWeekdaysRequired => 'Choose at least one day.';
+
+  @override
+  String get medicationScheduleRequired => 'Add at least one time.';
+
+  @override
+  String get medicationScheduleLimit =>
+      'You can have at most 4 schedules, including old ones.';
+
+  @override
+  String get medicationScheduleDuplicate => 'This time is already added.';
+
+  @override
+  String get medicationCaregiversHelper =>
+      'Choose who is responsible for this medication.';
+
+  @override
+  String get medicationCaregiversRequired => 'Choose at least one caregiver.';
+
+  @override
+  String get medicationCaregiversLimit => 'You can choose up to 5 caregivers.';
+
+  @override
+  String get medicationCaregiversLoadError =>
+      'Couldn\'t load family members. Try again.';
+
+  @override
+  String get medicationDiscardTitle => 'Discard changes?';
+
+  @override
+  String get medicationDiscardMessage => 'Your changes haven\'t been saved.';
+
+  @override
+  String get medicationDiscardConfirm => 'Discard';
+
+  @override
+  String get medicationKeepEditing => 'Keep editing';
+
+  @override
+  String get medicationErrorInvalidInput => 'Check the details and try again.';
+
+  @override
+  String get medicationErrorInvalidData =>
+      'Something went wrong. Please try again.';
+
+  @override
+  String get medicationErrorPermissionDenied =>
+      'You don\'t have permission to do this.';
+
+  @override
+  String get medicationErrorUnauthenticated =>
+      'Your session has expired. Please sign in again.';
+
+  @override
+  String get medicationErrorNotFound => 'This item is no longer available.';
+
+  @override
+  String get medicationErrorDoseNotPending =>
+      'This dose can no longer be confirmed. Refresh to see its current status.';
+
+  @override
+  String get medicationErrorUnavailable =>
+      'Check your connection and try again.';
+
+  @override
+  String get medicationErrorUnknown =>
+      'Something went wrong. Please try again.';
+
+  @override
+  String get weekdayMon => 'Mon';
+
+  @override
+  String get weekdayTue => 'Tue';
+
+  @override
+  String get weekdayWed => 'Wed';
+
+  @override
+  String get weekdayThu => 'Thu';
+
+  @override
+  String get weekdayFri => 'Fri';
+
+  @override
+  String get weekdaySat => 'Sat';
+
+  @override
+  String get weekdaySun => 'Sun';
 }

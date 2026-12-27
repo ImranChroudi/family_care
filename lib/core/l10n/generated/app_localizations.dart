@@ -1054,6 +1054,558 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Have an invitation? Join a family'**
   String get recipientSetupHaveInvitation;
+
+  /// No description provided for @statusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get statusActive;
+
+  /// No description provided for @offlineBannerMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. Changes will not be saved.'**
+  String get offlineBannerMessage;
+
+  /// No description provided for @medicationsTabToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s schedule'**
+  String get medicationsTabToday;
+
+  /// No description provided for @medicationsTabHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get medicationsTabHistory;
+
+  /// No description provided for @medicationsAddMedication.
+  ///
+  /// In en, this message translates to:
+  /// **'Add medication'**
+  String get medicationsAddMedication;
+
+  /// No description provided for @medicationsTodayEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No doses today'**
+  String get medicationsTodayEmptyTitle;
+
+  /// No description provided for @medicationsTodayEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No doses are scheduled for today. You can add a medication to get started.'**
+  String get medicationsTodayEmptyMessage;
+
+  /// No description provided for @medicationsHistoryEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No past doses'**
+  String get medicationsHistoryEmptyTitle;
+
+  /// No description provided for @medicationsHistoryEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Doses from earlier days will appear here.'**
+  String get medicationsHistoryEmptyMessage;
+
+  /// No description provided for @medicationsDosesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load doses. Check your connection and try again.'**
+  String get medicationsDosesLoadError;
+
+  /// No description provided for @medicationsCareProfileLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the care profile. Check your connection and try again.'**
+  String get medicationsCareProfileLoadError;
+
+  /// No description provided for @medicationsLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get medicationsLoadMore;
+
+  /// No description provided for @medicationsLoadingMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading more...'**
+  String get medicationsLoadingMore;
+
+  /// No description provided for @medicationsGroupMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get medicationsGroupMorning;
+
+  /// No description provided for @medicationsGroupAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Afternoon'**
+  String get medicationsGroupAfternoon;
+
+  /// No description provided for @medicationsGroupEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get medicationsGroupEvening;
+
+  /// No description provided for @medicationsGroupNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get medicationsGroupNight;
+
+  /// No description provided for @medicationsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get medicationsConfirm;
+
+  /// No description provided for @medicationsConfirming.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirming...'**
+  String get medicationsConfirming;
+
+  /// No description provided for @medicationsConfirmedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed by {name}, {time}'**
+  String medicationsConfirmedBy(String name, String time);
+
+  /// No description provided for @medicationsConfirmedByUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed by a family member, {time}'**
+  String medicationsConfirmedByUnknown(String time);
+
+  /// No description provided for @medicationsConfirmedByNoTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed by {name}'**
+  String medicationsConfirmedByNoTime(String name);
+
+  /// No description provided for @medicationsConfirmedByUnknownNoTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed by a family member'**
+  String get medicationsConfirmedByUnknownNoTime;
+
+  /// No description provided for @medicationsAssignedCaregivers.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned caregivers: {names}'**
+  String medicationsAssignedCaregivers(String names);
+
+  /// No description provided for @medicationsTimeZoneNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Times shown in {timeZone}'**
+  String medicationsTimeZoneNote(String timeZone);
+
+  /// No description provided for @medicationsUnknownMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Family member'**
+  String get medicationsUnknownMember;
+
+  /// No description provided for @medicationsViewDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'View details'**
+  String get medicationsViewDetails;
+
+  /// No description provided for @medicationsDoseConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose confirmed.'**
+  String get medicationsDoseConfirmed;
+
+  /// No description provided for @medicationDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication details'**
+  String get medicationDetailsTitle;
+
+  /// No description provided for @medicationEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit medication'**
+  String get medicationEditTitle;
+
+  /// No description provided for @medicationAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add medication'**
+  String get medicationAddTitle;
+
+  /// No description provided for @medicationLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this medication. Check your connection and try again.'**
+  String get medicationLoadError;
+
+  /// No description provided for @medicationNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This medication is no longer available.'**
+  String get medicationNotFound;
+
+  /// No description provided for @medicationEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get medicationEdit;
+
+  /// No description provided for @medicationExactNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter details exactly as written on the prescription.'**
+  String get medicationExactNote;
+
+  /// No description provided for @medicationSectionPrescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription details'**
+  String get medicationSectionPrescription;
+
+  /// No description provided for @medicationSectionSchedules.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedules'**
+  String get medicationSectionSchedules;
+
+  /// No description provided for @medicationSectionTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule times'**
+  String get medicationSectionTimes;
+
+  /// No description provided for @medicationSectionCaregivers.
+  ///
+  /// In en, this message translates to:
+  /// **'Responsible caregivers'**
+  String get medicationSectionCaregivers;
+
+  /// No description provided for @medicationSectionRecentDoses.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent doses'**
+  String get medicationSectionRecentDoses;
+
+  /// No description provided for @medicationNoRecentDoses.
+  ///
+  /// In en, this message translates to:
+  /// **'No doses recorded yet.'**
+  String get medicationNoRecentDoses;
+
+  /// No description provided for @medicationRecentDosesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load recent doses.'**
+  String get medicationRecentDosesLoadError;
+
+  /// No description provided for @medicationNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication name'**
+  String get medicationNameLabel;
+
+  /// No description provided for @medicationDosageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescribed dosage'**
+  String get medicationDosageLabel;
+
+  /// No description provided for @medicationInstructionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Instructions (optional)'**
+  String get medicationInstructionsLabel;
+
+  /// No description provided for @medicationStatusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get medicationStatusLabel;
+
+  /// No description provided for @medicationStartsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts {date}'**
+  String medicationStartsOn(String date);
+
+  /// No description provided for @medicationEndsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {date}'**
+  String medicationEndsOn(String date);
+
+  /// No description provided for @medicationScheduleActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get medicationScheduleActive;
+
+  /// No description provided for @medicationScheduleInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'No longer active'**
+  String get medicationScheduleInactive;
+
+  /// No description provided for @medicationSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save medication'**
+  String get medicationSave;
+
+  /// No description provided for @medicationSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving...'**
+  String get medicationSaving;
+
+  /// No description provided for @medicationNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the medication name.'**
+  String get medicationNameRequired;
+
+  /// No description provided for @medicationNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication name must be 120 characters or fewer.'**
+  String get medicationNameTooLong;
+
+  /// No description provided for @medicationDosageRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the prescribed dosage.'**
+  String get medicationDosageRequired;
+
+  /// No description provided for @medicationDosageTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescribed dosage must be 120 characters or fewer.'**
+  String get medicationDosageTooLong;
+
+  /// No description provided for @medicationInstructionsTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Instructions must be 500 characters or fewer.'**
+  String get medicationInstructionsTooLong;
+
+  /// No description provided for @medicationTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get medicationTimeLabel;
+
+  /// No description provided for @medicationChooseTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose time'**
+  String get medicationChooseTime;
+
+  /// No description provided for @medicationAddTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another time'**
+  String get medicationAddTime;
+
+  /// No description provided for @medicationRemoveTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove time'**
+  String get medicationRemoveTime;
+
+  /// No description provided for @medicationTimeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time.'**
+  String get medicationTimeRequired;
+
+  /// No description provided for @medicationRecurrenceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get medicationRecurrenceLabel;
+
+  /// No description provided for @medicationRecurrenceDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get medicationRecurrenceDaily;
+
+  /// No description provided for @medicationRecurrenceWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected days'**
+  String get medicationRecurrenceWeekdays;
+
+  /// No description provided for @medicationWeekdaysRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one day.'**
+  String get medicationWeekdaysRequired;
+
+  /// No description provided for @medicationScheduleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one time.'**
+  String get medicationScheduleRequired;
+
+  /// No description provided for @medicationScheduleLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can have at most 4 schedules, including old ones.'**
+  String get medicationScheduleLimit;
+
+  /// No description provided for @medicationScheduleDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'This time is already added.'**
+  String get medicationScheduleDuplicate;
+
+  /// No description provided for @medicationCaregiversHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who is responsible for this medication.'**
+  String get medicationCaregiversHelper;
+
+  /// No description provided for @medicationCaregiversRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one caregiver.'**
+  String get medicationCaregiversRequired;
+
+  /// No description provided for @medicationCaregiversLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can choose up to 5 caregivers.'**
+  String get medicationCaregiversLimit;
+
+  /// No description provided for @medicationCaregiversLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load family members. Try again.'**
+  String get medicationCaregiversLoadError;
+
+  /// No description provided for @medicationDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get medicationDiscardTitle;
+
+  /// No description provided for @medicationDiscardMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes haven\'t been saved.'**
+  String get medicationDiscardMessage;
+
+  /// No description provided for @medicationDiscardConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get medicationDiscardConfirm;
+
+  /// No description provided for @medicationKeepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get medicationKeepEditing;
+
+  /// No description provided for @medicationErrorInvalidInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the details and try again.'**
+  String get medicationErrorInvalidInput;
+
+  /// No description provided for @medicationErrorInvalidData.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get medicationErrorInvalidData;
+
+  /// No description provided for @medicationErrorPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have permission to do this.'**
+  String get medicationErrorPermissionDenied;
+
+  /// No description provided for @medicationErrorUnauthenticated.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again.'**
+  String get medicationErrorUnauthenticated;
+
+  /// No description provided for @medicationErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This item is no longer available.'**
+  String get medicationErrorNotFound;
+
+  /// No description provided for @medicationErrorDoseNotPending.
+  ///
+  /// In en, this message translates to:
+  /// **'This dose can no longer be confirmed. Refresh to see its current status.'**
+  String get medicationErrorDoseNotPending;
+
+  /// No description provided for @medicationErrorUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get medicationErrorUnavailable;
+
+  /// No description provided for @medicationErrorUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get medicationErrorUnknown;
+
+  /// No description provided for @weekdayMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get weekdayMon;
+
+  /// No description provided for @weekdayTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get weekdayTue;
+
+  /// No description provided for @weekdayWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get weekdayWed;
+
+  /// No description provided for @weekdayThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get weekdayThu;
+
+  /// No description provided for @weekdayFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get weekdayFri;
+
+  /// No description provided for @weekdaySat.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get weekdaySat;
+
+  /// No description provided for @weekdaySun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get weekdaySun;
 }
 
 class _AppLocalizationsDelegate

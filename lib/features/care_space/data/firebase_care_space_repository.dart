@@ -1,3 +1,4 @@
+import 'package:app_medicament/core/time/recipient_time.dart';
 import 'package:app_medicament/features/care_space/domain/entities/care_recipient.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/care_space_repository.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -103,6 +104,11 @@ class FirebaseCareSpaceRepository implements CareSpaceRepository {
         return const RecipientFailed(CareSpaceFailureCode.invalidData);
       }
 
+      final storedTimeZone = document.data['timeZone'];
+      final timeZone =
+          storedTimeZone is String && storedTimeZone.trim().isNotEmpty
+          ? storedTimeZone.trim()
+          : defaultRecipientTimeZone;
       return RecipientLoaded(
         CareRecipient(
           id: document.id,
@@ -111,6 +117,7 @@ class FirebaseCareSpaceRepository implements CareSpaceRepository {
             document.data['relationships'],
             uid,
           ),
+          timeZone: timeZone,
         ),
       );
     } on FirebaseException catch (error) {

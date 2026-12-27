@@ -531,4 +531,311 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recipientSetupHaveInvitation => 'لديك دعوة؟ انضم إلى عائلة';
+
+  @override
+  String get statusActive => 'نشط';
+
+  @override
+  String get offlineBannerMessage =>
+      'أنت غير متصل بالإنترنت. لن تُحفظ التغييرات.';
+
+  @override
+  String get medicationsTabToday => 'جدول اليوم';
+
+  @override
+  String get medicationsTabHistory => 'السجل';
+
+  @override
+  String get medicationsAddMedication => 'إضافة دواء';
+
+  @override
+  String get medicationsTodayEmptyTitle => 'لا توجد جرعات اليوم';
+
+  @override
+  String get medicationsTodayEmptyMessage =>
+      'لا توجد جرعات مجدولة لهذا اليوم. يمكنك إضافة دواء للبدء.';
+
+  @override
+  String get medicationsHistoryEmptyTitle => 'لا توجد جرعات سابقة';
+
+  @override
+  String get medicationsHistoryEmptyMessage =>
+      'ستظهر هنا جرعات الأيام السابقة.';
+
+  @override
+  String get medicationsDosesLoadError =>
+      'تعذر تحميل الجرعات. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get medicationsCareProfileLoadError =>
+      'تعذر تحميل ملف الرعاية. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get medicationsLoadMore => 'تحميل المزيد';
+
+  @override
+  String get medicationsLoadingMore => 'جارٍ تحميل المزيد...';
+
+  @override
+  String get medicationsGroupMorning => 'الصباح';
+
+  @override
+  String get medicationsGroupAfternoon => 'بعد الظهر';
+
+  @override
+  String get medicationsGroupEvening => 'المساء';
+
+  @override
+  String get medicationsGroupNight => 'الليل';
+
+  @override
+  String get medicationsConfirm => 'تأكيد';
+
+  @override
+  String get medicationsConfirming => 'جارٍ التأكيد...';
+
+  @override
+  String medicationsConfirmedBy(String name, String time) {
+    return 'تم التأكيد بواسطة $name، $time';
+  }
+
+  @override
+  String medicationsConfirmedByUnknown(String time) {
+    return 'تم التأكيد بواسطة أحد أفراد العائلة، $time';
+  }
+
+  @override
+  String medicationsConfirmedByNoTime(String name) {
+    return 'تم التأكيد بواسطة $name';
+  }
+
+  @override
+  String get medicationsConfirmedByUnknownNoTime =>
+      'تم التأكيد بواسطة أحد أفراد العائلة';
+
+  @override
+  String medicationsAssignedCaregivers(String names) {
+    return 'مقدمو الرعاية المسؤولون: $names';
+  }
+
+  @override
+  String medicationsTimeZoneNote(String timeZone) {
+    return 'الأوقات معروضة بتوقيت $timeZone';
+  }
+
+  @override
+  String get medicationsUnknownMember => 'أحد أفراد العائلة';
+
+  @override
+  String get medicationsViewDetails => 'عرض التفاصيل';
+
+  @override
+  String get medicationsDoseConfirmed => 'تم تأكيد الجرعة.';
+
+  @override
+  String get medicationDetailsTitle => 'تفاصيل الدواء';
+
+  @override
+  String get medicationEditTitle => 'تعديل الدواء';
+
+  @override
+  String get medicationAddTitle => 'إضافة دواء';
+
+  @override
+  String get medicationLoadError =>
+      'تعذر تحميل هذا الدواء. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get medicationNotFound => 'هذا الدواء لم يعد متاحًا.';
+
+  @override
+  String get medicationEdit => 'تعديل';
+
+  @override
+  String get medicationExactNote =>
+      'أدخل التفاصيل كما هي مكتوبة على الوصفة الطبية تمامًا.';
+
+  @override
+  String get medicationSectionPrescription => 'تفاصيل الوصفة الطبية';
+
+  @override
+  String get medicationSectionSchedules => 'الجداول';
+
+  @override
+  String get medicationSectionTimes => 'أوقات الجرعات';
+
+  @override
+  String get medicationSectionCaregivers => 'مقدمو الرعاية المسؤولون';
+
+  @override
+  String get medicationSectionRecentDoses => 'الجرعات الأخيرة';
+
+  @override
+  String get medicationNoRecentDoses => 'لم تُسجل أي جرعات بعد.';
+
+  @override
+  String get medicationRecentDosesLoadError => 'تعذر تحميل الجرعات الأخيرة.';
+
+  @override
+  String get medicationNameLabel => 'اسم الدواء';
+
+  @override
+  String get medicationDosageLabel => 'الجرعة الموصوفة';
+
+  @override
+  String get medicationInstructionsLabel => 'التعليمات (اختياري)';
+
+  @override
+  String get medicationStatusLabel => 'الحالة';
+
+  @override
+  String medicationStartsOn(String date) {
+    return 'يبدأ في $date';
+  }
+
+  @override
+  String medicationEndsOn(String date) {
+    return 'ينتهي في $date';
+  }
+
+  @override
+  String get medicationScheduleActive => 'نشط';
+
+  @override
+  String get medicationScheduleInactive => 'لم يعد نشطًا';
+
+  @override
+  String get medicationSave => 'حفظ الدواء';
+
+  @override
+  String get medicationSaving => 'جارٍ الحفظ...';
+
+  @override
+  String get medicationNameRequired => 'أدخل اسم الدواء.';
+
+  @override
+  String get medicationNameTooLong => 'يجب ألا يتجاوز اسم الدواء 120 حرفًا.';
+
+  @override
+  String get medicationDosageRequired => 'أدخل الجرعة الموصوفة.';
+
+  @override
+  String get medicationDosageTooLong =>
+      'يجب ألا تتجاوز الجرعة الموصوفة 120 حرفًا.';
+
+  @override
+  String get medicationInstructionsTooLong =>
+      'يجب ألا تتجاوز التعليمات 500 حرف.';
+
+  @override
+  String get medicationTimeLabel => 'الوقت';
+
+  @override
+  String get medicationChooseTime => 'اختر الوقت';
+
+  @override
+  String get medicationAddTime => 'إضافة وقت آخر';
+
+  @override
+  String get medicationRemoveTime => 'إزالة الوقت';
+
+  @override
+  String get medicationTimeRequired => 'اختر وقتًا.';
+
+  @override
+  String get medicationRecurrenceLabel => 'التكرار';
+
+  @override
+  String get medicationRecurrenceDaily => 'كل يوم';
+
+  @override
+  String get medicationRecurrenceWeekdays => 'أيام محددة';
+
+  @override
+  String get medicationWeekdaysRequired => 'اختر يومًا واحدًا على الأقل.';
+
+  @override
+  String get medicationScheduleRequired => 'أضف وقتًا واحدًا على الأقل.';
+
+  @override
+  String get medicationScheduleLimit =>
+      'يمكنك إضافة 4 جداول كحد أقصى، بما في ذلك الجداول القديمة.';
+
+  @override
+  String get medicationScheduleDuplicate => 'هذا الوقت مضاف بالفعل.';
+
+  @override
+  String get medicationCaregiversHelper => 'اختر من هو مسؤول عن هذا الدواء.';
+
+  @override
+  String get medicationCaregiversRequired =>
+      'اختر مقدم رعاية واحدًا على الأقل.';
+
+  @override
+  String get medicationCaregiversLimit =>
+      'يمكنك اختيار 5 مقدمي رعاية كحد أقصى.';
+
+  @override
+  String get medicationCaregiversLoadError =>
+      'تعذر تحميل أفراد العائلة. حاول مرة أخرى.';
+
+  @override
+  String get medicationDiscardTitle => 'تجاهل التغييرات؟';
+
+  @override
+  String get medicationDiscardMessage => 'لم تُحفظ تغييراتك.';
+
+  @override
+  String get medicationDiscardConfirm => 'تجاهل';
+
+  @override
+  String get medicationKeepEditing => 'متابعة التعديل';
+
+  @override
+  String get medicationErrorInvalidInput => 'تحقق من التفاصيل وحاول مرة أخرى.';
+
+  @override
+  String get medicationErrorInvalidData =>
+      'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get medicationErrorPermissionDenied => 'ليس لديك إذن للقيام بذلك.';
+
+  @override
+  String get medicationErrorUnauthenticated =>
+      'انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.';
+
+  @override
+  String get medicationErrorNotFound => 'هذا العنصر لم يعد متاحًا.';
+
+  @override
+  String get medicationErrorDoseNotPending =>
+      'لم يعد بالإمكان تأكيد هذه الجرعة. حدّث الصفحة لمعرفة حالتها الحالية.';
+
+  @override
+  String get medicationErrorUnavailable => 'تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get medicationErrorUnknown => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get weekdayMon => 'إثنين';
+
+  @override
+  String get weekdayTue => 'ثلاثاء';
+
+  @override
+  String get weekdayWed => 'أربعاء';
+
+  @override
+  String get weekdayThu => 'خميس';
+
+  @override
+  String get weekdayFri => 'جمعة';
+
+  @override
+  String get weekdaySat => 'سبت';
+
+  @override
+  String get weekdaySun => 'أحد';
 }

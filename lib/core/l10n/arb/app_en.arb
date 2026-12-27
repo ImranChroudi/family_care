@@ -200,5 +200,149 @@
   "acceptInvitationCodeInvalid": "This link or code doesn't look right. Check it and try again.",
   "acceptInvitationButton": "Accept invitation",
   "acceptInvitationVerificationRequired": "Verify your email address before accepting this invitation.",
-  "recipientSetupHaveInvitation": "Have an invitation? Join a family"
+  "recipientSetupHaveInvitation": "Have an invitation? Join a family",
+  "statusActive": "Active",
+  "offlineBannerMessage": "You are offline. Changes will not be saved.",
+  "medicationsTabToday": "Today's schedule",
+  "medicationsTabHistory": "History",
+  "medicationsAddMedication": "Add medication",
+  "medicationsTodayEmptyTitle": "No doses today",
+  "medicationsTodayEmptyMessage": "No doses are scheduled for today. You can add a medication to get started.",
+  "medicationsHistoryEmptyTitle": "No past doses",
+  "medicationsHistoryEmptyMessage": "Doses from earlier days will appear here.",
+  "medicationsDosesLoadError": "Couldn't load doses. Check your connection and try again.",
+  "medicationsCareProfileLoadError": "Couldn't load the care profile. Check your connection and try again.",
+  "medicationsLoadMore": "Load more",
+  "medicationsLoadingMore": "Loading more...",
+  "medicationsGroupMorning": "Morning",
+  "medicationsGroupAfternoon": "Afternoon",
+  "medicationsGroupEvening": "Evening",
+  "medicationsGroupNight": "Night",
+  "medicationsConfirm": "Confirm",
+  "medicationsConfirming": "Confirming...",
+  "medicationsConfirmedBy": "Confirmed by {name}, {time}",
+  "@medicationsConfirmedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "medicationsConfirmedByUnknown": "Confirmed by a family member, {time}",
+  "@medicationsConfirmedByUnknown": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "medicationsConfirmedByNoTime": "Confirmed by {name}",
+  "@medicationsConfirmedByNoTime": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "medicationsConfirmedByUnknownNoTime": "Confirmed by a family member",
+  "medicationsAssignedCaregivers": "Assigned caregivers: {names}",
+  "@medicationsAssignedCaregivers": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "medicationsTimeZoneNote": "Times shown in {timeZone}",
+  "@medicationsTimeZoneNote": {
+    "placeholders": {
+      "timeZone": {
+        "type": "String"
+      }
+    }
+  },
+  "medicationsUnknownMember": "Family member",
+  "medicationsViewDetails": "View details",
+  "medicationsDoseConfirmed": "Dose confirmed.",
+  "medicationDetailsTitle": "Medication details",
+  "medicationEditTitle": "Edit medication",
+  "medicationAddTitle": "Add medication",
+  "medicationLoadError": "Couldn't load this medication. Check your connection and try again.",
+  "medicationNotFound": "This medication is no longer available.",
+  "medicationEdit": "Edit",
+  "medicationExactNote": "Enter details exactly as written on the prescription.",
+  "medicationSectionPrescription": "Prescription details",
+  "medicationSectionSchedules": "Schedules",
+  "medicationSectionTimes": "Schedule times",
+  "medicationSectionCaregivers": "Responsible caregivers",
+  "medicationSectionRecentDoses": "Recent doses",
+  "medicationNoRecentDoses": "No doses recorded yet.",
+  "medicationRecentDosesLoadError": "Couldn't load recent doses.",
+  "medicationNameLabel": "Medication name",
+  "medicationDosageLabel": "Prescribed dosage",
+  "medicationInstructionsLabel": "Instructions (optional)",
+  "medicationStatusLabel": "Status",
+  "medicationStartsOn": "Starts {date}",
+  "@medicationStartsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "medicationEndsOn": "Ends {date}",
+  "@medicationEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "medicationScheduleActive": "Active",
+  "medicationScheduleInactive": "No longer active",
+  "medicationSave": "Save medication",
+  "medicationSaving": "Saving...",
+  "medicationNameRequired": "Enter the medication name.",
+  "medicationNameTooLong": "Medication name must be 120 characters or fewer.",
+  "medicationDosageRequired": "Enter the prescribed dosage.",
+  "medicationDosageTooLong": "Prescribed dosage must be 120 characters or fewer.",
+  "medicationInstructionsTooLong": "Instructions must be 500 characters or fewer.",
+  "medicationTimeLabel": "Time",
+  "medicationChooseTime": "Choose time",
+  "medicationAddTime": "Add another time",
+  "medicationRemoveTime": "Remove time",
+  "medicationTimeRequired": "Choose a time.",
+  "medicationRecurrenceLabel": "Repeat",
+  "medicationRecurrenceDaily": "Every day",
+  "medicationRecurrenceWeekdays": "Selected days",
+  "medicationWeekdaysRequired": "Choose at least one day.",
+  "medicationScheduleRequired": "Add at least one time.",
+  "medicationScheduleLimit": "You can have at most 4 schedules, including old ones.",
+  "medicationScheduleDuplicate": "This time is already added.",
+  "medicationCaregiversHelper": "Choose who is responsible for this medication.",
+  "medicationCaregiversRequired": "Choose at least one caregiver.",
+  "medicationCaregiversLimit": "You can choose up to 5 caregivers.",
+  "medicationCaregiversLoadError": "Couldn't load family members. Try again.",
+  "medicationDiscardTitle": "Discard changes?",
+  "medicationDiscardMessage": "Your changes haven't been saved.",
+  "medicationDiscardConfirm": "Discard",
+  "medicationKeepEditing": "Keep editing",
+  "medicationErrorInvalidInput": "Check the details and try again.",
+  "medicationErrorInvalidData": "Something went wrong. Please try again.",
+  "medicationErrorPermissionDenied": "You don't have permission to do this.",
+  "medicationErrorUnauthenticated": "Your session has expired. Please sign in again.",
+  "medicationErrorNotFound": "This item is no longer available.",
+  "medicationErrorDoseNotPending": "This dose can no longer be confirmed. Refresh to see its current status.",
+  "medicationErrorUnavailable": "Check your connection and try again.",
+  "medicationErrorUnknown": "Something went wrong. Please try again.",
+  "weekdayMon": "Mon",
+  "weekdayTue": "Tue",
+  "weekdayWed": "Wed",
+  "weekdayThu": "Thu",
+  "weekdayFri": "Fri",
+  "weekdaySat": "Sat",
+  "weekdaySun": "Sun"
 }

@@ -1,3 +1,4 @@
+import 'package:app_medicament/core/time/recipient_time.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'care_recipient.freezed.dart';
@@ -9,5 +10,6 @@ abstract class CareRecipient with _$CareRecipient {
     required String id,
     required String fullName,
     required String relationshipLabel,
+    @Default(defaultRecipientTimeZone) String timeZone,
   }) = _CareRecipient;
 }

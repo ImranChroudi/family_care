@@ -17,6 +17,8 @@ import 'package:app_medicament/features/care_space/presentation/pages/recipient_
 import 'package:app_medicament/features/dads_view/presentation/pages/dads_view_page.dart';
 import 'package:app_medicament/features/documents/presentation/pages/health_records_page.dart';
 import 'package:app_medicament/features/home/presentation/pages/home_page.dart';
+import 'package:app_medicament/features/medications/presentation/pages/medication_details_page.dart';
+import 'package:app_medicament/features/medications/presentation/pages/medication_form_page.dart';
 import 'package:app_medicament/features/medications/presentation/pages/medications_page.dart';
 import 'package:app_medicament/features/profile/presentation/pages/profile_page.dart';
 import 'package:flutter/foundation.dart';
@@ -78,6 +80,21 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           _branch(AppDestination.profile, const ProfilePage()),
           _branch(AppDestination.healthRecords, const HealthRecordsPage()),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.medicationNew,
+        builder: (context, state) => const MedicationFormPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.medicationEditPattern,
+        builder: (context, state) =>
+            MedicationFormPage(medicationId: state.pathParameters['id']),
+      ),
+      GoRoute(
+        path: AppRoutes.medicationDetailsPattern,
+        builder: (context, state) => MedicationDetailsPage(
+          medicationId: state.pathParameters['id'] ?? '',
+        ),
       ),
       if (kDebugMode)
         GoRoute(

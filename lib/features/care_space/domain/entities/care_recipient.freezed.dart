@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CareRecipient {
 
- String get id; String get fullName; String get relationshipLabel;
+ String get id; String get fullName; String get relationshipLabel; String get timeZone;
 /// Create a copy of CareRecipient
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $CareRecipientCopyWith<CareRecipient> get copyWith => _$CareRecipientCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as CareRecipient;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CareRecipient&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.fullName, _this.fullName) || other.fullName == _this.fullName)&&(identical(other.relationshipLabel, _this.relationshipLabel) || other.relationshipLabel == _this.relationshipLabel));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CareRecipient&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.fullName, _this.fullName) || other.fullName == _this.fullName)&&(identical(other.relationshipLabel, _this.relationshipLabel) || other.relationshipLabel == _this.relationshipLabel)&&(identical(other.timeZone, _this.timeZone) || other.timeZone == _this.timeZone));
 }
 
 
 @override
 int get hashCode {
   final _this = this as CareRecipient;
-  return Object.hash(runtimeType,_this.id,_this.fullName,_this.relationshipLabel);
+  return Object.hash(runtimeType,_this.id,_this.fullName,_this.relationshipLabel,_this.timeZone);
 }
 
 @override
 String toString() {
   final _this = this as CareRecipient;
-  return 'CareRecipient(id: ${_this.id}, fullName: ${_this.fullName}, relationshipLabel: ${_this.relationshipLabel})';
+  return 'CareRecipient(id: ${_this.id}, fullName: ${_this.fullName}, relationshipLabel: ${_this.relationshipLabel}, timeZone: ${_this.timeZone})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $CareRecipientCopyWith<$Res>  {
   factory $CareRecipientCopyWith(CareRecipient value, $Res Function(CareRecipient) _then) = _$CareRecipientCopyWithImpl;
 @useResult
 $Res call({
- String id, String fullName, String relationshipLabel
+ String id, String fullName, String relationshipLabel, String timeZone
 });
 
 
@@ -68,11 +68,12 @@ class _$CareRecipientCopyWithImpl<$Res>
 
 /// Create a copy of CareRecipient
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? fullName = null,Object? relationshipLabel = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? fullName = null,Object? relationshipLabel = null,Object? timeZone = null,}) {
   return _then(CareRecipient(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,fullName: null == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
 as String,relationshipLabel: null == relationshipLabel ? _self.relationshipLabel : relationshipLabel // ignore: cast_nullable_to_non_nullable
+as String,timeZone: null == timeZone ? _self.timeZone : timeZone // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -158,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String fullName,  String relationshipLabel)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String fullName,  String relationshipLabel,  String timeZone)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CareRecipient() when $default != null:
-return $default(_that.id,_that.fullName,_that.relationshipLabel);case _:
+return $default(_that.id,_that.fullName,_that.relationshipLabel,_that.timeZone);case _:
   return orElse();
 
 }
@@ -179,10 +180,10 @@ return $default(_that.id,_that.fullName,_that.relationshipLabel);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String fullName,  String relationshipLabel)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String fullName,  String relationshipLabel,  String timeZone)  $default,) {final _that = this;
 switch (_that) {
 case _CareRecipient():
-return $default(_that.id,_that.fullName,_that.relationshipLabel);case _:
+return $default(_that.id,_that.fullName,_that.relationshipLabel,_that.timeZone);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -199,10 +200,10 @@ return $default(_that.id,_that.fullName,_that.relationshipLabel);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String fullName,  String relationshipLabel)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String fullName,  String relationshipLabel,  String timeZone)?  $default,) {final _that = this;
 switch (_that) {
 case _CareRecipient() when $default != null:
-return $default(_that.id,_that.fullName,_that.relationshipLabel);case _:
+return $default(_that.id,_that.fullName,_that.relationshipLabel,_that.timeZone);case _:
   return null;
 
 }
@@ -214,12 +215,13 @@ return $default(_that.id,_that.fullName,_that.relationshipLabel);case _:
 
 
 class _CareRecipient implements CareRecipient {
-  const _CareRecipient({required this.id, required this.fullName, required this.relationshipLabel});
+  const _CareRecipient({required this.id, required this.fullName, required this.relationshipLabel, this.timeZone = defaultRecipientTimeZone});
   
 
 @override final  String id;
 @override final  String fullName;
 @override final  String relationshipLabel;
+@override@JsonKey() final  String timeZone;
 
 /// Create a copy of CareRecipient
 /// with the given fields replaced by the non-null parameter values.
@@ -231,18 +233,18 @@ _$CareRecipientCopyWith<_CareRecipient> get copyWith => __$CareRecipientCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CareRecipient&&(identical(other.id, id) || other.id == id)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.relationshipLabel, relationshipLabel) || other.relationshipLabel == relationshipLabel));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CareRecipient&&(identical(other.id, id) || other.id == id)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.relationshipLabel, relationshipLabel) || other.relationshipLabel == relationshipLabel)&&(identical(other.timeZone, timeZone) || other.timeZone == timeZone));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,fullName,relationshipLabel);
+    return Object.hash(runtimeType,id,fullName,relationshipLabel,timeZone);
 }
 
 @override
 String toString() {
-    return 'CareRecipient(id: $id, fullName: $fullName, relationshipLabel: $relationshipLabel)';
+    return 'CareRecipient(id: $id, fullName: $fullName, relationshipLabel: $relationshipLabel, timeZone: $timeZone)';
 }
 
 
@@ -253,7 +255,7 @@ abstract mixin class _$CareRecipientCopyWith<$Res> implements $CareRecipientCopy
   factory _$CareRecipientCopyWith(_CareRecipient value, $Res Function(_CareRecipient) _then) = __$CareRecipientCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String fullName, String relationshipLabel
+ String id, String fullName, String relationshipLabel, String timeZone
 });
 
 
@@ -270,11 +272,12 @@ class __$CareRecipientCopyWithImpl<$Res>
 
 /// Create a copy of CareRecipient
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? fullName = null,Object? relationshipLabel = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? fullName = null,Object? relationshipLabel = null,Object? timeZone = null,}) {
   return _then(_CareRecipient(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,fullName: null == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
 as String,relationshipLabel: null == relationshipLabel ? _self.relationshipLabel : relationshipLabel // ignore: cast_nullable_to_non_nullable
+as String,timeZone: null == timeZone ? _self.timeZone : timeZone // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }

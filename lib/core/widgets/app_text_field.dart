@@ -18,6 +18,7 @@ class AppTextField extends StatefulWidget {
     this.prefixIcon,
     this.enabled = true,
     this.autofocus = false,
+    this.maxLines = 1,
   });
 
   final TextEditingController controller;
@@ -32,6 +33,7 @@ class AppTextField extends StatefulWidget {
   final IconData? prefixIcon;
   final bool enabled;
   final bool autofocus;
+  final int maxLines;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -63,6 +65,7 @@ class _AppTextFieldState extends State<AppTextField> {
     return TextFormField(
       controller: widget.controller,
       enabled: widget.enabled,
+      maxLines: widget.maxLines,
       validator: widget.validator,
       keyboardType: widget.keyboardType,
       textInputAction: widget.textInputAction,

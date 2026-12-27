@@ -16,6 +16,7 @@ enum AppStatus {
   cancelled,
   paused,
   ended,
+  active,
 }
 
 extension AppStatusX on AppStatus {
@@ -31,12 +32,14 @@ extension AppStatusX on AppStatus {
     AppStatus.cancelled => l10n.statusCancelled,
     AppStatus.paused => l10n.statusPaused,
     AppStatus.ended => l10n.statusEnded,
+    AppStatus.active => l10n.statusActive,
   };
 
   IconData get icon => switch (this) {
     AppStatus.taken ||
     AppStatus.done ||
-    AppStatus.completed => Icons.check_circle,
+    AppStatus.completed ||
+    AppStatus.active => Icons.check_circle,
     AppStatus.pending || AppStatus.scheduled => Icons.schedule,
     AppStatus.open => Icons.radio_button_unchecked,
     AppStatus.needsAttention => Icons.warning_amber_rounded,
@@ -46,7 +49,10 @@ extension AppStatusX on AppStatus {
   };
 
   Color color(AppStatusColors colors) => switch (this) {
-    AppStatus.taken || AppStatus.done || AppStatus.completed => colors.taken,
+    AppStatus.taken ||
+    AppStatus.done ||
+    AppStatus.completed ||
+    AppStatus.active => colors.taken,
     AppStatus.pending ||
     AppStatus.scheduled ||
     AppStatus.open => colors.pending,

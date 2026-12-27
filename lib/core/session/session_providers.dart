@@ -5,11 +5,15 @@ import 'package:app_medicament/features/auth/domain/repositories/auth_repository
 import 'package:app_medicament/features/auth/domain/value_objects/auth_result.dart';
 import 'package:app_medicament/features/care_space/data/firebase_care_space_repository.dart';
 import 'package:app_medicament/features/care_space/data/firebase_invitation_repository.dart';
+import 'package:app_medicament/features/care_space/data/firestore_member_repository.dart';
 import 'package:app_medicament/features/care_space/data/firestore_space_membership_repository.dart';
 import 'package:app_medicament/features/care_space/domain/entities/space_membership.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/care_space_repository.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/invitation_repository.dart';
+import 'package:app_medicament/features/care_space/domain/repositories/member_repository.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/space_membership_repository.dart';
+import 'package:app_medicament/features/medications/data/firebase_medication_repository.dart';
+import 'package:app_medicament/features/medications/domain/repositories/medication_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Repository dependencies are wired here so features never build Firebase
@@ -47,6 +51,27 @@ final invitationRepositoryProvider = Provider<InvitationRepository>((ref) {
   }
   return FirebaseInvitationRepository(services.functions, services.firestore);
 });
+
+final memberRepositoryProvider = Provider<MemberRepository>((ref) {
+  final services = FirebaseServices.current;
+  if (services == null) {
+    throw StateError('Firebase services are not initialized.');
+  }
+  return FirestoreMemberRepository(services.firestore);
+});
+
+final medicationRepositoryProvider = Provider<MedicationRepository>((ref) {
+  final services = FirebaseServices.current;
+  if (services == null) {
+    throw StateError('Firebase services are not initialized.');
+  }
+  return FirebaseMedicationRepository(services.firestore, services.functions);
+});
+
+final spaceMembersProvider = FutureProvider.autoDispose
+    .family<MembersResult, String>((ref, spaceId) {
+      return ref.watch(memberRepositoryProvider).fetchMembers(spaceId: spaceId);
+    });
 
 final authUserProvider = StreamProvider<AuthUser?>((ref) {
   return ref.watch(authRepositoryProvider).authStateChanges();
