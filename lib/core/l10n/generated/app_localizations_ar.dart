@@ -1184,4 +1184,155 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get appointmentAccompanyingLabel => 'مرافقو الرعاية';
+
+  @override
+  String get healthRecordsPrivacyTitle => 'سجلات خاصة';
+
+  @override
+  String get healthRecordsPrivacyNote =>
+      'لا يمكن رؤية هذه السجلات إلا لمسؤولي العائلة ومقدمي الرعاية فيها.';
+
+  @override
+  String get healthRecordsCategoriesTitle => 'الفئات';
+
+  @override
+  String get healthRecordsCategoryPrescription => 'الوصفات الطبية';
+
+  @override
+  String get healthRecordsCategoryDoctorNote => 'ملاحظات الطبيب';
+
+  @override
+  String get healthRecordsCategoryMedicalHistory => 'التاريخ الطبي';
+
+  @override
+  String get healthRecordsCategoryOther => 'أخرى';
+
+  @override
+  String get healthRecordsEmptyTitle => 'لا توجد سجلات صحية بعد';
+
+  @override
+  String get healthRecordsEmptyMessage =>
+      'ستظهر هنا المستندات المضافة إلى المواعيد المكتملة.';
+
+  @override
+  String get healthRecordsLoadError =>
+      'تعذر تحميل السجلات الصحية. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String healthRecordsOpenAppointment(String title) {
+    return 'فتح تفاصيل موعد $title';
+  }
+
+  @override
+  String get healthDocumentsTitle => 'المستندات المرتبطة';
+
+  @override
+  String get healthDocumentsAdd => 'إضافة مستند';
+
+  @override
+  String get healthDocumentsEmpty =>
+      'لا توجد مستندات بعد. أضف وصفة طبية أو ملاحظة طبيب أو مستندًا آخر.';
+
+  @override
+  String get healthDocumentsLoadError =>
+      'تعذر تحميل المستندات. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get healthDocumentUploadTitle => 'رفع مستند';
+
+  @override
+  String get healthDocumentTitleLabel => 'العنوان';
+
+  @override
+  String get healthDocumentTitleRequired => 'أدخل عنوانًا.';
+
+  @override
+  String get healthDocumentTitleTooLong => 'يجب ألا يتجاوز العنوان 255 حرفًا.';
+
+  @override
+  String get healthDocumentCategoryLabel => 'الفئة';
+
+  @override
+  String get healthDocumentSelectedFile => 'الملف المحدد';
+
+  @override
+  String get healthDocumentUploadHelper =>
+      'PDF أو JPEG أو PNG، بحد أقصى 10 ميغابايت.';
+
+  @override
+  String get healthDocumentUploadButton => 'رفع';
+
+  @override
+  String get healthDocumentUploading => 'جارٍ الرفع...';
+
+  @override
+  String get healthDocumentUploaded => 'تم رفع المستند.';
+
+  @override
+  String healthDocumentViewTooltip(String name) {
+    return 'عرض $name';
+  }
+
+  @override
+  String healthDocumentDownloadTooltip(String name) {
+    return 'تنزيل $name';
+  }
+
+  @override
+  String healthDocumentRemoveTooltip(String name) {
+    return 'إزالة $name';
+  }
+
+  @override
+  String get healthDocumentDownloaded => 'تم حفظ المستند.';
+
+  @override
+  String get healthDocumentRemoveTitle => 'إزالة المستند؟';
+
+  @override
+  String healthDocumentRemoveMessage(String title) {
+    return 'إزالة \"$title\"؟ سيؤدي هذا إلى حذف المستند لدى جميع أفراد عائلتك.';
+  }
+
+  @override
+  String get healthDocumentRemoveConfirm => 'إزالة';
+
+  @override
+  String get healthDocumentRemoved => 'تمت إزالة المستند.';
+
+  @override
+  String healthDocumentPreviewSemantics(String name) {
+    return 'معاينة $name';
+  }
+
+  @override
+  String get healthDocumentNoPreview => 'المعاينة غير متاحة لهذا المستند.';
+
+  @override
+  String get healthRecordErrorInvalidInput =>
+      'تحقق من التفاصيل وحاول مرة أخرى.';
+
+  @override
+  String get healthRecordErrorInvalidFile =>
+      'لا يمكن استخدام هذا الملف. اختر ملف PDF أو JPEG أو PNG بحد أقصى 10 ميغابايت.';
+
+  @override
+  String get healthRecordErrorInvalidData =>
+      'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get healthRecordErrorPermissionDenied => 'ليس لديك إذن للقيام بذلك.';
+
+  @override
+  String get healthRecordErrorUnauthenticated =>
+      'انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.';
+
+  @override
+  String get healthRecordErrorNotFound => 'هذا المستند لم يعد متاحًا.';
+
+  @override
+  String get healthRecordErrorUnavailable => 'تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get healthRecordErrorUnknown => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
 }

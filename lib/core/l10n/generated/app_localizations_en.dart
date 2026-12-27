@@ -1203,4 +1203,160 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appointmentAccompanyingLabel => 'Accompanying caregivers';
+
+  @override
+  String get healthRecordsPrivacyTitle => 'Private records';
+
+  @override
+  String get healthRecordsPrivacyNote =>
+      'Only administrators and caregivers in your family can see these records.';
+
+  @override
+  String get healthRecordsCategoriesTitle => 'Categories';
+
+  @override
+  String get healthRecordsCategoryPrescription => 'Prescriptions';
+
+  @override
+  String get healthRecordsCategoryDoctorNote => 'Doctor\'s notes';
+
+  @override
+  String get healthRecordsCategoryMedicalHistory => 'Medical history';
+
+  @override
+  String get healthRecordsCategoryOther => 'Other';
+
+  @override
+  String get healthRecordsEmptyTitle => 'No health records yet';
+
+  @override
+  String get healthRecordsEmptyMessage =>
+      'Documents added to completed appointments will appear here.';
+
+  @override
+  String get healthRecordsLoadError =>
+      'Couldn\'t load health records. Check your connection and try again.';
+
+  @override
+  String healthRecordsOpenAppointment(String title) {
+    return 'Open appointment details for $title';
+  }
+
+  @override
+  String get healthDocumentsTitle => 'Related documents';
+
+  @override
+  String get healthDocumentsAdd => 'Add document';
+
+  @override
+  String get healthDocumentsEmpty =>
+      'No documents yet. Add a prescription, doctor\'s note, or other document.';
+
+  @override
+  String get healthDocumentsLoadError =>
+      'Couldn\'t load documents. Check your connection and try again.';
+
+  @override
+  String get healthDocumentUploadTitle => 'Upload document';
+
+  @override
+  String get healthDocumentTitleLabel => 'Title';
+
+  @override
+  String get healthDocumentTitleRequired => 'Enter a title.';
+
+  @override
+  String get healthDocumentTitleTooLong =>
+      'Title must be 255 characters or fewer.';
+
+  @override
+  String get healthDocumentCategoryLabel => 'Category';
+
+  @override
+  String get healthDocumentSelectedFile => 'Selected file';
+
+  @override
+  String get healthDocumentUploadHelper => 'PDF, JPEG, or PNG, up to 10 MB.';
+
+  @override
+  String get healthDocumentUploadButton => 'Upload';
+
+  @override
+  String get healthDocumentUploading => 'Uploading...';
+
+  @override
+  String get healthDocumentUploaded => 'Document uploaded.';
+
+  @override
+  String healthDocumentViewTooltip(String name) {
+    return 'View $name';
+  }
+
+  @override
+  String healthDocumentDownloadTooltip(String name) {
+    return 'Download $name';
+  }
+
+  @override
+  String healthDocumentRemoveTooltip(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get healthDocumentDownloaded => 'Document saved.';
+
+  @override
+  String get healthDocumentRemoveTitle => 'Remove document?';
+
+  @override
+  String healthDocumentRemoveMessage(String title) {
+    return 'Remove \"$title\"? This deletes the document for everyone in your family.';
+  }
+
+  @override
+  String get healthDocumentRemoveConfirm => 'Remove';
+
+  @override
+  String get healthDocumentRemoved => 'Document removed.';
+
+  @override
+  String healthDocumentPreviewSemantics(String name) {
+    return 'Preview of $name';
+  }
+
+  @override
+  String get healthDocumentNoPreview =>
+      'Preview is not available for this document.';
+
+  @override
+  String get healthRecordErrorInvalidInput =>
+      'Check the details and try again.';
+
+  @override
+  String get healthRecordErrorInvalidFile =>
+      'This file can\'t be used. Choose a PDF, JPEG, or PNG file up to 10 MB.';
+
+  @override
+  String get healthRecordErrorInvalidData =>
+      'Something went wrong. Please try again.';
+
+  @override
+  String get healthRecordErrorPermissionDenied =>
+      'You don\'t have permission to do this.';
+
+  @override
+  String get healthRecordErrorUnauthenticated =>
+      'Your session has expired. Please sign in again.';
+
+  @override
+  String get healthRecordErrorNotFound =>
+      'This document is no longer available.';
+
+  @override
+  String get healthRecordErrorUnavailable =>
+      'Check your connection and try again.';
+
+  @override
+  String get healthRecordErrorUnknown =>
+      'Something went wrong. Please try again.';
 }

@@ -187,19 +187,25 @@ Rules: **a missing confirmation is never treated as taken.** A scheduled job mov
 
 ### `spaces/{spaceId}/healthRecords/{recordId}` - written by: rules (admin, caregiver)
 One record can hold notes, files, or both. It is linked to its appointment, never copied.
+In v1 the app creates one record per uploaded document (one file entry) for a completed appointment.
 
 | Field | Type | Notes |
 |---|---|---|
-| `recipientId` | string | |
-| `appointmentId` | string, optional | |
-| `title` | string | |
+| `recipientId` | string | Must exist in the same space |
+| `appointmentId` | string, optional | Must exist in the same space if present |
+| `title` | string | Defaults to the original file name, editable in the upload dialog; max 255 |
 | `category` | string | `prescription`, `doctor_note`, `medical_history`, `other` |
 | `recordDate` | timestamp, optional | |
-| `notes` | string, optional | |
-| `files` | list of map | `fileId`, `storagePath`, `originalName`, `contentType`, `sizeBytes`, `uploadedByUid`, `uploadedAt` |
-| `createdByUid`, `createdAt`, `updatedAt` | | |
+| `notes` | string, optional | Max 1000 |
+| `files` | list of map (1-5 entries in rules; v1 uses 1) | `fileId`, `storagePath`, `originalName`, `contentType`, `sizeBytes`, `uploadedByUid`, `uploadedAt` |
+| `createdByUid`, `createdAt`, `updatedAt` | | `createdAt`/`updatedAt` are server timestamps |
 
-Every `storagePath` must start with `spaces/{spaceId}/files/` (checked in the rule). Direct uploads into a category without an appointment are not in v1.
+Rules:
+- Read, create, update, delete: active `admin` and `caregiver` only. `care_recipient` cannot read or write health records or their files.
+- Every `storagePath` must be exactly `spaces/{spaceId}/files/{fileId}` (checked in the rule). Direct uploads into a category without an appointment are not in v1.
+- `files` is immutable after creation. Updates may affect only `title`, `category`, `notes`, `recordDate` and `updatedAt`.
+- Each file entry is validated: `contentType` is `application/pdf`, `image/jpeg` or `image/png`; `sizeBytes` is 1 to 10 MB; `uploadedByUid == request.auth.uid`; `uploadedAt` is a client timestamp within 10 minutes of `request.time` (server timestamps are not supported inside arrays). Top-level `createdAt` is the authoritative server time.
+- Removing a document deletes its health record and then its Storage file.
 
 ### `spaces/{spaceId}/audit/{eventId}` - written by: function only, append-only
 `action` (for example `dose.confirmed`, `member.invited`, `invitation.accepted`, `task.completed`, `appointment.completed`, `healthRecord.created`), `actorUid`, `entityType`, `entityId`, `createdAt`. No medical details. Admins can read. Nobody can update or delete.
@@ -216,8 +222,11 @@ A map of `type -> { inApp: bool, push: bool, email: bool }` for the four types. 
 ## 4. Cloud Storage
 
 - Paths: `spaces/{spaceId}/files/{fileId}` (documents) and `spaces/{spaceId}/photos/{fileId}` (medication photos).
-- Storage rules check the Firestore membership (`firestore.get`) and the role (admin or caregiver), the content type (`application/pdf`, `image/jpeg`, `image/png` for documents; JPEG/PNG for photos) and the size (proposed: 10 MB documents, 5 MB photos, to confirm).
-- **Do not use `getDownloadURL()` for health documents.** Those links carry a long-lived token and anyone who gets the link can open the file. Read file bytes through the authenticated SDK instead, or issue short-lived links from a function. The AI must report what the current Firebase docs say before choosing.
+- Approved size limits: **10 MB for documents** (`10 * 1024 * 1024` bytes) and **5 MB for medication photos** (`5 * 1024 * 1024` bytes).
+- Storage rules check the Firestore membership (`firestore.get`) and the role (admin or caregiver), the content type (`application/pdf`, `image/jpeg`, `image/png` for documents; JPEG/PNG for photos) and the size. Each evaluation uses at most 1 Firestore membership lookup (one `firestore.get` on the caller's own membership document; platform limit is 2).
+- Task 12a enables `spaces/{spaceId}/files`: read, create and delete only (no update/overwrite) for active admins and caregivers. `spaces/{spaceId}/photos` stays default-deny until Task 12b.
+- **Do not use `getDownloadURL()` for health documents.** Those links carry a long-lived token and anyone who gets the link can open the file. Read file bytes through the authenticated SDK instead (`Reference.getData()` with a max size, or `Reference.writeToFile()` for a local copy), never via a download URL. Images are shown from bytes in memory. Any temporary file for the system viewer lives in the app-private temporary directory, is deleted after use, and all temporary files are cleared at sign out.
+- Upload order: upload the Storage file first, then create the Firestore health record; if the record write fails, delete the uploaded file. Remove order: delete the health record first, then the Storage file; if the file delete fails, log it without file names or personal data.
 
 ## 5. Who can do what (security rules in plain words)
 

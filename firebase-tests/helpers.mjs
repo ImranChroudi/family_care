@@ -29,6 +29,7 @@ export const MEDICATION_ID = "med-a";
 export const DOSE_ID = "med-a_sched-morning_202601010700";
 export const TASK_ID = "task-a";
 export const APPOINTMENT_ID = "appt-a";
+export const HEALTH_RECORD_ID = "record-a";
 
 export function makeMedication(overrides = {}) {
   return {
@@ -106,6 +107,35 @@ export function makeAppointment(overrides = {}) {
     timeZone: "Africa/Casablanca",
     caregiverUids: ["u-admin", "u-caregiver"],
     status: "scheduled",
+    createdByUid: "u-admin",
+    createdAt: FIXED_TIME,
+    updatedAt: FIXED_TIME,
+    ...overrides,
+  };
+}
+
+export function makeHealthFile(overrides = {}) {
+  return {
+    fileId: "file-a",
+    storagePath: `spaces/${SPACE_A}/files/file-a`,
+    originalName: "fictional-scan.pdf",
+    contentType: "application/pdf",
+    sizeBytes: 1024,
+    uploadedByUid: "u-admin",
+    uploadedAt: FIXED_TIME,
+    ...overrides,
+  };
+}
+
+export function makeHealthRecord(overrides = {}) {
+  return {
+    recipientId: "rec-a",
+    appointmentId: APPOINTMENT_ID,
+    title: "Fictional document scan",
+    category: "other",
+    notes: "Fictional note for the record.",
+    recordDate: FIXED_TIME,
+    files: [makeHealthFile()],
     createdByUid: "u-admin",
     createdAt: FIXED_TIME,
     updatedAt: FIXED_TIME,
@@ -257,6 +287,10 @@ function buildFixture() {
   add(
     `spaces/${SPACE_A}/appointments/${APPOINTMENT_ID}`,
     makeAppointment(),
+  );
+  add(
+    `spaces/${SPACE_A}/healthRecords/${HEALTH_RECORD_ID}`,
+    makeHealthRecord(),
   );
 
   add(`spaces/${SPACE_A}/audit/audit-1`, {

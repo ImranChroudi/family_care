@@ -1,6 +1,6 @@
 import test, { after } from "node:test";
 import assert from "node:assert/strict";
-import { serverTimestamp } from "firebase/firestore";
+import { serverTimestamp, Timestamp } from "firebase/firestore";
 import {
   testEnv,
   resetFirestore,
@@ -17,10 +17,13 @@ import {
   DOSE_ID,
   TASK_ID,
   APPOINTMENT_ID,
+  HEALTH_RECORD_ID,
   makeMedication,
   makeDose,
   makeTask,
   makeAppointment,
+  makeHealthRecord,
+  makeHealthFile,
 } from "./helpers.mjs";
 
 after(async () => {
@@ -28,7 +31,7 @@ after(async () => {
 });
 
 // Access matrix from docs/DATABASE.md sections 5 and 6, for every path in
-// Tasks 3b and 7: path x role x operation. Written literally so any rule
+// Tasks 3b, 7, 11 and 12: path x role x operation. Written literally so any rule
 // change that is not reflected here makes this test fail.
 // Roles: admin, caregiver, care_recipient are active members of space-a;
 // suspended and removed are non-active members of space-a; outsider is an
@@ -127,6 +130,15 @@ const EXPECTED = {
     outsider: { read: NO, create: NO, update: NO, delete: NO },
     signed_out: { read: NO, create: NO, update: NO, delete: NO },
   },
+  healthRecord: {
+    admin: { read: YES, create: YES, update: YES, delete: YES },
+    caregiver: { read: YES, create: YES, update: YES, delete: YES },
+    care_recipient: { read: NO, create: NO, update: NO, delete: NO },
+    suspended: { read: NO, create: NO, update: NO, delete: NO },
+    removed: { read: NO, create: NO, update: NO, delete: NO },
+    outsider: { read: NO, create: NO, update: NO, delete: NO },
+    signed_out: { read: NO, create: NO, update: NO, delete: NO },
+  },
   audit: {
     admin: { read: YES, create: NO, update: NO, delete: NO },
     caregiver: { read: NO, create: NO, update: NO, delete: NO },
@@ -215,6 +227,12 @@ function targetsFor(role) {
       update: `spaces/space-a/appointments/${APPOINTMENT_ID}`,
       delete: `spaces/space-a/appointments/${APPOINTMENT_ID}`,
     },
+    healthRecord: {
+      read: `spaces/space-a/healthRecords/${HEALTH_RECORD_ID}`,
+      create: `spaces/space-a/healthRecords/new-${role}`,
+      update: `spaces/space-a/healthRecords/${HEALTH_RECORD_ID}`,
+      delete: `spaces/space-a/healthRecords/${HEALTH_RECORD_ID}`,
+    },
     audit: {
       read: "spaces/space-a/audit/audit-1",
       create: `spaces/space-a/audit/new-${role}`,
@@ -295,6 +313,24 @@ const CREATE_PAYLOADS = {
       updatedAt: serverTimestamp(),
     });
   },
+  healthRecord: (role) => {
+    const member = MEMBERS[role];
+    const uid = member ? member.uid : "u-anon";
+    const fileId = `new-${role.replaceAll("_", "-")}`;
+    return makeHealthRecord({
+      files: [
+        makeHealthFile({
+          fileId,
+          storagePath: `spaces/space-a/files/${fileId}`,
+          uploadedByUid: uid,
+          uploadedAt: Timestamp.fromDate(new Date()),
+        }),
+      ],
+      createdByUid: uid,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+  },
   audit: () => ({
     action: "fake.event",
     actorUid: "u-admin",
@@ -323,6 +359,7 @@ const UPDATE_PAYLOADS = {
   dose: { status: "taken" },
   task: { title: "Matrix updated task", updatedAt: serverTimestamp() },
   appointment: { title: "Matrix updated appointment", updatedAt: serverTimestamp() },
+  healthRecord: { title: "Matrix updated record", updatedAt: serverTimestamp() },
   audit: { action: "matrix.updated" },
   invitationSecret: { tokenHash: "matrix-updated" },
 };

@@ -2242,6 +2242,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Accompanying caregivers'**
   String get appointmentAccompanyingLabel;
+
+  /// No description provided for @healthRecordsPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Private records'**
+  String get healthRecordsPrivacyTitle;
+
+  /// No description provided for @healthRecordsPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only administrators and caregivers in your family can see these records.'**
+  String get healthRecordsPrivacyNote;
+
+  /// No description provided for @healthRecordsCategoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get healthRecordsCategoriesTitle;
+
+  /// No description provided for @healthRecordsCategoryPrescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescriptions'**
+  String get healthRecordsCategoryPrescription;
+
+  /// No description provided for @healthRecordsCategoryDoctorNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor\'s notes'**
+  String get healthRecordsCategoryDoctorNote;
+
+  /// No description provided for @healthRecordsCategoryMedicalHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical history'**
+  String get healthRecordsCategoryMedicalHistory;
+
+  /// No description provided for @healthRecordsCategoryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get healthRecordsCategoryOther;
+
+  /// No description provided for @healthRecordsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No health records yet'**
+  String get healthRecordsEmptyTitle;
+
+  /// No description provided for @healthRecordsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents added to completed appointments will appear here.'**
+  String get healthRecordsEmptyMessage;
+
+  /// No description provided for @healthRecordsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load health records. Check your connection and try again.'**
+  String get healthRecordsLoadError;
+
+  /// No description provided for @healthRecordsOpenAppointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Open appointment details for {title}'**
+  String healthRecordsOpenAppointment(String title);
+
+  /// No description provided for @healthDocumentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Related documents'**
+  String get healthDocumentsTitle;
+
+  /// No description provided for @healthDocumentsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add document'**
+  String get healthDocumentsAdd;
+
+  /// No description provided for @healthDocumentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No documents yet. Add a prescription, doctor\'s note, or other document.'**
+  String get healthDocumentsEmpty;
+
+  /// No description provided for @healthDocumentsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load documents. Check your connection and try again.'**
+  String get healthDocumentsLoadError;
+
+  /// No description provided for @healthDocumentUploadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload document'**
+  String get healthDocumentUploadTitle;
+
+  /// No description provided for @healthDocumentTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get healthDocumentTitleLabel;
+
+  /// No description provided for @healthDocumentTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a title.'**
+  String get healthDocumentTitleRequired;
+
+  /// No description provided for @healthDocumentTitleTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Title must be 255 characters or fewer.'**
+  String get healthDocumentTitleTooLong;
+
+  /// No description provided for @healthDocumentCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get healthDocumentCategoryLabel;
+
+  /// No description provided for @healthDocumentSelectedFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected file'**
+  String get healthDocumentSelectedFile;
+
+  /// No description provided for @healthDocumentUploadHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF, JPEG, or PNG, up to 10 MB.'**
+  String get healthDocumentUploadHelper;
+
+  /// No description provided for @healthDocumentUploadButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get healthDocumentUploadButton;
+
+  /// No description provided for @healthDocumentUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading...'**
+  String get healthDocumentUploading;
+
+  /// No description provided for @healthDocumentUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Document uploaded.'**
+  String get healthDocumentUploaded;
+
+  /// No description provided for @healthDocumentViewTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'View {name}'**
+  String healthDocumentViewTooltip(String name);
+
+  /// No description provided for @healthDocumentDownloadTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Download {name}'**
+  String healthDocumentDownloadTooltip(String name);
+
+  /// No description provided for @healthDocumentRemoveTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String healthDocumentRemoveTooltip(String name);
+
+  /// No description provided for @healthDocumentDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Document saved.'**
+  String get healthDocumentDownloaded;
+
+  /// No description provided for @healthDocumentRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove document?'**
+  String get healthDocumentRemoveTitle;
+
+  /// No description provided for @healthDocumentRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove \"{title}\"? This deletes the document for everyone in your family.'**
+  String healthDocumentRemoveMessage(String title);
+
+  /// No description provided for @healthDocumentRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get healthDocumentRemoveConfirm;
+
+  /// No description provided for @healthDocumentRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Document removed.'**
+  String get healthDocumentRemoved;
+
+  /// No description provided for @healthDocumentPreviewSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview of {name}'**
+  String healthDocumentPreviewSemantics(String name);
+
+  /// No description provided for @healthDocumentNoPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview is not available for this document.'**
+  String get healthDocumentNoPreview;
+
+  /// No description provided for @healthRecordErrorInvalidInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the details and try again.'**
+  String get healthRecordErrorInvalidInput;
+
+  /// No description provided for @healthRecordErrorInvalidFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This file can\'t be used. Choose a PDF, JPEG, or PNG file up to 10 MB.'**
+  String get healthRecordErrorInvalidFile;
+
+  /// No description provided for @healthRecordErrorInvalidData.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get healthRecordErrorInvalidData;
+
+  /// No description provided for @healthRecordErrorPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have permission to do this.'**
+  String get healthRecordErrorPermissionDenied;
+
+  /// No description provided for @healthRecordErrorUnauthenticated.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again.'**
+  String get healthRecordErrorUnauthenticated;
+
+  /// No description provided for @healthRecordErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This document is no longer available.'**
+  String get healthRecordErrorNotFound;
+
+  /// No description provided for @healthRecordErrorUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get healthRecordErrorUnavailable;
+
+  /// No description provided for @healthRecordErrorUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get healthRecordErrorUnknown;
 }
 
 class _AppLocalizationsDelegate

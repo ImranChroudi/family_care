@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// FamilyCare Firestore security rules - Tasks 3b, 7, 10 and 11.
+// FamilyCare Firestore security rules - Tasks 3b, 7, 10, 11 and 12.
 //
 // Access-call budget: the Task 3b paths perform at most 3 get()/exists() calls
 // on Firestore documents, on the caller's own membership document:
@@ -16,9 +16,14 @@ rules_version = '2';
 // paths.
 //
 // Medication caps: 1-5 caregiverUids and 1-4 schedules per medication.
-// Appointment caps: 1-5 caregiverUids. The Firestore Rules expression limit
-// (1000 expressions per evaluation) cannot strictly validate more embedded
-// schedules/caregiver checks.
+// Appointment caps: 1-5 caregiverUids. Health record create adds 1 exists()
+// for the recipient and at most 1 exists() for the optional appointment, plus
+// 1 get() for canManage(), so the worst case is 3 access calls on the caller's
+// own membership and the record's related documents. Health record read,
+// update and delete use 1 access call (canManage); updates validate only the
+// editable fields and never re-check the linked documents. The Firestore Rules
+// expression limit (1000 expressions per evaluation) cannot strictly validate
+// more embedded schedules/caregiver checks.
 //
 // Default deny: every path not explicitly matched here is denied at the end.
 // Only Cloud Functions (Admin SDK, which bypasses rules) write spaces, members,
@@ -352,6 +357,116 @@ service cloud.firestore {
         );
     }
 
+    function isValidHealthRecordEditable(data) {
+      let keys = data.keys();
+      return isNonEmptyText(data.title, 255)
+        && data.category in [
+          'prescription',
+          'doctor_note',
+          'medical_history',
+          'other',
+        ]
+        && (
+          !('notes' in keys)
+          || isNonEmptyText(data.notes, 1000)
+        )
+        && (
+          !('recordDate' in keys)
+          || data.recordDate is timestamp
+        );
+    }
+
+    function isValidHealthFile(spaceId, item) {
+      let keys = item.keys();
+      let hasRequiredKeys = keys.hasAll([
+        'fileId',
+        'storagePath',
+        'originalName',
+        'contentType',
+        'sizeBytes',
+        'uploadedByUid',
+        'uploadedAt',
+      ]);
+      return keys.hasOnly([
+          'fileId',
+          'storagePath',
+          'originalName',
+          'contentType',
+          'sizeBytes',
+          'uploadedByUid',
+          'uploadedAt',
+        ])
+        && hasRequiredKeys
+        && isValidId(item.fileId)
+        && item.storagePath is string
+        && item.storagePath == 'spaces/' + spaceId + '/files/' + item.fileId
+        && isNonEmptyText(item.originalName, 255)
+        && item.contentType in ['application/pdf', 'image/jpeg', 'image/png']
+        && item.sizeBytes is int
+        && item.sizeBytes > 0
+        && item.sizeBytes <= 10 * 1024 * 1024
+        && isValidId(item.uploadedByUid)
+        && item.uploadedByUid == request.auth.uid
+        && item.uploadedAt is timestamp
+        && item.uploadedAt.toMillis() <= request.time.toMillis() + 600000
+        && item.uploadedAt.toMillis() >= request.time.toMillis() - 600000;
+    }
+
+    function validHealthFiles(spaceId, files) {
+      let size = files.size();
+      return size >= 1
+        && size <= 5
+        && isValidHealthFile(spaceId, files[0])
+        && (size < 2 || isValidHealthFile(spaceId, files[1]))
+        && (size < 3 || isValidHealthFile(spaceId, files[2]))
+        && (size < 4 || isValidHealthFile(spaceId, files[3]))
+        && (size < 5 || isValidHealthFile(spaceId, files[4]));
+    }
+
+    function isValidHealthRecord(spaceId, data) {
+      let keys = data.keys();
+      return keys.hasOnly([
+          'recipientId',
+          'appointmentId',
+          'title',
+          'category',
+          'recordDate',
+          'notes',
+          'files',
+          'createdByUid',
+          'createdAt',
+          'updatedAt',
+        ])
+        && keys.hasAll([
+          'recipientId',
+          'title',
+          'category',
+          'files',
+          'createdByUid',
+          'createdAt',
+          'updatedAt',
+        ])
+        && isValidHealthRecordEditable(data)
+        && data.files is list
+        && validHealthFiles(spaceId, data.files)
+        && isValidId(data.recipientId)
+        && exists(
+          /databases/$(database)/documents/spaces/$(spaceId)/recipients/$(data.recipientId)
+        )
+        && (
+          !('appointmentId' in keys)
+          || (
+            isValidId(data.appointmentId)
+            && exists(
+              /databases/$(database)/documents/spaces/$(spaceId)/appointments/$(data.appointmentId)
+            )
+          )
+        )
+        && isValidId(data.createdByUid)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     // Private profile: owner reads; owner may edit name and updatedAt only.
     // Created by Cloud Functions. Never deletable from a client.
     match /users/{uid} {
@@ -479,6 +594,26 @@ service cloud.firestore {
           && request.resource.data.updatedAt == request.time
           && isValidAppointment(spaceId, request.resource.data);
         allow delete: if false;
+      }
+
+      // Health records: active admins and caregivers read and write. Create
+      // validates the whole record, including each file entry and the
+      // storagePath inside this space. Updates may only change title, category,
+      // notes, recordDate and updatedAt; the files list and links are immutable.
+      // Removing a document deletes its record. Never readable by care_recipient.
+      match /healthRecords/{recordId} {
+        allow read: if canManage(spaceId);
+        allow create: if canManage(spaceId)
+          && request.resource.data.createdByUid == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time
+          && isValidHealthRecord(spaceId, request.resource.data);
+        allow update: if canManage(spaceId)
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['title', 'category', 'notes', 'recordDate', 'updatedAt'])
+          && request.resource.data.updatedAt == request.time
+          && isValidHealthRecordEditable(request.resource.data);
+        allow delete: if canManage(spaceId);
       }
 
       // Audit log: admin reads; written by Cloud Functions only; append-only.

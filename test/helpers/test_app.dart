@@ -15,6 +15,9 @@ import 'package:app_medicament/features/care_space/domain/repositories/invitatio
 import 'package:app_medicament/features/care_space/domain/repositories/member_repository.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/space_membership_repository.dart';
 import 'package:app_medicament/features/care_space/presentation/providers/family_task_providers.dart';
+import 'package:app_medicament/features/documents/domain/repositories/document_file_picker.dart';
+import 'package:app_medicament/features/documents/domain/repositories/health_document_platform.dart';
+import 'package:app_medicament/features/documents/domain/repositories/health_record_repository.dart';
 import 'package:app_medicament/features/medications/domain/repositories/medication_repository.dart';
 import 'package:app_medicament/features/medications/presentation/providers/medication_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,6 +28,7 @@ import 'fake_appointment_repository.dart';
 import 'fake_auth_repository.dart';
 import 'fake_care_space_repository.dart';
 import 'fake_family_task_repository.dart';
+import 'fake_health_record_repository.dart';
 import 'fake_invitation_repository.dart';
 import 'fake_medication_repository.dart';
 import 'fake_member_repository.dart';
@@ -64,6 +68,9 @@ Future<void> pumpFamilyCareApp(
   FamilyTaskRepository? familyTaskRepository,
   MedicationRepository? medicationRepository,
   AppointmentRepository? appointmentRepository,
+  HealthRecordRepository? healthRecordRepository,
+  DocumentFilePicker? documentFilePicker,
+  HealthDocumentPlatform? healthDocumentPlatform,
   DateTime Function()? now,
   MedicationTimePicker? timePicker,
   TaskDatePicker? taskDatePicker,
@@ -88,6 +95,11 @@ Future<void> pumpFamilyCareApp(
   final tasks = familyTaskRepository ?? FakeFamilyTaskRepository();
   final medications = medicationRepository ?? FakeMedicationRepository();
   final appointments = appointmentRepository ?? FakeAppointmentRepository();
+  final healthRecords =
+      healthRecordRepository ?? FakeHealthRecordRepository();
+  final filePicker = documentFilePicker ?? FakeDocumentFilePicker();
+  final documentPlatform =
+      healthDocumentPlatform ?? FakeHealthDocumentPlatform();
 
   await tester.pumpWidget(
     ProviderScope(
@@ -100,6 +112,9 @@ Future<void> pumpFamilyCareApp(
         familyTaskRepositoryProvider.overrideWithValue(tasks),
         medicationRepositoryProvider.overrideWithValue(medications),
         appointmentRepositoryProvider.overrideWithValue(appointments),
+        healthRecordRepositoryProvider.overrideWithValue(healthRecords),
+        documentFilePickerProvider.overrideWithValue(filePicker),
+        healthDocumentPlatformProvider.overrideWithValue(documentPlatform),
         currentInstantProvider.overrideWithValue(now ?? DateTime.now),
         if (timePicker != null)
           medicationTimePickerProvider.overrideWithValue(timePicker),

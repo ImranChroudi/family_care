@@ -19,10 +19,24 @@ import 'package:app_medicament/features/care_space/domain/repositories/member_re
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+typedef CompletedAppointmentDocumentsBuilder = Widget Function(
+  BuildContext context, {
+  required String spaceId,
+  required String recipientId,
+  required String appointmentId,
+  required String currentUid,
+  required DateTime recordDate,
+});
+
 class AppointmentDetailsPage extends ConsumerWidget {
-  const AppointmentDetailsPage({super.key, required this.appointmentId});
+  const AppointmentDetailsPage({
+    super.key,
+    required this.appointmentId,
+    this.completedDocumentsBuilder,
+  });
 
   final String appointmentId;
+  final CompletedAppointmentDocumentsBuilder? completedDocumentsBuilder;
 
   static const Key pageKey = Key('appointment_details_page');
   static const Key markDoneButtonKey = Key('appointment_mark_done_button');
@@ -72,6 +86,7 @@ class AppointmentDetailsPage extends ConsumerWidget {
                       appointment: appointment,
                       memberNames: memberNames,
                       membersOffline: membersOffline,
+                      completedDocumentsBuilder: completedDocumentsBuilder,
                     ),
           },
         ),
@@ -87,6 +102,7 @@ class _DetailsBody extends ConsumerWidget {
     required this.appointment,
     required this.memberNames,
     required this.membersOffline,
+    required this.completedDocumentsBuilder,
   });
 
   final String spaceId;
@@ -94,6 +110,7 @@ class _DetailsBody extends ConsumerWidget {
   final Appointment appointment;
   final Map<String, String> memberNames;
   final bool membersOffline;
+  final CompletedAppointmentDocumentsBuilder? completedDocumentsBuilder;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -132,6 +149,7 @@ class _DetailsBody extends ConsumerWidget {
     } else {
       completedText = null;
     }
+    final documentsBuilder = completedDocumentsBuilder;
     final canMarkDone =
         appointment.status == AppointmentStatus.scheduled &&
         !completionState.succeeded;
@@ -254,6 +272,17 @@ class _DetailsBody extends ConsumerWidget {
                 SizedBox(height: tokens.spacing.lg),
                 AppointmentErrorBanner(
                   message: appointmentFailureMessage(l10n, failureCode),
+                ),
+              ],
+              if (appointment.isCompleted && documentsBuilder != null) ...[
+                SizedBox(height: tokens.spacing.xl),
+                documentsBuilder(
+                  context,
+                  spaceId: spaceId,
+                  recipientId: appointment.recipientId,
+                  appointmentId: appointment.id,
+                  currentUid: currentUid,
+                  recordDate: appointment.startsAt,
                 ),
               ],
             ],

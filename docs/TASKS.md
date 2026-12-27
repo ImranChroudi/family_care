@@ -519,6 +519,12 @@ Do a review and report (do not fix silently):
 8. List what is needed before production: a real Firebase project (location D1), App Check, budget alerts, backups and
    retention, pay-as-you-go plan, email provider for invitations, push setup, a privacy policy, a consent model for the
    care recipient, and legal review for the target countries.
+9. Audit gap from Task 12: `healthRecord.created` is not written to `audit` yet (no Cloud Function in Task 12); decide
+   whether to add a Firestore trigger (and cover created/updated/removed without medical details).
+10. Orphaned files: if Storage file deletion fails after a record is deleted, or a client dies mid-upload, the stored file
+    can be orphaned; add a cleanup job/process and test it.
+11. Known limit from Task 12: Storage rules only see the client-declared content type, not the file bytes; report and
+    decide whether a function or signed-upload validation is needed before real data.
 Give me a prioritized list of findings with file references.
 ```
 

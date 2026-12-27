@@ -1,9 +1,64 @@
 rules_version = '2';
 
+// FamilyCare Cloud Storage security rules - Task 12a.
+//
+// Active path:
+// - spaces/{spaceId}/files/{fileId}: appointment documents (PDF/JPEG/PNG,
+//   max 10 MB). Read, create and delete only for active admins and caregivers
+//   of that space. Overwrites/updates are denied.
+// Medication photos (spaces/{spaceId}/photos) stay default-deny until Task 12b.
+//
+// Cloud Storage evaluates a content overwrite as a create, not an update, so
+// the create rule also requires resource == null (no object already exists at
+// this path). allow update: if false still blocks metadata updates.
+//
+// Access-call budget: every matched rule performs at most 1 Firestore document
+// access call: firestore.get() on the caller's own membership document. The
+// Storage Rules platform limit is 2 Firestore document accesses per evaluation.
+// The membership document is read once per evaluation via the let binding in
+// canManageSpace().
+//
+// Known limit: rules can only check the content type declared by the client in
+// upload metadata; they cannot inspect the file bytes.
+//
+// Default deny: every path not explicitly matched below is closed.
+
 service firebase.storage {
   match /b/{bucket}/o {
-    // Closed until Task 12 adds the real storage rules
-    // (spaces/{spaceId}/files and spaces/{spaceId}/photos).
+    function canManageSpace(spaceId) {
+      let member = firestore.get(
+        /databases/(default)/documents/spaces/$(spaceId)/members/$(request.auth.uid)
+      );
+      return member.data.status == 'active'
+        && member.data.role in ['admin', 'caregiver'];
+    }
+
+    function isAllowedDocumentType(contentType) {
+      return contentType in ['application/pdf', 'image/jpeg', 'image/png'];
+    }
+
+    function isAllowedDocumentSize(size) {
+      return size is int && size > 0 && size <= 10 * 1024 * 1024;
+    }
+
+    match /spaces/{spaceId}/files/{fileId} {
+      allow read: if request.auth != null
+        && fileId.matches('^[A-Za-z0-9_-]{1,128}$')
+        && canManageSpace(spaceId);
+      allow create: if request.auth != null
+        && fileId.matches('^[A-Za-z0-9_-]{1,128}$')
+        && resource == null
+        && canManageSpace(spaceId)
+        && request.resource != null
+        && isAllowedDocumentType(request.resource.contentType)
+        && isAllowedDocumentSize(request.resource.size);
+      allow update: if false;
+      allow delete: if request.auth != null
+        && fileId.matches('^[A-Za-z0-9_-]{1,128}$')
+        && canManageSpace(spaceId);
+    }
+
+    // Default deny: everything else (including photos until Task 12b) is closed.
     match /{allPaths=**} {
       allow read, write: if false;
     }

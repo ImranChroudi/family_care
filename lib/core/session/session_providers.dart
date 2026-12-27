@@ -1,3 +1,5 @@
+import 'dart:developer' as developer;
+
 import 'package:app_medicament/core/firebase/firebase_services.dart';
 import 'package:app_medicament/features/appointments/data/firebase_appointment_repository.dart';
 import 'package:app_medicament/features/appointments/domain/repositories/appointment_repository.dart';
@@ -16,6 +18,11 @@ import 'package:app_medicament/features/care_space/domain/repositories/family_ta
 import 'package:app_medicament/features/care_space/domain/repositories/invitation_repository.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/member_repository.dart';
 import 'package:app_medicament/features/care_space/domain/repositories/space_membership_repository.dart';
+import 'package:app_medicament/features/documents/data/firebase_health_record_repository.dart';
+import 'package:app_medicament/features/documents/data/unavailable_document_services.dart';
+import 'package:app_medicament/features/documents/domain/repositories/document_file_picker.dart';
+import 'package:app_medicament/features/documents/domain/repositories/health_document_platform.dart';
+import 'package:app_medicament/features/documents/domain/repositories/health_record_repository.dart';
 import 'package:app_medicament/features/medications/data/firebase_medication_repository.dart';
 import 'package:app_medicament/features/medications/domain/repositories/medication_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -78,6 +85,24 @@ final appointmentRepositoryProvider = Provider<AppointmentRepository>((ref) {
     throw StateError('Firebase services are not initialized.');
   }
   return FirebaseAppointmentRepository(services.firestore);
+});
+
+final healthRecordRepositoryProvider = Provider<HealthRecordRepository>((ref) {
+  final services = FirebaseServices.current;
+  if (services == null) {
+    throw StateError('Firebase services are not initialized.');
+  }
+  return FirebaseHealthRecordRepository(services.firestore, services.storage);
+});
+
+/// Placeholder until the platform file packages are approved (Task 12b).
+final documentFilePickerProvider = Provider<DocumentFilePicker>((ref) {
+  return const UnavailableDocumentFilePicker();
+});
+
+/// Placeholder until the platform viewer/saver packages are approved (Task 12b).
+final healthDocumentPlatformProvider = Provider<HealthDocumentPlatform>((ref) {
+  return const UnavailableHealthDocumentPlatform();
 });
 
 final medicationRepositoryProvider = Provider<MedicationRepository>((ref) {
@@ -196,6 +221,19 @@ class SignOutController extends Notifier<SignOutState> {
     final result = await ref.read(authRepositoryProvider).signOut();
     if (!ref.mounted) {
       return;
+    }
+    if (result is AuthSuccess) {
+      try {
+        await ref.read(healthDocumentPlatformProvider).clearTemporaryFiles();
+      } on Object {
+        developer.log(
+          'Failed to clear temporary document files at sign out.',
+          name: 'SignOutController',
+        );
+      }
+      if (!ref.mounted) {
+        return;
+      }
     }
     state = switch (result) {
       AuthSuccess() => const SignOutState(),

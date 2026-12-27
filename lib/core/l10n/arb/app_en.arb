@@ -519,5 +519,90 @@
   "appointmentDoctorLabel": "Doctor",
   "appointmentLocationLabel": "Location",
   "appointmentNotesLabel": "Notes",
-  "appointmentAccompanyingLabel": "Accompanying caregivers"
+  "appointmentAccompanyingLabel": "Accompanying caregivers",
+  "healthRecordsPrivacyTitle": "Private records",
+  "healthRecordsPrivacyNote": "Only administrators and caregivers in your family can see these records.",
+  "healthRecordsCategoriesTitle": "Categories",
+  "healthRecordsCategoryPrescription": "Prescriptions",
+  "healthRecordsCategoryDoctorNote": "Doctor's notes",
+  "healthRecordsCategoryMedicalHistory": "Medical history",
+  "healthRecordsCategoryOther": "Other",
+  "healthRecordsEmptyTitle": "No health records yet",
+  "healthRecordsEmptyMessage": "Documents added to completed appointments will appear here.",
+  "healthRecordsLoadError": "Couldn't load health records. Check your connection and try again.",
+  "healthRecordsOpenAppointment": "Open appointment details for {title}",
+  "@healthRecordsOpenAppointment": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "healthDocumentsTitle": "Related documents",
+  "healthDocumentsAdd": "Add document",
+  "healthDocumentsEmpty": "No documents yet. Add a prescription, doctor's note, or other document.",
+  "healthDocumentsLoadError": "Couldn't load documents. Check your connection and try again.",
+  "healthDocumentUploadTitle": "Upload document",
+  "healthDocumentTitleLabel": "Title",
+  "healthDocumentTitleRequired": "Enter a title.",
+  "healthDocumentTitleTooLong": "Title must be 255 characters or fewer.",
+  "healthDocumentCategoryLabel": "Category",
+  "healthDocumentSelectedFile": "Selected file",
+  "healthDocumentUploadHelper": "PDF, JPEG, or PNG, up to 10 MB.",
+  "healthDocumentUploadButton": "Upload",
+  "healthDocumentUploading": "Uploading...",
+  "healthDocumentUploaded": "Document uploaded.",
+  "healthDocumentViewTooltip": "View {name}",
+  "@healthDocumentViewTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "healthDocumentDownloadTooltip": "Download {name}",
+  "@healthDocumentDownloadTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "healthDocumentRemoveTooltip": "Remove {name}",
+  "@healthDocumentRemoveTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "healthDocumentDownloaded": "Document saved.",
+  "healthDocumentRemoveTitle": "Remove document?",
+  "healthDocumentRemoveMessage": "Remove \"{title}\"? This deletes the document for everyone in your family.",
+  "@healthDocumentRemoveMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "healthDocumentRemoveConfirm": "Remove",
+  "healthDocumentRemoved": "Document removed.",
+  "healthDocumentPreviewSemantics": "Preview of {name}",
+  "@healthDocumentPreviewSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "healthDocumentNoPreview": "Preview is not available for this document.",
+  "healthRecordErrorInvalidInput": "Check the details and try again.",
+  "healthRecordErrorInvalidFile": "This file can't be used. Choose a PDF, JPEG, or PNG file up to 10 MB.",
+  "healthRecordErrorInvalidData": "Something went wrong. Please try again.",
+  "healthRecordErrorPermissionDenied": "You don't have permission to do this.",
+  "healthRecordErrorUnauthenticated": "Your session has expired. Please sign in again.",
+  "healthRecordErrorNotFound": "This document is no longer available.",
+  "healthRecordErrorUnavailable": "Check your connection and try again.",
+  "healthRecordErrorUnknown": "Something went wrong. Please try again."
 }

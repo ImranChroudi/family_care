@@ -31,6 +31,7 @@ test("signed-out users can do nothing on Task 3b paths", async () => {
     "spaces/space-a/invitations/inv-pending",
     "spaces/space-a/tasks/task-1",
     "spaces/space-a/appointments/appt-a",
+    "spaces/space-a/healthRecords/record-a",
     "spaces/space-a/audit/audit-1",
     "invitationSecrets/inv-pending",
   ];
@@ -52,7 +53,7 @@ test("signed-out users can do nothing on Task 3b paths", async () => {
 test("undeclared paths stay default-denied, even for an admin", async () => {
   const adminDb = dbFor("admin");
   const undeclared = [
-    "spaces/space-a/healthRecords/rec-1",
+    "spaces/space-a/notes/note-1",
     "spaces/space-a/unknown/thing-1",
     "users/u-admin/notifications/notif-1",
     "users/u-admin/settings/notifications",

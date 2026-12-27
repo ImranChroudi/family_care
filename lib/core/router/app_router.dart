@@ -18,6 +18,7 @@ import 'package:app_medicament/features/care_space/presentation/pages/invite_fam
 import 'package:app_medicament/features/care_space/presentation/pages/recipient_setup_page.dart';
 import 'package:app_medicament/features/dads_view/presentation/pages/dads_view_page.dart';
 import 'package:app_medicament/features/documents/presentation/pages/health_records_page.dart';
+import 'package:app_medicament/features/documents/presentation/widgets/appointment_documents_section.dart';
 import 'package:app_medicament/features/home/presentation/pages/home_page.dart';
 import 'package:app_medicament/features/medications/presentation/pages/medication_details_page.dart';
 import 'package:app_medicament/features/medications/presentation/pages/medication_form_page.dart';
@@ -106,6 +107,21 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.appointmentDetailsPattern,
         builder: (context, state) => AppointmentDetailsPage(
           appointmentId: state.pathParameters['id'] ?? '',
+          completedDocumentsBuilder:
+              (
+                context, {
+                required spaceId,
+                required recipientId,
+                required appointmentId,
+                required currentUid,
+                required recordDate,
+              }) => AppointmentDocumentsSection(
+                spaceId: spaceId,
+                recipientId: recipientId,
+                appointmentId: appointmentId,
+                currentUid: currentUid,
+                recordDate: recordDate,
+              ),
         ),
       ),
       if (kDebugMode)
